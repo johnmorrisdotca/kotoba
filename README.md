@@ -85,8 +85,8 @@ npx @johnmorrisdotca/kotoba check crane
   each a real dictionary's words with names, brands, slurs and subtitle noise
   left out, in an easy tier inside the answers inside the words that may be
   guessed.
-- **Each list its own import**, so a page loads only the language and length it
-  plays.
+- **Separate list imports**, so a page loads only the language it plays.
+  Each kana length has its own import.
 - **Guess marking** that counts a letter only as often as the word holds it, and
   kana marks where a voiced or small kana counts as its family.
 - **Scoring** for a solved or lost game: letters placed, rows to spare, speed.
@@ -181,8 +181,8 @@ npm install word-list@npm:@johnmorrisdotca/kotoba
 ```
 
 ```ts no-check
-import { word-list } from "word-list";
-console.log(word-list(9).length);
+import { markGuess } from "word-list";
+console.log(markGuess("crane", "react"));
 ```
 
 ### Install
@@ -329,7 +329,7 @@ For Svelte, import the registration in the browser; the custom element keeps the
 
 ## Examples
 
-Every TypeScript and JavaScript block here is type-checked against the built package and run by `pnpm test:readme`, so the output after `// →` is what the code prints. The word lists come from the package itself; nothing here uses a network.
+`pnpm test:readme` checks TypeScript examples against the built package and runs standalone TypeScript and JavaScript examples. It compares output marked with `// →` against what the code prints. The standalone examples use the package's own word lists and run offline.
 
 ### A page with nothing else
 
@@ -351,7 +351,7 @@ Save this as a file and open it. The board, the keyboard of the language and the
 
 ### Mark a guess
 
-`markGuess(guess, hidden)` marks each letter `hit` (right place), `near` (in the word elsewhere) or `miss`, and counts a letter only as often as the hidden word holds it. Two `e` in the guess against one `e` in the word earn one mark, not two:
+`markGuess(guess, hidden)` marks each letter `hit` (right place), `near` (in the word elsewhere) or `miss`. If the guess has two copies of a letter and the hidden word has one, only one copy earns a `hit` or `near`.
 
 ```ts
 import { markGuess } from "@johnmorrisdotca/kotoba";
@@ -371,7 +371,7 @@ import { FR_WORDS } from "@johnmorrisdotca/kotoba/words-fr";
 
 const five = readWordLists(FR_WORDS, 5)!;
 console.log(five.allowed.has("monde"), five.allowed.has("zzzzz"));   // → true false
-console.log(five.easy.length, five.answers.length, five.allowed.size);  // → 660 1319 4489
+console.log(five.easy.length, five.answers.length, five.allowed.size);  // → 658 1317 4489
 ```
 
 ### Load a list by name
@@ -383,7 +383,7 @@ import { loadWordList, WORD_LIST_SIZES } from "@johnmorrisdotca/kotoba/load";
 
 console.log(WORD_LIST_SIZES.ja);                       // → [ 3, 4, 5 ]
 const german = await loadWordList("de", 6);
-console.log(german?.answers.length);                   // → 1702
+console.log(german?.answers.length);                   // → 1701
 console.log(await loadWordList("en", 9));              // → null
 ```
 
@@ -475,7 +475,7 @@ import { JA_IDIOMS } from "@johnmorrisdotca/kotoba/idioms-ja";
 
 const idioms = readIdioms(JA_IDIOMS);
 const [found] = searchIdioms(idioms, "油を売");
-console.log(found.idiom, found.reading, found.kind); // 油を売る あぶらをうる idiom
+console.log(found.idiom, found.reading, found.kind); // → 油を売る あぶらをうる idiom
 ```
 
 ### Japanese proverbs and four-character compounds: read and search
@@ -485,7 +485,7 @@ import { readSayings, searchSayings } from "@johnmorrisdotca/kotoba";
 import { JA_YOJIJUKUGO } from "@johnmorrisdotca/kotoba/yojijukugo-ja";
 
 const [found] = searchSayings(readSayings(JA_YOJIJUKUGO), "two birds");
-console.log(found.saying, found.reading); // 一石二鳥 いっせきにちょう
+console.log(found.saying, found.reading); // → 一挙両得 いっきょりょうとく
 ```
 
 `JA_PROVERBS`, from `@johnmorrisdotca/kotoba/proverbs-ja`, is read the same way.
@@ -536,10 +536,11 @@ npx @johnmorrisdotca/kotoba list --words fr --size 4 --tier easy --json
 ```text
 {
   "format": 1,
-    "words": "fr",
+  "generator": "kotoba 1.11.0",
+  "words": "fr",
   "size": 4,
   "tier": "easy",
-  "count": 307,
+  "count": 306,
   "list": [
     "abbe",
     "abri",
@@ -557,7 +558,7 @@ import { runCli } from "@johnmorrisdotca/kotoba/cli";
 
 const marked = await runCli(["mark", "crane", "react"]);
 console.log(marked.code);                            // → 0
-console.log(marked.out);
+console.log(marked.out.trimEnd());
 // → c r a n e
 // → ◐ ◐ ● ○ ◐
 // → ● right place, ◐ elsewhere in the word, ○ not in the word
@@ -597,9 +598,9 @@ mountKotoba(document.getElementById("game")!, {
 
 ## The lists
 
-Each list is its own entry point, so a bundler splits it into its own file and
-a page fetches only the language and length it plays. English, French and German
-come in four, five and six letters; Japanese in three, four and five kana. In
+Each language has its own entry point, so a page fetches only the language it
+plays. English, French and German each bundle four, five and six letters.
+Japanese uses separate files for three, four and five kana. In
 each, the easy answers are inside the answers, which are inside every word that
 may be guessed.
 
@@ -614,7 +615,7 @@ may be guessed.
 | `@johnmorrisdotca/kotoba/idioms-ja` | `JA_IDIOMS` | 2,009 Japanese set phrases: written form, reading, English meanings, and whose judgement put each there; read with `readIdioms` |
 | `@johnmorrisdotca/kotoba/shiritori-ja` | `JA_SHIRITORI` | 6,390 everyday Japanese nouns, one a reading, commonest first, for a word chain; read with `readShiritoriWords` |
 | `@johnmorrisdotca/kotoba/meanings-en` | `englishMeaning`, `readMeanings` | What an English word means, one short line, from Open English WordNet: `englishMeaning(word, words)` fetches the file for the word's length |
-| `@johnmorrisdotca/kotoba/meanings-en-4`, `/meanings-en-5`, `/meanings-en-6` | `EN_MEANINGS_4`, `EN_MEANINGS_5`, `EN_MEANINGS_6` | Those files: 2,635, 5,372 and 8,834 words, each a line; read with `readMeanings` |
+| `@johnmorrisdotca/kotoba/meanings-en-4`, `/meanings-en-5`, `/meanings-en-6` | `EN_MEANINGS_4`, `EN_MEANINGS_5`, `EN_MEANINGS_6` | 2,614, 5,363 and 8,845 words, each with a short definition. Read with `readMeanings`. |
 | `@johnmorrisdotca/kotoba/proverbs-ja`, `/yojijukugo-ja` | `JA_PROVERBS`, `JA_YOJIJUKUGO` | 929 proverbs and 1,832 four-character compounds, each with its reading and English meanings; read with `readSayings` |
 | `@johnmorrisdotca/kotoba/children-filter` | `checkText`, `isClean` | A check for names children type ([guide](docs/guides/children-filter.md)) |
 
@@ -889,9 +890,8 @@ A mark is never told by colour alone (each cell carries a shape: ● right place
 
 ## Browser and runtime support
 
-The lists, the marking, the rules of a round, the word of the day, the words and
-the command line run anywhere JavaScript does: every current browser, Node, Deno
-and Bun. They need ES2020, and dynamic `import()` for the lists. The board needs a
+The lists, marking, round rules, daily words and command line use ES2022
+and dynamic `import()` for the lists. The board needs a
 DOM and is tested in Chromium and in WebKit, Safari's engine, at phone size with
 touch and on a desktop. The package declares Node 22 and later (`engines`), and CI
 runs it on Node 22 and 24 and, for the packed package and the command line, on
@@ -920,7 +920,7 @@ is the place to start.
 - The game modes of Gomoji (head start, twins, four at once, backwards, the
   dodger) as rules here, beside the marking
 - More languages, each from a real dictionary of that language
-- A web component for the board, and a React hook
+- A React hook for the board
 - The Pop list on the command line
 
 ## Architecture

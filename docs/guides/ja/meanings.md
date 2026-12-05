@@ -29,7 +29,7 @@ console.log(await englishMeaning("crane","fr"));
 
 ## 頼まれたものだけ
 
-単語の長さごとに別のファイル（`meanings-en-4`、`meanings-en-5`、`meanings-en-6`、圧縮後54〜187 kB）があり、その長さの単語を初めて尋ねられたときに取得して、保持します。一度も尋ねないページは何も取得しません。`readMeanings`は、ファイルを単語から行への対応表にします。ファイルを自分で読むプログラム向けです。
+単語の長さごとに別のファイル（`meanings-en-4`、`meanings-en-5`、`meanings-en-6`）があり、その長さの単語を初めて尋ねられたときに取得して、保持します。各ファイルはバンドルと縮小を行い、gzipで圧縮すると56〜194 kBです。`readMeanings`は、ファイルを単語から行への対応表にします。ファイルを自分で読むプログラム向けです。
 
 ```ts
 import {readMeanings} from "@johnmorrisdotca/kotoba/meanings-en";

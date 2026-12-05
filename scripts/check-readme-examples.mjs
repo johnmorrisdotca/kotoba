@@ -1,7 +1,8 @@
 // Runs the README's examples (`pnpm test:readme`, after a build): every fenced `ts` and `js` block is written to its own file
 // under .readme-examples/, which imports the package by its name exactly as a reader would (the package names itself through its
 // `exports`, so this is the built package in this checkout). TypeScript blocks are type-checked together with the compiler's
-// own strictness and then run; JavaScript blocks are run. Flags on the fence: `no-run` type-checks and does not run (the block
+// own strictness and then run; JavaScript blocks are run. Lines marked with `// →` are compared with stdout.
+// Flags on the fence: `no-run` type-checks and does not run (the block
 // needs a browser or a server), `no-check` skips the block (an excerpt). A block that fails is named by its line in README.md.
 import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -27,7 +28,8 @@ for (const part of parts(readme)) {
   // A block is a module, so that its `await`s and its names are its own, and each file has the same imports as the block says.
   const file = join(work, `line-${part.line}.${typescript ? "ts" : "mjs"}`);
   writeFileSync(file, `${part.body}\nexport {};\n`);
-  blocks.push({ file, line: part.line, typescript, run: !flags.includes("no-run") });
+  const expected = [...part.body.matchAll(/\/\/ → (.*)$/gm)].map((match) => match[1]).join("\n");
+  blocks.push({ file, line: part.line, typescript, run: !flags.includes("no-run"), expected });
 }
 if (!blocks.length) {
   console.error("README.md has no ts or js block to run");
@@ -53,11 +55,21 @@ if (typed.length) {
 }
 for (const block of blocks) {
   if (!block.run) continue;
-  const ran = spawnSync(process.execPath, [block.file], { cwd: root, encoding: "utf8", timeout: 60_000 });
+  const ran = spawnSync(process.execPath, [block.file], {
+    cwd: root,
+    encoding: "utf8",
+    timeout: 60_000,
+    env: { ...process.env, FORCE_COLOR: "0" },
+  });
+  const output = (ran.stdout ?? "").replace(/\r\n/g, "\n").trimEnd();
   if (ran.status !== 0) {
     failed += 1;
-    console.error(`FAIL README.md line ${block.line}: the block did not run\n${(ran.stderr || ran.stdout).trim().split("\n").slice(0, 12).join("\n")}`);
-  } else console.log(`ok   README.md line ${block.line} ran${ran.stdout.trim() ? `: ${ran.stdout.trim().split("\n").slice(0, 4).join(" | ").slice(0, 110)}` : ""}`);
+    const error = ran.stderr || ran.stdout || ran.error?.message || "";
+    console.error(`FAIL README.md line ${block.line}: the block did not run\n${error.trim().split("\n").slice(0, 12).join("\n")}`);
+  } else if (block.expected && output !== block.expected) {
+    failed += 1;
+    console.error(`FAIL README.md line ${block.line}: output differs\nExpected:\n${block.expected}\nActual:\n${output}`);
+  } else console.log(`ok   README.md line ${block.line} ran${output ? `: ${output.split("\n").slice(0, 4).join(" | ").slice(0, 110)}` : ""}`);
 }
 rmSync(work, { recursive: true, force: true });
 if (failed) {

@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Corrected setup examples, dictionary counts and CLI documentation. The README check now verifies documented example output.
+
 ## [1.11.0] - 2026-11-09
 A minor version: a new entry point, `/children-filter`. Nothing that 1.10.0 gave changes.
 

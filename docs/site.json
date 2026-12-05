@@ -14,6 +14,10 @@
       "en": "Marking, scores and game rules",
       "ja": "判定・得点・ゲームのルール"
     },
+    "./children-filter": {
+      "en": "Filter children's names",
+      "ja": "子どもの名前入力のフィルター"
+    },
     "./cli": {
       "en": "Command line",
       "ja": "コマンドライン"
