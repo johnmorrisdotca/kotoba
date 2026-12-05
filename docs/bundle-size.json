@@ -7,7 +7,7 @@
     },
     "./children-filter": {
       "minified": 11045,
-      "gzip": 5051
+      "gzip": 5052
     },
     "./words-en": {
       "minified": 186711,
