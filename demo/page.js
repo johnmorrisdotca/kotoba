@@ -5,7 +5,7 @@
 import { dayKey, KOTOBA_STRINGS, kotobaSay } from "./dist/index.js";
 import { loadWordList, WORD_LIST_SIZES } from "./dist/load.js";
 import { mountKotoba } from "./dist/play.js";
-import { jishoMeanings } from "./meanings.js";
+import { demoMeanings } from "./meanings.js";
 import { mountPhrases } from "./phrases.js";
 
 const $ = (id) => document.getElementById(id);
@@ -29,8 +29,11 @@ const PAGE = {
     pageDaily: "Today's word",
     pageNew: "New word",
     pageCredits: "Where the words come from",
-    creditLetters:
-      "The word lists were made from open dictionaries and cleaned of names, brands and subtitle noise; the package's README names each source and its licence.",
+    pageLicences: "Dictionary sources and licences",
+    creditFrench:
+      "French words come from Lexique. The definitions shown here are selected extracts from Émile Littré's dictionary via François Gannaz's XMLittré (CC BY-SA 3.0).",
+    creditGerman:
+      "German words come from LanguageTool's German dictionary. The definitions shown here are selected extracts from OdeNet 1.4 by Melanie Siegel and Francis Bond (CC BY-SA 4.0).",
     creditEnglish:
       "The word lists were made from open dictionaries and cleaned of names, brands and subtitle noise; the package's README names each source and its licence. The meanings shown when a guess is tapped are from Open English WordNet, derived from Princeton WordNet 3.1 (Princeton University), used under CC BY 4.0 and the WordNet licence.",
     creditKana:
@@ -105,8 +108,11 @@ const PAGE = {
     pageDaily: "今日の単語",
     pageNew: "新しい単語",
     pageCredits: "単語の出どころ",
-    creditLetters:
-      "単語リストは公開辞書から作り、人名・ブランド名・字幕のノイズを取り除いています。出どころとライセンスは README に書いてあります。",
+    pageLicences: "辞書の出典とライセンス",
+    creditFrench:
+      "フランス語の単語は Lexique に基づきます。語義は、Émile Littré の辞典を François Gannaz が電子化した XMLittré（CC BY-SA 3.0）から抜粋しています。",
+    creditGerman:
+      "ドイツ語の単語は LanguageTool のドイツ語辞書に基づきます。語義は、Melanie Siegel と Francis Bond の OdeNet 1.4（CC BY-SA 4.0）から抜粋しています。",
     creditEnglish:
       "単語リストは公開辞書から作り、人名・ブランド名・字幕のノイズを取り除いています。出どころとライセンスは README に書いてあります。予想をタップしたときに出る意味は、Open English WordNet（プリンストン大学のWordNet 3.1をもとにしたもの）から。CC BY 4.0とWordNetのライセンスのもとで使っています。",
     creditKana:
@@ -201,7 +207,7 @@ const language = familyLanguage({
 const t = (key, values = {}) => kotobaSay(language.word(key), values);
 const phrases = mountPhrases({ t });
 const isKana = () => state.words === "ja";
-const creditKey = () => (isKana() ? "creditKana" : state.words === "en" ? "creditEnglish" : "creditLetters");
+const creditKeys = { en: "creditEnglish", fr: "creditFrench", de: "creditGerman", ja: "creditKana" };
 
 let play = null;
 let release = "";
@@ -268,9 +274,8 @@ function draw() {
     button.setAttribute("aria-pressed", String(button.dataset.langId === state.words));
   $("easy").setAttribute("aria-pressed", String(state.easy));
   $("daily").setAttribute("aria-pressed", String(state.daily));
-  $("credit").textContent = state.daily
-    ? `${t("dailyNote", { day: dayKey(Date.now()) })} ${t(creditKey(), { release })}`
-    : t(creditKey(), { release });
+  const credit = t(creditKeys[state.words], { release });
+  $("credit").textContent = state.daily ? `${t("dailyNote", { day: dayKey(Date.now()) })} ${credit}` : credit;
   $("counts").textContent = counts === null ? "" : t("counts", counts);
   const chosen = { words: state.words, size: state.size, easy: state.easy, daily: state.daily, seed: state.seed };
   if (JSON.stringify(chosen) !== told) {
@@ -298,7 +303,7 @@ play = mountKotoba($("board"), {
       ? typeof window.kotobaTestMeanings === "function"
         ? window.kotobaTestMeanings
         : undefined
-      : jishoMeanings,
+      : demoMeanings,
 });
 
 for (const button of $("languages").children) {

@@ -42,8 +42,17 @@ ${body}
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
-for (const file of ["family.css", "kotoba.css", "page.js", "phrases.js", "meanings.js"])
+for (const file of [
+  "family.css",
+  "kotoba.css",
+  "page.js",
+  "phrases.js",
+  "meanings.js",
+  "meanings-fr.tsv",
+  "meanings-de.tsv",
+])
   cpSync(`demo/${file}`, `site/${file}`);
+cpSync("NOTICE.md", "site/NOTICE.md");
 cpSync("dist", "site/dist", { recursive: true });
 // What the demo's meanings need of Jisho: its words entry and the pieces of its dictionary a lookup by reading fetches (r…), in Jisho's
 // default safe mode. Not the index of written forms (f…), which the demo never asks, not the files that hold what safe mode leaves out

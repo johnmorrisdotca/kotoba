@@ -38,8 +38,7 @@ The [demo](https://johnmorrisdotca.github.io/kotoba/) shows it with [Jisho](http
 itself depends on nothing. A kana guess is looked up there as a reading, which fetches one small piece of the dictionary, and
 a reading several words share shows the commonest two or three with their written forms, as `紙 paper · 神 god · 髪 hair`,
 kept to about sixty characters. Jisho's default, safe mode, leaves out what JMdict marks vulgar, X-rated, sensitive or derogatory and
-never fetches the files that hold it; the demo keeps a list of its own words besides, which Jisho does not supply. The demo shows English meanings with `englishMeaning`; French and German show nothing yet. The function in `demo/meanings.js` is the
-whole of the wiring:
+never fetches the files that hold it; the demo keeps a list of its own words besides, which Jisho does not supply. The demo shows English meanings with `englishMeaning`. This is how the demo looks up kana:
 
 ```ts no-check
 import { loadWords, wordsOf } from "@johnmorrisdotca/jisho/words";
@@ -50,3 +49,8 @@ mountKotoba(element, {
   meanings: async (word, words) => (words === "ja" ? lineOf(word, wordsOf(await loadWords(word), word)) : null),
 });
 ```
+
+The demo includes short definitions for 154 French and 103 German words from the answer pools. The French lines come from
+Émile Littré's dictionary via François Gannaz's XMLittré. They retain the historical wording. The German lines come from
+OdeNet 1.4, by Melanie Siegel and Francis Bond. Each table is downloaded on the first lookup for its language. A word
+outside these selections has no definition on those boards. [NOTICE.md](../NOTICE.md) records the sources and their terms.

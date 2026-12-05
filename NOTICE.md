@@ -96,6 +96,38 @@ Attribution-ShareAlike 4.0 licence
 (https://creativecommons.org/licenses/by-sa/4.0/), and these lists are shared
 under the same licence.
 
+### French and German definitions on the demo
+
+- The French definitions are selected extracts from Émile Littré's
+  *Dictionnaire de la langue française* in François Gannaz's
+  [XMLittré transcription](https://bitbucket.org/Mytskine/xmlittre-data/commit/b44d144d12a153799e2c8f357ea91b049f8d83e2).
+  The marked-up source is available from [littre.org](https://www.littre.org/)
+  under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+  The derived table uses the same licence.
+- The German definitions are selected extracts from Melanie Siegel and Francis
+  Bond's [Open German WordNet (OdeNet) 1.4](https://github.com/hdaSprachtechnologie/odenet/releases/tag/v1.4).
+  The source and the derived table use
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+  OdeNet draws on [OpenThesaurus](https://www.openthesaurus.de/about/download),
+  available under CC BY-SA 4.0, and
+  [Princeton WordNet](https://wordnet.princeton.edu/license-and-commercial-use).
+  The German table carries the Princeton WordNet notice.
+
+> WordNet 3.0 Copyright 2006 by Princeton University. All rights reserved.
+>
+> THIS SOFTWARE AND DATABASE IS PROVIDED "AS IS" AND PRINCETON UNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR
+> IMPLIED. BY WAY OF EXAMPLE, BUT NOT LIMITATION, PRINCETON UNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES OF
+> MERCHANTABILITY OR FITNESS FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF THE LICENSED SOFTWARE, DATABASE OR DOCUMENTATION WILL
+> NOT INFRINGE ANY THIRD PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS.
+>
+> The name of Princeton University or Princeton may not be used in advertising or publicity pertaining to distribution of the
+> software and/or database. Title to copyright in this software, database and any associated documentation shall at all times
+> remain with Princeton University and LICENSEE agrees to preserve same.
+
+The demo tables select one sense for each included word, shorten entries to one
+line and use the board's spelling as the lookup key. The source and the licence
+are also named at the top of each table.
+
 ## Japanese: JMdict
 
 `kana-3`, `kana-4` and `kana-5` are derived from JMdict, the Japanese-Multilingual

@@ -54,7 +54,9 @@ async function sound(page, errors) {
       const box = el.getBoundingClientRect();
       return box.width > 0 && box.height > 0 && getComputedStyle(el).visibility !== "hidden";
     };
-    const small = [...document.querySelectorAll("button:not(:disabled), input, select, nav a, footer .family a")]
+    const small = [
+      ...document.querySelectorAll("button:not(:disabled), input, select, nav a, .credits a, footer .family a"),
+    ]
       .filter(seen)
       .map((el) => ({
         what: `${el.id} ${el.className} ${el.textContent.trim().slice(0, 20)}`,
@@ -943,3 +945,36 @@ test("a real English guess shows what WordNet says it means, from the one file f
   await expect(page.locator('[data-testid="game"] [data-kt="result"] [data-kt="meaning"]')).not.toBeEmpty();
   await sound(page, errors);
 });
+
+for (const [words, guess, answer, line, result, source] of [
+  ["fr", "ecole", "pomme", "Établissement où l'on enseigne", "fruit à pepins", "XMLittré"],
+  ["de", "wald", "haus", "Land, das mit Bäumen", "Ein Gebäude", "OdeNet 1.4"],
+]) {
+  test(`${words} loads its own definitions on demand and credits their source`, async ({ page }) => {
+    const fetched = [];
+    page.on("request", (request) => {
+      const { pathname } = new URL(request.url());
+      if (/\/meanings-(fr|de)\.tsv$/.test(pathname)) fetched.push(pathname);
+    });
+    const errors = await open(page, `?lang=en&words=${words}&size=${guess.length}&seed=3`);
+    await page.evaluate(
+      ({ words, answer }) => window.kotobaState.play.newGame({ words, size: answer.length, hidden: answer }),
+      {
+        words,
+        answer,
+      },
+    );
+    await expect(page.getByTestId("credit")).toContainText(source);
+    expect(fetched).toEqual([]);
+    await typeWord(page, guess);
+    await tap(page, '[data-testid="game"] [data-kt="keys"] [data-act="enter"]');
+    await tap(page, rowOf(page, 0));
+    await expect(status(page)).toContainText(line);
+    expect(fetched).toEqual([`/meanings-${words}.tsv`]);
+    await typeWord(page, answer);
+    await tap(page, '[data-testid="game"] [data-kt="keys"] [data-act="enter"]');
+    await expect(page.locator('[data-testid="game"] [data-kt="result"] [data-kt="meaning"]')).toContainText(result);
+    expect(fetched).toHaveLength(1);
+    await sound(page, errors);
+  });
+}

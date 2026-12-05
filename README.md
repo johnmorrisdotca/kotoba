@@ -747,7 +747,7 @@ still sends.
 
 ### What a word means
 
-The lists say which words are words, and nothing more. A host that has a dictionary gives the game a `meanings` function (`mountKotoba(element, { words: "en", meanings: async (word, words) => … })`), and the game draws the line it returns in the status line when a guess is tapped, hovered or focused, and under the tiles once the round is over; a `null`, an empty line or a rejection draws nothing. `englishMeaning` from `@johnmorrisdotca/kotoba/meanings-en` is the English one, from Open English WordNet (CC BY 4.0, see [NOTICE.md](./NOTICE.md), which a page showing them must carry), and `meanings: englishMeaning` is all it takes; French, German and kana answer `null`. How each line behaves, the English file sizes and the demo's Jisho wiring are in [What a word means](docs/MEANINGS.md).
+The lists say which words are words, and nothing more. A host that has a dictionary gives the game a `meanings` function (`mountKotoba(element, { words: "en", meanings: async (word, words) => … })`), and the game draws the line it returns in the status line when a guess is tapped, hovered or focused, and under the tiles once the round is over; a `null`, an empty line or a rejection draws nothing. `englishMeaning` from `@johnmorrisdotca/kotoba/meanings-en` is the English one, from Open English WordNet (CC BY 4.0, see [NOTICE.md](./NOTICE.md), which a page showing them must carry), and `meanings: englishMeaning` is all it takes; French, German and kana answer `null`. The demo uses its own French and German tables and looks up kana in Jisho. [What a word means](docs/MEANINGS.md) describes the sources and when they load.
 
 ## The command line
 

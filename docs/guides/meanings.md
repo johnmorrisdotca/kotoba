@@ -41,3 +41,5 @@ console.log(meanings.size,meanings.get("able"));
 ## Where the meanings come from
 
 Open English WordNet, by the Open English WordNet team under CC BY 4.0, derived from Princeton WordNet 3.1 (Copyright 2011 Princeton University), under the WordNet licence. A page that shows these meanings must carry both notices; [NOTICE.md](https://github.com/johnmorrisdotca/kotoba/blob/main/NOTICE.md) has the text and wording to use.
+
+The demo also shows definitions for selected French and German words, from XMLittré and OdeNet 1.4. Each table loads on its first lookup. The demo's files and lookup function are described in [What a word means](../MEANINGS.md).

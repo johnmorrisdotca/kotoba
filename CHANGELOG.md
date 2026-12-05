@@ -8,7 +8,8 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
-- Added 46 English guesses from the SCOWL 2026.02.25 speller release, including `chai`, `vlog`, `donut` and `gelato`. Open English WordNet supplies definitions for 18 of them. Answer pools and daily words are unchanged.
+- Added 46 English guesses from the SCOWL 2026.02.25 speller release, including `chai`, `vlog`, `donut` and `gelato`. Open English WordNet supplies definitions for 18 of them.
+- The demo shows short definitions for 154 French words from XMLittré and 103 German words from OdeNet. Each table loads on the first lookup for its language.
 
 ## [1.13.0] - 2026-12-06
 A minor version: the Japanese lists are made again from JMdict and KANJIDIC2 of 2026-12-05, and a set of fixes. Nothing that 1.12.0 gave is taken away; the word of the day for four and five kana can differ.
