@@ -29,7 +29,7 @@ It covers 16,822 of the 20,331 words of the 4, 5 and 6-letter lists, and 97% of 
 
 ## Only what is asked for
 
-Each length of word has a file of its own (`meanings-en-4`, `meanings-en-5`, `meanings-en-6`, 54 to 187 kB gzipped), fetched the first time a word of that length is asked about and kept. A page that never asks fetches nothing. `readMeanings` turns a file into a map from word to line, for a program that reads the files itself.
+Each length of word has a file of its own (`meanings-en-4`, `meanings-en-5`, `meanings-en-6`), fetched when first requested and then kept. The files measure 56 to 194 kB each when bundled, minified and gzipped. `readMeanings` turns a file into a map from word to line, for a program that reads the files itself.
 
 ```ts
 import {readMeanings} from "@johnmorrisdotca/kotoba/meanings-en";

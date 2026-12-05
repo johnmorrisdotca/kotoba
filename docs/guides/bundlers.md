@@ -13,7 +13,7 @@ npm install @johnmorrisdotca/kotoba
 # or: yarn add @johnmorrisdotca/kotoba
 ```
 
-Everything is an ES module with its own entry point, so a bundler keeps only what you import, and each word list is a file of its own that is fetched when that language and length are played. `@johnmorrisdotca/kotoba/element/define` registers the `<kotoba-game>` tag once.
+The entry points are ES modules. A bundler can split the dictionary imports into separate chunks. English, French and German each load one dictionary file. Japanese loads a separate file for the chosen kana length. `@johnmorrisdotca/kotoba/element/define` registers the `<kotoba-game>` tag once.
 
 ## Vite
 

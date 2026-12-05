@@ -13,7 +13,7 @@ const result = await runCli(["mark","apple","alley"],{locale:"en-US"});
 console.log(result.code,result.out.trim(),result.err);
 ```
 
-`runCli` is asynchronous because commands may load a dictionary. It returns output, error and exit code rather than writing process streams. Codes 0, 1 and 2 distinguish success, refused requests and invalid usage. `npx @johnmorrisdotca/kotoba --help` lists the native word/check/mark/score/daily commands and options; pass a date and locale for repeatable automation.
+`runCli` is asynchronous because commands may load a dictionary. It returns output, error and exit code. Codes 0, 1 and 2 distinguish success, refused requests and invalid usage. `npx @johnmorrisdotca/kotoba --help` describes `check`, `list`, `mark`, `daily` and `lists`. Pass a date and locale for repeatable automation.
 
 ## A trusted hidden word
 

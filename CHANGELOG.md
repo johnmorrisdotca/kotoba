@@ -6,6 +6,19 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Corrected setup examples, dictionary counts and CLI documentation. The README check now verifies documented example output.
+- Daily dates handle year 0000 in named time zones and reject dates outside the supported calendar range.
+- A host's custom answer can win a round even when it is absent from the dictionary. Shared guess codes reject nonpositive or fractional word lengths.
+- Packed English meanings and shiritori lists skip incomplete rows. Idiom and saying searches ignore case in the written form and reading as well as in the meanings.
+- The children's name filter recognizes stretched spellings of words that make a name into a joke.
+- The README and setup guides describe which dictionary files the loader fetches.
+
+### Changed
+
+- Refreshed the Japanese lists from the Electronic Dictionary Research and Development Group's JMdict and KANJIDIC2 releases of 2026-12-05. The kana lists gained 216 accepted guesses. The phrase lists now contain 2,011 idioms, 931 proverbs and 1,837 four-character compounds. The standard answer pools for four and five kana changed, which can change their daily words. The three-kana and easy answer pools kept their order.
+
 ## [1.12.0] - 2026-12-06
 A minor version: the game and the command line speak French and German. Nothing that 1.11.0 gave changes.
 

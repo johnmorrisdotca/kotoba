@@ -2,12 +2,12 @@
   "measured": "esbuild 0.28.2, bundled, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
-      "minified": 47793,
-      "gzip": 15067
+      "minified": 48011,
+      "gzip": 15203
     },
     "./children-filter": {
       "minified": 11045,
-      "gzip": 5058
+      "gzip": 5052
     },
     "./words-en": {
       "minified": 186711,
@@ -30,36 +30,36 @@
       "gzip": 49859
     },
     "./kana-3": {
-      "minified": 58308,
-      "gzip": 40273
+      "minified": 58434,
+      "gzip": 40370
     },
     "./kana-4": {
-      "minified": 166958,
-      "gzip": 112562
+      "minified": 167338,
+      "gzip": 112845
     },
     "./kana-5": {
-      "minified": 191109,
-      "gzip": 120244
+      "minified": 191504,
+      "gzip": 120501
     },
     "./idioms-ja": {
-      "minified": 304187,
-      "gzip": 79595
+      "minified": 304442,
+      "gzip": 79670
     },
     "./shiritori-ja": {
-      "minified": 331000,
-      "gzip": 106248
+      "minified": 331298,
+      "gzip": 106387
     },
     "./proverbs-ja": {
-      "minified": 194255,
-      "gzip": 51690
+      "minified": 194690,
+      "gzip": 51826
     },
     "./yojijukugo-ja": {
-      "minified": 260223,
-      "gzip": 81338
+      "minified": 261018,
+      "gzip": 81627
     },
     "./cli": {
-      "minified": 936588,
-      "gzip": 472883
+      "minified": 937634,
+      "gzip": 473599
     },
     "./meanings-en-4": {
       "minified": 145113,
@@ -74,24 +74,24 @@
       "gzip": 193538
     },
     "./meanings-en": {
-      "minified": 988610,
-      "gzip": 364319
+      "minified": 988668,
+      "gzip": 364350
     },
     "./load": {
-      "minified": 894688,
-      "gzip": 459108
+      "minified": 895589,
+      "gzip": 459747
     },
     "./play": {
-      "minified": 957575,
-      "gzip": 479847
+      "minified": 958625,
+      "gzip": 480587
     },
     "./element": {
-      "minified": 965019,
-      "gzip": 482303
+      "minified": 966069,
+      "gzip": 483082
     },
     "./element/define": {
-      "minified": 965024,
-      "gzip": 482308
+      "minified": 966074,
+      "gzip": 483086
     }
   }
 }

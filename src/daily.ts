@@ -57,12 +57,12 @@ export function isDayKey(text: unknown): text is DayKey {
 
 /**
  * The calendar day a moment falls on, as `YYYY-MM-DD`: in UTC unless an IANA
- * time zone such as `Asia/Tokyo` is named. A name is passed on to `Intl`, which
- * throws a `RangeError` for a zone it does not know.
+ * time zone such as `Asia/Tokyo` is named. Throws a `RangeError` for an invalid
+ * moment, an unknown zone or a local year outside 0000–9999.
  *
  * @param moment - A Date or Unix milliseconds to interpret.
  * @param zone - An optional IANA time zone; UTC when omitted.
- * @returns The calendar day a moment falls on, as `YYYY-MM-DD`: in UTC unless an IANA time zone such as `Asia/Tokyo` is named. A name is passed on to `Intl`, which throws a `RangeError` for a zone it does not know.
+ * @returns The calendar day in the requested zone, in four-digit ISO years.
  * @example
  * ```ts
  * import { dayKey } from "@johnmorrisdotca/kotoba";
@@ -73,18 +73,26 @@ export function isDayKey(text: unknown): text is DayKey {
 export function dayKey(moment: Date | number = new Date(), zone?: string): DayKey {
   const date = typeof moment === "number" ? new Date(moment) : moment;
   if (Number.isNaN(date.getTime())) throw new RangeError("not a moment in time");
-  if (zone === undefined || zone === "UTC") {
-    const year = String(date.getUTCFullYear()).padStart(4, "0");
-    return `${year}-${String(date.getUTCMonth() + 1).padStart(2, "0")}-${String(date.getUTCDate()).padStart(2, "0")}`;
+  let year = date.getUTCFullYear();
+  let month = date.getUTCMonth() + 1;
+  let day = date.getUTCDate();
+  if (zone !== undefined && zone !== "UTC") {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      calendar: "gregory",
+      timeZone: zone,
+      era: "short",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(date);
+    const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((one) => one.type === type)?.value;
+    year = Number(part("year"));
+    if (part("era") === "BC") year = 1 - year;
+    month = Number(part("month"));
+    day = Number(part("day"));
   }
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: zone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(date);
-  const part = (type: string) => parts.find((one) => one.type === type)?.value ?? "";
-  return `${part("year").padStart(4, "0")}-${part("month")}-${part("day")}`;
+  if (year < 0 || year > 9999) throw new RangeError("calendar year is outside 0000–9999");
+  return `${String(year).padStart(4, "0")}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 }
 
 /** How many days after 1970-01-01 a day is, counting the calendar and nothing else: a day has no hours here.

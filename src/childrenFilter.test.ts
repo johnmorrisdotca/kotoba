@@ -102,6 +102,8 @@ describe("children's text filter", () => {
       "D1ck hard",
       "d!ck hard",
       "Diiick hard",
+      "Biiigger Dick",
+      "Dick suuuccks",
       "D.i.c.k hard",
       "Dikk Hard",
       "Dic Hard",

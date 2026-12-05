@@ -177,7 +177,7 @@ function blocked(text: string, language: Exclude<Language, "all">): string | und
     const once = (part: string) => part.replace(/(.)\1+/g, "$1");
     const isName = (part: string) =>
       [part, part.replace(/e?s$/, "")].some((form) => NAME_WORDS.has(form) || NAME_ONCE.has(once(form)));
-    const isJoke = (part: string) => SUGGESTIVE.has(part) || SUGGESTIVE.has(once(part));
+    const isJoke = (part: string) => SUGGESTIVE.has(part) || SUGGESTIVE_ONCE.has(once(part));
     const name = tokens.find(isName);
     const joke = name && tokens.find((part) => part !== name && isJoke(part));
     if (name && joke) return `${joke} ${name}`;

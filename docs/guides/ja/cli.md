@@ -13,7 +13,7 @@ const result = await runCli(["mark","apple","alley"],{locale:"en-US"});
 console.log(result.code,result.out.trim(),result.err);
 ```
 
-辞書を読み込むコマンドがあるので`runCli`は非同期です。プロセスへ直接書かず、出力、エラー、終了コードを返します。0、1、2は成功、拒否された要求、不正な使用法を区別します。`npx @johnmorrisdotca/kotoba --help`で各コマンドと設定を確認します。自動処理の再現には日付とロケールを渡します。
+辞書を読み込むコマンドがあるので`runCli`は非同期です。出力、エラー、終了コードを返します。0、1、2は成功、拒否された要求、不正な使用法を区別します。`npx @johnmorrisdotca/kotoba --help`で`check`、`list`、`mark`、`daily`、`lists`の使い方を確認できます。自動処理の再現には日付とロケールを渡します。
 
 ## 答えを持つホスト
 

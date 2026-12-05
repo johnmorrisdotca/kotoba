@@ -80,8 +80,8 @@ dayKey(moment?: Date | number, zone?: string): DayKey
 ```
 
 The calendar day a moment falls on, as `YYYY-MM-DD`: in UTC unless an IANA
-time zone such as `Asia/Tokyo` is named. A name is passed on to `Intl`, which
-throws a `RangeError` for a zone it does not know.
+time zone such as `Asia/Tokyo` is named. Throws a `RangeError` for an invalid
+moment, an unknown zone or a local year outside 0000–9999.
 
 <a id="main-DayKey"></a>
 
@@ -752,10 +752,10 @@ submitWordGame(game: WordGame, words: WordGameWords, now?: number): WordGameSubm
 ```
 
 The guess being typed sent in, `now` being the time in milliseconds. Kana
-still waiting as romaji are finished first (`finishRomaji`). A guess that is
-too short, or not in the list, is not taken: the round comes back with what
-was typed kept, and says why. A guess that is taken ends the round when it is
-the hidden word or the last guess, and the round is then scored.
+still waiting as romaji are finished first (`finishRomaji`). The exact
+hidden word is accepted even when it is outside the dictionary. For a
+refused guess, the round keeps what was typed and says why. An accepted
+guess ends the round when it finds the hidden word or uses the last row.
 
 <a id="main-toggleSize"></a>
 
@@ -1152,7 +1152,7 @@ JA_WORDS_3: { release: string; alphabet: string; codes: string; easy: string; an
 ```
 
 THE 3-KANA WORDS FOR GOMOJI. Written by `scripts/word-lists-ja.mjs` from
-JMdict, release 2026-11-04. Never edited by hand; the monthly refresh
+JMdict, release 2026-12-05. Never edited by hand; the monthly refresh
 (.github/workflows/jmdict-refresh.yml) runs the script again.
 
 JMdict is the property of the Electronic Dictionary Research and Development
@@ -1160,7 +1160,7 @@ Group (EDRDG), used under the Creative Commons Attribution-ShareAlike 4.0
 licence and the Group's conditions: https://www.edrdg.org/edrdg/licence.html.
 This list is derived from it and is under the same licence.
 
-900 easy answers, 2000 answers at medium and hard, 16298 words that may be guessed.
+900 easy answers, 2000 answers at medium and hard, 16340 words that may be guessed.
 Each word is written one character a kana through `alphabet` and `codes`,
 the words run together with nothing between them (`kanaWords.ts` reads them).
 
@@ -1177,7 +1177,7 @@ JA_WORDS_4: { release: string; alphabet: string; codes: string; easy: string; an
 ```
 
 THE 4-KANA WORDS FOR GOMOJI. Written by `scripts/word-lists-ja.mjs` from
-JMdict, release 2026-11-04. Never edited by hand; the monthly refresh
+JMdict, release 2026-12-05. Never edited by hand; the monthly refresh
 (.github/workflows/jmdict-refresh.yml) runs the script again.
 
 JMdict is the property of the Electronic Dictionary Research and Development
@@ -1185,7 +1185,7 @@ Group (EDRDG), used under the Creative Commons Attribution-ShareAlike 4.0
 licence and the Group's conditions: https://www.edrdg.org/edrdg/licence.html.
 This list is derived from it and is under the same licence.
 
-900 easy answers, 2000 answers at medium and hard, 38661 words that may be guessed.
+900 easy answers, 2000 answers at medium and hard, 38756 words that may be guessed.
 Each word is written one character a kana through `alphabet` and `codes`,
 the words run together with nothing between them (`kanaWords.ts` reads them).
 
@@ -1202,7 +1202,7 @@ JA_WORDS_5: { release: string; alphabet: string; codes: string; easy: string; an
 ```
 
 THE 5-KANA WORDS FOR GOMOJI. Written by `scripts/word-lists-ja.mjs` from
-JMdict, release 2026-11-04. Never edited by hand; the monthly refresh
+JMdict, release 2026-12-05. Never edited by hand; the monthly refresh
 (.github/workflows/jmdict-refresh.yml) runs the script again.
 
 JMdict is the property of the Electronic Dictionary Research and Development
@@ -1210,7 +1210,7 @@ Group (EDRDG), used under the Creative Commons Attribution-ShareAlike 4.0
 licence and the Group's conditions: https://www.edrdg.org/edrdg/licence.html.
 This list is derived from it and is under the same licence.
 
-900 easy answers, 2000 answers at medium and hard, 35179 words that may be guessed.
+900 easy answers, 2000 answers at medium and hard, 35258 words that may be guessed.
 Each word is written one character a kana through `alphabet` and `codes`,
 the words run together with nothing between them (`kanaWords.ts` reads them).
 
@@ -1227,7 +1227,7 @@ JA_IDIOMS: PackedIdioms
 ```
 
 THE JAPANESE IDIOMS. Written by `scripts/word-lists-ja-phrases.mjs` from JMdict,
-release 2026-11-04, and KANJIDIC2, 2026-11-04. Never edited by hand; the monthly refresh
+release 2026-12-05, and KANJIDIC2, 2026-12-05. Never edited by hand; the monthly refresh
 (.github/workflows/jmdict-refresh.yml) runs the script again.
 
 JMdict and KANJIDIC2 are the property of the Electronic Dictionary Research and
@@ -1235,8 +1235,8 @@ Development Group (EDRDG), used under the Creative Commons Attribution-ShareAlik
 4.0 licence and the Group's conditions: https://www.edrdg.org/edrdg/licence.html.
 This list is derived from them and under the same licence.
 
-1397 that JMdict marks idiomatic and 612 expressions taken by this package's own rule;
-1051 written only in kanji taught in elementary school; 41 marked common.
+1398 that JMdict marks idiomatic and 613 expressions taken by this package's own rule;
+1052 written only in kanji taught in elementary school; 41 marked common.
 
 ## `@johnmorrisdotca/kotoba/shiritori-ja`
 
@@ -1251,7 +1251,7 @@ JA_SHIRITORI: { release: string; rows: string; }
 ```
 
 THE SHIRITORI WORDS. Written by `scripts/word-lists-ja-phrases.mjs` from JMdict,
-release 2026-11-04. Never edited by hand; the monthly refresh
+release 2026-12-05. Never edited by hand; the monthly refresh
 (.github/workflows/jmdict-refresh.yml) runs the script again.
 
 JMdict and KANJIDIC2 are the property of the Electronic Dictionary Research and
@@ -1275,7 +1275,7 @@ JA_PROVERBS: PackedSayings
 ```
 
 THE PROVERBS. Written by `scripts/word-lists-ja-phrases.mjs` from JMdict,
-release 2026-11-04, and KANJIDIC2, 2026-11-04. Never edited by hand; the monthly refresh
+release 2026-12-05, and KANJIDIC2, 2026-12-05. Never edited by hand; the monthly refresh
 (.github/workflows/jmdict-refresh.yml) runs the script again.
 
 JMdict and KANJIDIC2 are the property of the Electronic Dictionary Research and
@@ -1283,8 +1283,8 @@ Development Group (EDRDG), used under the Creative Commons Attribution-ShareAlik
 4.0 licence and the Group's conditions: https://www.edrdg.org/edrdg/licence.html.
 This list is derived from them and under the same licence.
 
-929 entries JMdict marks as proverbs, one a written form, in the order of the reading;
-409 written only in kanji taught in elementary school; 1 marked common.
+931 entries JMdict marks as proverbs, one a written form, in the order of the reading;
+410 written only in kanji taught in elementary school; 1 marked common.
 
 ## `@johnmorrisdotca/kotoba/yojijukugo-ja`
 
@@ -1299,7 +1299,7 @@ JA_YOJIJUKUGO: PackedSayings
 ```
 
 THE FOUR-CHARACTER COMPOUNDS. Written by `scripts/word-lists-ja-phrases.mjs` from JMdict,
-release 2026-11-04, and KANJIDIC2, 2026-11-04. Never edited by hand; the monthly refresh
+release 2026-12-05, and KANJIDIC2, 2026-12-05. Never edited by hand; the monthly refresh
 (.github/workflows/jmdict-refresh.yml) runs the script again.
 
 JMdict and KANJIDIC2 are the property of the Electronic Dictionary Research and
@@ -1307,7 +1307,7 @@ Development Group (EDRDG), used under the Creative Commons Attribution-ShareAlik
 4.0 licence and the Group's conditions: https://www.edrdg.org/edrdg/licence.html.
 This list is derived from them and under the same licence.
 
-1832 entries JMdict marks as yojijukugo, one a written form, in the order of the reading;
+1837 entries JMdict marks as yojijukugo, one a written form, in the order of the reading;
 656 written only in kanji taught in elementary school; 168 marked common.
 
 ## `@johnmorrisdotca/kotoba/cli`

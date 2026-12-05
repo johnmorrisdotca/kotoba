@@ -82,7 +82,14 @@ describe("a round of letters", () => {
 
   it("takes a guess from the answers even when `allowed` does not list it", () => {
     const only = { allowed: new Set<string>(), answers: ["crane"] };
-    expect(submitWordGame(typed(startWordGame("en", 5, "crane"), "crane"), only).refused).toBeNull();
+    expect(submitWordGame(typed(startWordGame("en", 5, "react"), "crane"), only).refused).toBeNull();
+  });
+
+  it("accepts the host's exact answer outside both dictionary tiers", () => {
+    const done = submitWordGame(typed(startWordGame("en", 5, "zzzzz"), "zzzzz"), words, 4000);
+    expect(done.refused).toBeNull();
+    expect(done.game.status).toBe("won");
+    expect(done.game.guesses).toEqual(["zzzzz"]);
   });
 
   it("is won by the hidden word, scored from the guesses and the time", () => {
@@ -181,5 +188,14 @@ describe("a round of kana", () => {
   it("refuses a kana guess too short or not in the list", () => {
     expect(submitWordGame(typed(start(), "sa"), kana).refused).toBe("too-short");
     expect(submitWordGame(typed(start(), "nanana"), kana).refused).toBe("not-a-word");
+  });
+
+  it("accepts a host's kana answer outside the dictionary after settling romaji", () => {
+    const dictionary = { allowed: new Set<string>() };
+    expect(submitWordGame(typed(start("かばん"), "kahan"), dictionary).refused).toBe("not-a-word");
+    const done = submitWordGame(typed(start("かばん"), "kaban"), dictionary);
+    expect(done.refused).toBeNull();
+    expect(done.game.status).toBe("won");
+    expect(done.game.guesses).toEqual(["かばん"]);
   });
 });
