@@ -11,6 +11,7 @@ All notable changes to this project are written here. The format follows
 - Corrected setup examples, dictionary counts and CLI documentation. The README check now verifies documented example output.
 - Daily dates handle year 0000 in named time zones and reject dates outside the supported calendar range.
 - A host's custom answer can win a round even when it is absent from the dictionary. Shared guess codes reject nonpositive or fractional word lengths.
+- Packed English meanings and shiritori lists skip incomplete rows. Idiom and saying searches ignore case in the written form and reading as well as in the meanings.
 
 ## [1.11.0] - 2026-11-09
 A minor version: a new entry point, `/children-filter`. Nothing that 1.10.0 gave changes.

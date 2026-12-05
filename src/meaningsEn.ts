@@ -30,7 +30,7 @@ export type PackedMeanings = {
  * Reads a stored list of meanings into a map from word to line.
  *
  * @param packed - `EN_MEANINGS_5` and the like, from the lists' modules, or a table of your own in the same shape.
- * @returns Each word's line.
+ * @returns Each word's line, skipping rows without a word and a definition.
  * @example
  * ```ts
  * import { readMeanings } from "@johnmorrisdotca/kotoba/meanings-en";
@@ -39,12 +39,15 @@ export type PackedMeanings = {
  * ```
  */
 export function readMeanings(packed: PackedMeanings): Map<string, string> {
-  return new Map(
-    packed.rows.split("\n").map((row) => {
-      const at = row.indexOf("\t");
-      return [row.slice(0, at), row.slice(at + 1)] as const;
-    }),
-  );
+  const meanings = new Map<string, string>();
+  for (const row of packed.rows.split("\n")) {
+    const at = row.indexOf("\t");
+    if (at < 1) continue;
+    const word = row.slice(0, at).trim();
+    const line = row.slice(at + 1).trim();
+    if (word && line) meanings.set(word, line);
+  }
+  return meanings;
 }
 
 const pieces: Record<number, () => Promise<PackedMeanings>> = {

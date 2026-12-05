@@ -110,7 +110,7 @@ export function searchIdioms(idioms: readonly Idiom[], text: string): Idiom[] {
   const needle = text.trim().toLowerCase();
   if (needle === "") return [...idioms];
   return idioms.filter((one) =>
-    `${one.idiom}\n${one.reading}\n${one.meanings.join("\n").toLowerCase()}`.includes(needle),
+    `${one.idiom}\n${one.reading}\n${one.meanings.join("\n")}`.toLowerCase().includes(needle),
   );
 }
 
@@ -203,7 +203,7 @@ export function searchSayings(sayings: readonly Saying[], text: string): Saying[
   const needle = text.trim().toLowerCase();
   if (needle === "") return [...sayings];
   return sayings.filter((one) =>
-    `${one.saying}\n${one.reading}\n${one.meanings.join("\n").toLowerCase()}`.includes(needle),
+    `${one.saying}\n${one.reading}\n${one.meanings.join("\n")}`.toLowerCase().includes(needle),
   );
 }
 
@@ -231,7 +231,7 @@ export type ShiritoriWord = {
  * Reads the stored shiritori list into plain rows, commonest first.
  *
  * @param packed - `JA_SHIRITORI`, from `@johnmorrisdotca/kotoba/shiritori-ja`: its `rows` hold one word a line, reading, word and meaning separated by tabs.
- * @returns Every word, commonest first.
+ * @returns The complete rows, in the order given.
  * @example
  * ```ts
  * import { readShiritoriWords, shiritoriChoices } from "@johnmorrisdotca/kotoba";
@@ -241,8 +241,10 @@ export type ShiritoriWord = {
  * ```
  */
 export function readShiritoriWords(packed: { readonly release: string; readonly rows: string }): ShiritoriWord[] {
-  return packed.rows.split("\n").map((row) => {
-    const [reading, word, meaning] = row.split("\t") as [string, string, string];
-    return { reading, word, meaning };
-  });
+  const words: ShiritoriWord[] = [];
+  for (const row of packed.rows.split("\n")) {
+    const [reading, word, meaning] = row.split("\t").map((field) => field.trim());
+    if (reading && word && meaning) words.push({ reading, word, meaning });
+  }
+  return words;
 }

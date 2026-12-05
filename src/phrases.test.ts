@@ -67,9 +67,24 @@ describe("the idioms", () => {
     expect(found("  ")).toHaveLength(idioms.length);
     expect(found("no such phrase anywhere")).toEqual([]);
   });
+
+  it("ignores case in the written form and reading of a host row", () => {
+    const own = readIdioms({ release: "test", idioms: [["A型", "Bがた", ["gloss"], 1, 0, 0]] });
+    expect(searchIdioms(own, "a型")).toEqual(own);
+    expect(searchIdioms(own, "bがた")).toEqual(own);
+  });
 });
 
 describe("the shiritori words", () => {
+  it("reads complete packed rows and handles both LF and CRLF endings", () => {
+    const rows = "いぬ\t犬\tdog\r\n\r\nねこ\t猫\nさくら\t桜\tcherry tree\n";
+    expect(readShiritoriWords({ release: "test", rows })).toEqual([
+      { reading: "いぬ", word: "犬", meaning: "dog" },
+      { reading: "さくら", word: "桜", meaning: "cherry tree" },
+    ]);
+    expect(readShiritoriWords({ release: "test", rows: "" })).toEqual([]);
+  });
+
   it("are everyday nouns, one a reading, each with a word and a meaning", () => {
     expect(words.length).toBeGreaterThan(5000);
     expect(new Set(words.map((one) => one.reading)).size).toBe(words.length);
@@ -158,5 +173,11 @@ describe("the proverbs and the four-character compounds", () => {
     expect(found(yoji, "two birds")).toContain("一石二鳥");
     expect(found(yoji, "  ")).toHaveLength(yoji.length);
     expect(found(yoji, "no such saying anywhere")).toEqual([]);
+  });
+
+  it("ignores case in the written form and reading of a host row", () => {
+    const own = readSayings({ release: "test", sayings: [["A型", "Bがた", ["gloss"], 0, 0]] });
+    expect(searchSayings(own, "a型")).toEqual(own);
+    expect(searchSayings(own, "bがた")).toEqual(own);
   });
 });
