@@ -13,6 +13,10 @@ All notable changes to this project are written here. The format follows
 - A host's custom answer can win a round even when it is absent from the dictionary. Shared guess codes reject nonpositive or fractional word lengths.
 - Packed English meanings and shiritori lists skip incomplete rows. Idiom and saying searches ignore case in the written form and reading as well as in the meanings.
 
+### Changed
+
+- Refreshed the Japanese lists from the Electronic Dictionary Research and Development Group's JMdict and KANJIDIC2 releases of 2026-12-05. The kana lists gained 216 accepted guesses. The phrase lists now contain 2,011 idioms, 931 proverbs and 1,837 four-character compounds. The standard answer pools for four and five kana changed, which can change their daily words. The three-kana and easy answer pools kept their order.
+
 ## [1.11.0] - 2026-11-09
 A minor version: a new entry point, `/children-filter`. Nothing that 1.10.0 gave changes.
 

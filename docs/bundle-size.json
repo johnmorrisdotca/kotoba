@@ -30,36 +30,36 @@
       "gzip": 49859
     },
     "./kana-3": {
-      "minified": 58308,
-      "gzip": 40273
+      "minified": 58434,
+      "gzip": 40370
     },
     "./kana-4": {
-      "minified": 166958,
-      "gzip": 112562
+      "minified": 167338,
+      "gzip": 112845
     },
     "./kana-5": {
-      "minified": 191109,
-      "gzip": 120244
+      "minified": 191504,
+      "gzip": 120501
     },
     "./idioms-ja": {
-      "minified": 304187,
-      "gzip": 79595
+      "minified": 304442,
+      "gzip": 79670
     },
     "./shiritori-ja": {
-      "minified": 331000,
-      "gzip": 106248
+      "minified": 331298,
+      "gzip": 106387
     },
     "./proverbs-ja": {
-      "minified": 194255,
-      "gzip": 51690
+      "minified": 194690,
+      "gzip": 51826
     },
     "./yojijukugo-ja": {
-      "minified": 260223,
-      "gzip": 81338
+      "minified": 261018,
+      "gzip": 81627
     },
     "./cli": {
-      "minified": 923192,
-      "gzip": 468799
+      "minified": 924093,
+      "gzip": 469492
     },
     "./meanings-en-4": {
       "minified": 145113,
@@ -78,20 +78,20 @@
       "gzip": 364350
     },
     "./load": {
-      "minified": 894688,
-      "gzip": 459108
+      "minified": 895589,
+      "gzip": 459747
     },
     "./play": {
-      "minified": 944226,
-      "gzip": 475427
+      "minified": 945127,
+      "gzip": 476089
     },
     "./element": {
-      "minified": 951586,
-      "gzip": 477819
+      "minified": 952487,
+      "gzip": 478494
     },
     "./element/define": {
-      "minified": 951591,
-      "gzip": 477827
+      "minified": 952492,
+      "gzip": 478500
     }
   }
 }

@@ -96,7 +96,7 @@ npx @johnmorrisdotca/kotoba check crane
   per shuffle.
 - **Shiritori**, the Japanese word chain: what a word starts and ends on, house
   rules, a judge for each word, and a list of 6,390 everyday nouns to play from.
-- **Japanese idioms, proverbs and four-character compounds**: 2,009 set phrases, 929 proverbs and 1,832 compounds from JMdict with their readings and English meanings, nothing vulgar, derogatory or about sex.
+- **Japanese idioms, proverbs and four-character compounds**: 2,011 set phrases, 931 proverbs and 1,837 compounds from JMdict with their readings and English meanings, nothing vulgar, derogatory or about sex.
 - **A board you can put on a page** (`/play`), with the keyboards of English,
   French (AZERTY), German (QWERTZ, with ä ö ü) and kana typed in romaji; marks that never rely on colour alone; and CSS variables to theme it.
 - **A command line**: look a word up, list a list, mark a guess, give the word
@@ -612,11 +612,11 @@ may be guessed.
 | `@johnmorrisdotca/kotoba/pop-answers` | `POP_ANSWERS`, `POP_CATEGORIES` | Pop-culture answers, each with its category as a clue |
 | `@johnmorrisdotca/kotoba/pop-guesses` | `POP_GUESSES` | Dictionary guesses at three and seven letters for the pop list |
 | `@johnmorrisdotca/kotoba/kana-3`, `/kana-4`, `/kana-5` | `JA_WORDS_3`, `JA_WORDS_4`, `JA_WORDS_5` | Japanese words of three, four and five kana, packed; read with `unpack` |
-| `@johnmorrisdotca/kotoba/idioms-ja` | `JA_IDIOMS` | 2,009 Japanese set phrases: written form, reading, English meanings, and whose judgement put each there; read with `readIdioms` |
+| `@johnmorrisdotca/kotoba/idioms-ja` | `JA_IDIOMS` | 2,011 Japanese set phrases: written form, reading, English meanings, and whose judgement put each there; read with `readIdioms` |
 | `@johnmorrisdotca/kotoba/shiritori-ja` | `JA_SHIRITORI` | 6,390 everyday Japanese nouns, one a reading, commonest first, for a word chain; read with `readShiritoriWords` |
 | `@johnmorrisdotca/kotoba/meanings-en` | `englishMeaning`, `readMeanings` | What an English word means, one short line, from Open English WordNet: `englishMeaning(word, words)` fetches the file for the word's length |
 | `@johnmorrisdotca/kotoba/meanings-en-4`, `/meanings-en-5`, `/meanings-en-6` | `EN_MEANINGS_4`, `EN_MEANINGS_5`, `EN_MEANINGS_6` | 2,614, 5,363 and 8,845 words, each with a short definition. Read with `readMeanings`. |
-| `@johnmorrisdotca/kotoba/proverbs-ja`, `/yojijukugo-ja` | `JA_PROVERBS`, `JA_YOJIJUKUGO` | 929 proverbs and 1,832 four-character compounds, each with its reading and English meanings; read with `readSayings` |
+| `@johnmorrisdotca/kotoba/proverbs-ja`, `/yojijukugo-ja` | `JA_PROVERBS`, `JA_YOJIJUKUGO` | 931 proverbs and 1,837 four-character compounds, each with its reading and English meanings; read with `readSayings` |
 | `@johnmorrisdotca/kotoba/children-filter` | `checkText`, `isClean` | A check for names children type ([guide](docs/guides/children-filter.md)) |
 
 `readWordLists(data, size)` reads one length of an alphabet list; `unpack(packed,
@@ -635,9 +635,9 @@ the lists):
 | Deutsch | 4 | 339 | 677 | 1976 |
 | Deutsch | 5 | 569 | 1138 | 5032 |
 | Deutsch | 6 | 850 | 1701 | 10608 |
-| かな | 3 | 900 | 2000 | 16298 |
-| かな | 4 | 900 | 2000 | 38661 |
-| かな | 5 | 900 | 2000 | 35179 |
+| かな | 3 | 900 | 2000 | 16340 |
+| かな | 4 | 900 | 2000 | 38756 |
+| かな | 5 | 900 | 2000 | 35258 |
 
 
 ## The rules
