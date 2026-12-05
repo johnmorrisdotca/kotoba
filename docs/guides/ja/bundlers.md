@@ -13,7 +13,7 @@ npm install @johnmorrisdotca/kotoba
 # or: yarn add @johnmorrisdotca/kotoba
 ```
 
-どれも ES モジュールで、入口が別々なので、バンドラーは読み込んだものだけを残します。単語リストはそれぞれ別のファイルで、その言語と長さで遊ぶときに取得されます。`@johnmorrisdotca/kotoba/element/define` は `<kotoba-game>` のタグを一度だけ登録します。
+各エントリーポイントは ES モジュールです。バンドラーは辞書のインポートを別々のファイルに分けられます。英語、フランス語、ドイツ語は、言語ごとに一つの辞書ファイルを読み込みます。日本語は、選んだかなの長さに対応するファイルを読み込みます。`@johnmorrisdotca/kotoba/element/define` は `<kotoba-game>` のタグを一度だけ登録します。
 
 ## Vite
 

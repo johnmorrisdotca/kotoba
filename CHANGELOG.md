@@ -13,6 +13,7 @@ All notable changes to this project are written here. The format follows
 - A host's custom answer can win a round even when it is absent from the dictionary. Shared guess codes reject nonpositive or fractional word lengths.
 - Packed English meanings and shiritori lists skip incomplete rows. Idiom and saying searches ignore case in the written form and reading as well as in the meanings.
 - The children's name filter recognizes stretched spellings of words that make a name into a joke.
+- The README and setup guides describe which dictionary files the loader fetches.
 
 ### Changed
 

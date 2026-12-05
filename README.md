@@ -293,8 +293,9 @@ import { loadWordList } from "@johnmorrisdotca/kotoba/load";
 const kana = await loadWordList("ja", 4);   // { easy, answers, allowed, release }, or null for a size there is no list of
 ```
 
-`loadWordList` reads one list by language and size and fetches nothing else. The
-command line is built on it.
+`loadWordList` returns one length from the requested language. English, French
+and German load one module per language. Japanese loads one module per kana
+length. The command line uses the same loader.
 
 ### 7. A tag, Vite, webpack and an iframe
 

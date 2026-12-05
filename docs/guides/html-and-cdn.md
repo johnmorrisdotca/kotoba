@@ -5,7 +5,7 @@ order: 13
 description: "Put a Kotoba word game on a plain page with one script tag from jsDelivr or unpkg."
 ---
 
-A page needs no build step. The `element/define` entry registers the `<kotoba-game>` tag; a script tag from a CDN loads it, and the tag draws the game in the page. The word list the game needs is fetched from the same CDN, only for the language and length played.
+A page needs no build step. Load `element/define` from a CDN to register `<kotoba-game>`, which draws the game on the page. The board fetches its dictionary from the same CDN. English, French and German have one file per language. Japanese has a separate file for each kana length.
 
 ## jsDelivr
 
