@@ -299,42 +299,50 @@ describe("package.json", () => {
   });
 });
 
-describe("docs/strings-ja.md", () => {
-  const escapeCell = (text) => text.replaceAll("|", "\\|").replaceAll("\n", "<br>");
-  const lines = [
-    "# Kotoba's words, in English and Japanese",
-    "",
-    "Made from `src/strings.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.",
-    "",
-    "**The Japanese has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please",
-    "open a *Fix a translation* issue with the string's name. `{n}` and the other braces are filled in when shown.",
-    "Names that begin `cli` are the command line's; the others are the game's.",
-    "",
-    "| Name | English | Japanese |",
-    "| --- | --- | --- |",
-    ...Object.keys(KOTOBA_STRINGS.en)
-      .filter((key) => key !== "cliUsage")
-      .map((key) => `| \`${key}\` | ${escapeCell(KOTOBA_STRINGS.en[key])} | ${escapeCell(KOTOBA_STRINGS.ja[key])} |`),
-    "",
-    "## The command line's help",
-    "",
-    "`cliUsage`, in English:",
-    "",
-    "```",
-    KOTOBA_STRINGS.en.cliUsage.trimEnd(),
-    "```",
-    "",
-    "and in Japanese:",
-    "",
-    "```",
-    KOTOBA_STRINGS.ja.cliUsage.trimEnd(),
-    "```",
-    "",
-  ];
-  const made = lines.join("\n");
+for (const [code, name] of [
+  ["ja", "Japanese"],
+  ["fr", "French"],
+  ["de", "German"],
+]) {
+  describe(`docs/strings-${code}.md`, () => {
+    const escapeCell = (text) => text.replaceAll("|", "\\|").replaceAll("\n", "<br>");
+    const lines = [
+      `# Kotoba's words, in English and ${name}`,
+      "",
+      "Made from `src/strings.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.",
+      "",
+      `**The ${name} has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please`,
+      "open a *Fix a translation* issue with the string's name. `{n}` and the other braces are filled in when shown.",
+      "Names that begin `cli` are the command line's; the others are the game's.",
+      "",
+      `| Name | English | ${name} |`,
+      "| --- | --- | --- |",
+      ...Object.keys(KOTOBA_STRINGS.en)
+        .filter((key) => key !== "cliUsage")
+        .map(
+          (key) => `| \`${key}\` | ${escapeCell(KOTOBA_STRINGS.en[key])} | ${escapeCell(KOTOBA_STRINGS[code][key])} |`,
+        ),
+      "",
+      "## The command line's help",
+      "",
+      "`cliUsage`, in English:",
+      "",
+      "```",
+      KOTOBA_STRINGS.en.cliUsage.trimEnd(),
+      "```",
+      "",
+      `and in ${name}:`,
+      "",
+      "```",
+      KOTOBA_STRINGS[code].cliUsage.trimEnd(),
+      "```",
+      "",
+    ];
+    const made = lines.join("\n");
 
-  it("is what the source makes: run `pnpm docs:make` after changing a string", () => {
-    if (process.env.UPDATE_DOCS === "1") writeFileSync("docs/strings-ja.md", made);
-    expect(readFileSync("docs/strings-ja.md", "utf8")).toBe(made);
+    it("is what the source makes: run `pnpm docs:make` after changing a string", () => {
+      if (process.env.UPDATE_DOCS === "1") writeFileSync(`docs/strings-${code}.md`, made);
+      expect(readFileSync(`docs/strings-${code}.md`, "utf8")).toBe(made);
+    });
   });
-});
+}

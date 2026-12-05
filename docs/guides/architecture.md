@@ -35,7 +35,9 @@ src/
 ├── play.ts          the board you can put on a page, and its stylesheet
 ├── playGuide.ts     the colour guide: its button and the dialog that explains every colour and arrow
 ├── playResult.ts    the card that shows the answer when a round is over
-├── strings.ts       every word Kotoba says, in English and Japanese
+├── strings.ts       every word Kotoba says, in English and Japanese, and the table of all four languages
+├── strings-de.data.ts  every word Kotoba says, in German
+├── strings-fr.data.ts  every word Kotoba says, in French
 ├── version.ts       the package's version
 ├── wordScore.ts     what a word scores, won or lost
 ├── kana/  the Japanese side of the games

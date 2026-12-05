@@ -6,6 +6,13 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-06
+A minor version: the game and the command line speak French and German. Nothing that 1.11.0 gave changes.
+
+- **French and German words** for the game (prompts, keys, the colour guide, the marks a screen reader hears) and the command line (its help, its errors and its answers): `locale: "fr"` or `"de"`, `<kotoba-game lang="fr">`, `kotoba --lang de`, or a system language that starts with `fr` or `de`. `kotobaLanguage` reads `fr` and `de` tags (`fr-CA`, `de_DE.UTF-8`), and `<kotoba-game>` reads its `lang` through it, so a regional tag works too. The French follows Canadian typography (no space before `?` or `!`).
+- `docs/strings-fr.md` and `docs/strings-de.md` list every French and German string beside its English, like `docs/strings-ja.md`; a test keeps them in step with the source, and another checks every language has every string with the same places to fill in. Neither has been read by a native speaker yet.
+- The builder and the embed page offer `fr` and `de` for the game's language.
+
 ## [1.11.0] - 2026-11-09
 A minor version: a new entry point, `/children-filter`. Nothing that 1.10.0 gave changes.
 

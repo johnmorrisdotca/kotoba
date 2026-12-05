@@ -73,7 +73,7 @@ Names that begin `cli` are the command line's; the others are the game's.
 | `cliUnknown` | unknown option {part} | 不明なオプションです: {part} |
 | `cliNeeds` | {part} needs a value | {part} には値が必要です |
 | `cliTryHelp` | Try `kotoba --help`. | `kotoba --help` をご覧ください。 |
-| `cliLangBad` | --lang takes en or ja | --lang は en か ja です |
+| `cliLangBad` | --lang takes en, ja, fr or de | --lang は en、ja、fr、de のどれかです |
 | `cliNoCommand` | say what to do: check, list, mark, daily or lists | コマンドを指定してください: check, list, mark, daily, lists |
 | `cliCommandBad` | “{part}” is not a command: check, list, mark, daily or lists | 「{part}」はコマンドではありません: check, list, mark, daily, lists |
 | `cliWordsBad` | --words takes en, fr, de or ja | --words は en, fr, de, ja のいずれかです |
@@ -121,7 +121,7 @@ Options:
       --date <YYYY-MM-DD>      daily: the day (today, in UTC, unless said)
       --zone <zone>            daily: today by an IANA time zone's midnight
   -j, --json                   print JSON (format 1)
-      --lang <en|ja>           English or Japanese (default: your system's)
+      --lang <en|ja|fr|de>     English, Japanese, French or German (default: your system's)
   -h, --help                   this help
   -v, --version                the version
 
@@ -154,7 +154,7 @@ and in Japanese:
       --date <YYYY-MM-DD>      daily: 日付（指定なしは、UTCの今日）
       --zone <zone>            daily: IANAタイムゾーンの午前0時で切り替わる今日
   -j, --json                   JSON（形式1）で表示します
-      --lang <en|ja>           英語または日本語（指定なしはシステムの言語）
+      --lang <en|ja|fr|de>     英語、日本語、フランス語、ドイツ語（指定なしはシステムの言語）
   -h, --help                   このヘルプ
   -v, --version                バージョン
 

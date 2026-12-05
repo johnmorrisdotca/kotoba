@@ -122,7 +122,7 @@ const options = [
     "choice",
     ["Language", "The language of controls and prompts."],
     ["読み上げる言語", "操作ボタンと案内の言語です。"],
-    { choices: ["en", "ja"] },
+    { choices: ["en", "ja", "fr", "de"], choiceLabels: { ja: { de: "ドイツ語" } } },
   ),
   row(
     "label",

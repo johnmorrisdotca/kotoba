@@ -186,7 +186,7 @@ export async function runCli(args: readonly string[], around: CliSurroundings = 
   const wrong = (message: string): CliResult => ({ code: 2, out: "", err: `kotoba: ${message}\n${t.cliTryHelp}\n` });
   const failed = (message: string): CliResult => ({ code: 1, out: "", err: `kotoba: ${message}\n` });
   if (asked.wrong !== null) return wrong(kotobaSay(t[asked.wrong.message], { part: asked.wrong.part }));
-  if (lang !== undefined && lang !== "en" && lang !== "ja") return wrong(t.cliLangBad);
+  if (lang !== undefined && !["en", "ja", "fr", "de"].includes(lang)) return wrong(t.cliLangBad);
   if (asked.flags.has("help")) return { code: 0, out: t.cliUsage, err: "" };
   if (asked.flags.has("version")) return { code: 0, out: `${VERSION}\n`, err: "" };
   const command = asked.words[0];

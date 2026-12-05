@@ -15,6 +15,8 @@ describe("the command line", () => {
     expect(await runCli(["--version"])).toEqual({ code: 0, out: `${VERSION}\n`, err: "" });
     expect((await runCli(["-h"])).out).toBe(KOTOBA_STRINGS.en.cliUsage);
     expect((await runCli(["--help", "--lang", "ja"])).out).toBe(KOTOBA_STRINGS.ja.cliUsage);
+    expect((await runCli(["--help", "--lang", "fr"])).out).toBe(KOTOBA_STRINGS.fr.cliUsage);
+    expect((await runCli(["--help"], { env: { LANG: "de_DE.UTF-8" } })).out).toBe(KOTOBA_STRINGS.de.cliUsage);
     expect((await runCli(["--help"], { env: { LANG: "ja_JP.UTF-8" } })).out).toBe(KOTOBA_STRINGS.ja.cliUsage);
     expect((await runCli(["--help", "--lang", "en"], { env: { LANG: "ja_JP.UTF-8" } })).out).toBe(
       KOTOBA_STRINGS.en.cliUsage,
@@ -170,7 +172,7 @@ describe("the command line", () => {
     expect((await tried(["mark", "crane"])).err).toContain("give the guess and then the hidden word");
     expect((await tried(["mark", "crane", "reacts"])).err).toContain("the guess has 5 letters and the hidden word 6");
     expect((await tried(["mark", "cr4ne", "react"])).err).toContain("“cr4ne” is not made of letters");
-    expect((await tried(["list", "--lang", "fr"])).err).toContain("--lang takes en or ja");
+    expect((await tried(["list", "--lang", "es"])).err).toContain("--lang takes en, ja, fr or de");
     expect((await tried(["list", "--bogus", "--lang", "ja"])).err).toContain("不明なオプションです: --bogus");
     expect((await tried(["list", "--size=4", "--tier=easy"])).code).toBe(0);
   });

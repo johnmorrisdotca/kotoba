@@ -2,7 +2,7 @@ import { embedDay } from "./embed-day.ts";
 import type { WordGame } from "./game.ts";
 import { WORD_LIST_NAMES, WORD_LIST_SIZES, type WordListName } from "./load.ts";
 import { KOTOBA_PLAY_CSS, type KotobaNewGame, type KotobaPlay, type KotobaPlayOptions, mountKotoba } from "./play.ts";
-import type { Language } from "./strings.ts";
+import { kotobaLanguage } from "./strings.ts";
 
 const ElementBase = typeof HTMLElement === "undefined" ? (class {} as typeof HTMLElement) : HTMLElement;
 const isOn = (value: string | null, fallback = true): boolean =>
@@ -293,9 +293,9 @@ export class KotobaGame extends ElementBase {
         hidden: this.#options.hidden,
       };
       const key = JSON.stringify([round, isOn(this.getAttribute("keyboard"), this.#options.keyboard ?? true)]);
-      const locale = (this.getAttribute("lang") ??
-        this.#options.locale ??
-        (this.ownerDocument.documentElement.lang === "ja" ? "ja" : "en")) as Language;
+      const locale = kotobaLanguage(
+        this.getAttribute("lang") ?? this.#options.locale ?? this.ownerDocument.documentElement.lang,
+      );
       if (key === this.#key && this.#mount !== null) {
         this.#mount.setLocale(locale);
         return;

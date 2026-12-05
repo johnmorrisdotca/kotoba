@@ -11,7 +11,7 @@ English, French, German and Japanese (kana) dictionaries for five-letter and oth
   <a href="./NOTICE.md"><img alt="Code MIT; word lists SCOWL, CC BY-SA 4.0" src="https://img.shields.io/badge/licence-MIT%20code%2C%20CC%20BY--SA%20lists-2f5d4a"></a>
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/kotoba/docs/api/main/index.html"><img alt="11.1 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-11.1%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/kotoba/docs/api/main/index.html"><img alt="15.0 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-15.0%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/kotoba#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
@@ -101,7 +101,7 @@ npx @johnmorrisdotca/kotoba check crane
   French (AZERTY), German (QWERTZ, with ä ö ü) and kana typed in romaji; marks that never rely on colour alone; and CSS variables to theme it.
 - **A command line**: look a word up, list a list, mark a guess, give the word
   of the day.
-- **English and Japanese words** for the game and the command line.
+- **English, Japanese, French and German words** for the game and the command line.
 
 ### What's in it
 
@@ -775,7 +775,7 @@ Options:
       --date <YYYY-MM-DD>      daily: the day (today, in UTC, unless said)
       --zone <zone>            daily: today by an IANA time zone's midnight
   -j, --json                   print JSON (format 1)
-      --lang <en|ja>           English or Japanese (default: your system's)
+      --lang <en|ja|fr|de>     English, Japanese, French or German (default: your system's)
   -h, --help                   this help
   -v, --version                the version
 
@@ -903,14 +903,17 @@ Linux, macOS and Windows. A time zone other than UTC for a day uses
 Two things here have a language, and they are chosen apart. **The words** are
 English, French, German and Japanese kana: the `words` option, or `--words`.
 **The game's own words** (its prompts, the keys and the colour guide for the marks, and
-the command line's) are English or Japanese: `locale`, or `--lang`. A French game
-can be played with Japanese prompts.
+the command line's) are English, Japanese, French or German: `locale` (or the tag's
+`lang`), or `--lang`. A French game can be played with Japanese prompts, and a kana
+game with French ones.
 
 **Japanese: included; not yet reviewed by a native reader. Corrections
 welcome.** Every Japanese string is listed beside its English in
 [docs/strings-ja.md](./docs/strings-ja.md), and there is an
 [issue template](https://github.com/johnmorrisdotca/kotoba/issues/new?template=fix-a-translation.md)
-for fixing one. A new language for the words is another matter: it needs a real
+for fixing one. **French and German: included; not yet reviewed by a native reader
+either**, listed the same way in [docs/strings-fr.md](./docs/strings-fr.md) and
+[docs/strings-de.md](./docs/strings-de.md). A new language for the words is another matter: it needs a real
 dictionary of that language whose licence lets its words be shipped, and a
 [suggestion](https://github.com/johnmorrisdotca/kotoba/issues/new?template=suggest-a-word-list.md)
 is the place to start.

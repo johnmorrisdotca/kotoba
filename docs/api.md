@@ -418,7 +418,7 @@ Every string, in both languages. The Japanese has not yet been read by a native 
 kotobaLanguage(tag: string | undefined): Language
 ```
 
-The language a person asked for, by `en` or `ja` or a tag that begins with one: English for anything else.
+The language a person asked for, by `en`, `ja`, `fr` or `de` or a tag that begins with one: English for anything else.
 
 <a id="main-kotobaSay"></a>
 
@@ -445,10 +445,10 @@ The names of the strings. Each is one line or one block of text.
 ### type `Language`
 
 ```ts
-type Language = "en" | "ja";
+type Language = "en" | "ja" | "fr" | "de";
 ```
 
-The languages Kotoba speaks. This is the language of its words, not of the word lists: a list in French is played with English words or Japanese ones.
+The languages Kotoba speaks. This is the language of its words, not of the word lists: a list in French can be played with English, Japanese, French or German words.
 
 <a id="main-LetterMark"></a>
 
@@ -792,7 +792,7 @@ A packed kana list read into its words, `size` kana each.
 ### const `VERSION`
 
 ```ts
-VERSION: "1.11.0"
+VERSION: "1.12.0"
 ```
 
 The package's version.

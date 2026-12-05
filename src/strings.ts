@@ -1,12 +1,15 @@
 /**
- * Every word Kotoba says to a person, in English and Japanese: what the word
+ * Every word Kotoba says to a person, in English, Japanese, French and German: what the word
  * game says (the prompts, the keys, the legend of the marks) and what the
- * command line says. One table, so the two languages are kept side by side and
- * a test can hold them together. `{n}`, `{word}` and the other braces are filled
+ * command line says. One table (French and German in their own data files), so the
+ * languages are kept side by side and a test can hold them together. `{n}`, `{word}` and the other braces are filled
  * in with `kotobaSay`; a table of your own must keep them.
  */
 
-/** The languages Kotoba speaks. This is the language of its words, not of the word lists: a list in French is played with English words or Japanese ones.
+import { DE } from "./strings-de.data.ts";
+import { FR } from "./strings-fr.data.ts";
+
+/** The languages Kotoba speaks. This is the language of its words, not of the word lists: a list in French can be played with English, Japanese, French or German words.
  *
  * @example
  * ```ts
@@ -16,7 +19,7 @@
  * console.log(value);
  * ```
  */
-export type Language = "en" | "ja";
+export type Language = "en" | "ja" | "fr" | "de";
 
 /** The names of the strings. Each is one line or one block of text.
  *
@@ -223,7 +226,7 @@ Options:
       --date <YYYY-MM-DD>      daily: the day (today, in UTC, unless said)
       --zone <zone>            daily: today by an IANA time zone's midnight
   -j, --json                   print JSON (format 1)
-      --lang <en|ja>           English or Japanese (default: your system's)
+      --lang <en|ja|fr|de>     English, Japanese, French or German (default: your system's)
   -h, --help                   this help
   -v, --version                the version
 
@@ -234,7 +237,7 @@ the list), 2 the command was wrong.
     cliUnknown: "unknown option {part}",
     cliNeeds: "{part} needs a value",
     cliTryHelp: "Try `kotoba --help`.",
-    cliLangBad: "--lang takes en or ja",
+    cliLangBad: "--lang takes en, ja, fr or de",
     cliNoCommand: "say what to do: check, list, mark, daily or lists",
     cliCommandBad: "“{part}” is not a command: check, list, mark, daily or lists",
     cliWordsBad: "--words takes en, fr, de or ja",
@@ -348,7 +351,7 @@ the list), 2 the command was wrong.
       --date <YYYY-MM-DD>      daily: 日付（指定なしは、UTCの今日）
       --zone <zone>            daily: IANAタイムゾーンの午前0時で切り替わる今日
   -j, --json                   JSON（形式1）で表示します
-      --lang <en|ja>           英語または日本語（指定なしはシステムの言語）
+      --lang <en|ja|fr|de>     英語、日本語、フランス語、ドイツ語（指定なしはシステムの言語）
   -h, --help                   このヘルプ
   -v, --version                バージョン
 
@@ -358,7 +361,7 @@ check は、単語そのものからリスト（かななら ja）を、長さ�
     cliUnknown: "不明なオプションです: {part}",
     cliNeeds: "{part} には値が必要です",
     cliTryHelp: "`kotoba --help` をご覧ください。",
-    cliLangBad: "--lang は en か ja です",
+    cliLangBad: "--lang は en、ja、fr、de のどれかです",
     cliNoCommand: "コマンドを指定してください: check, list, mark, daily, lists",
     cliCommandBad: "「{part}」はコマンドではありません: check, list, mark, daily, lists",
     cliWordsBad: "--words は en, fr, de, ja のいずれかです",
@@ -380,6 +383,9 @@ check は、単語そのものからリスト（かななら ja）を、長さ�
     cliDaily: "{day}  {word}",
     cliListsHead: "リスト,長さ,やさしい,答え,すべて",
   },
+  fr: FR,
+
+  de: DE,
 };
 
 /** A string with its braces filled in from `values`; a brace with no value is left as it is.
@@ -398,10 +404,10 @@ export function kotobaSay(text: string, values: Readonly<Record<string, string |
   return text.replace(/\{(\w+)\}/g, (whole, name: string) => (name in values ? String(values[name]) : whole));
 }
 
-/** The language a person asked for, by `en` or `ja` or a tag that begins with one: English for anything else.
+/** The language a person asked for, by `en`, `ja`, `fr` or `de` or a tag that begins with one: English for anything else.
  *
  * @param tag - A language tag, or undefined to select English.
- * @returns The language a person asked for, by `en` or `ja` or a tag that begins with one: English for anything else.
+ * @returns The language a person asked for, by `en`, `ja`, `fr` or `de` or a tag that begins with one: English for anything else.
  * @example
  * ```ts
  * import { kotobaLanguage } from "@johnmorrisdotca/kotoba";
@@ -410,5 +416,6 @@ export function kotobaSay(text: string, values: Readonly<Record<string, string |
  * ```
  */
 export function kotobaLanguage(tag: string | undefined): Language {
-  return (tag ?? "en").toLowerCase().startsWith("ja") ? "ja" : "en";
+  const base = (tag ?? "en").toLowerCase().slice(0, 2);
+  return base === "ja" || base === "fr" || base === "de" ? base : "en";
 }
