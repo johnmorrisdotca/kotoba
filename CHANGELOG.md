@@ -6,6 +6,9 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-06
+A minor version: the Japanese lists are made again from JMdict and KANJIDIC2 of 2026-12-05, and a set of fixes. Nothing that 1.12.0 gave is taken away; the word of the day for four and five kana can differ.
+
 ### Fixed
 
 - Corrected setup examples, dictionary counts and CLI documentation. The README check now verifies documented example output.
