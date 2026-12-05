@@ -58,6 +58,59 @@ const easy = wordsAt([10, 20]);
 const common = wordsAt([10, 20, 35]);
 const wide = wordsAt([10, 20, 35, 40, 50, 55, 60, 70]);
 
+// Established words missing from the snapshot, checked against en_US.dic in the
+// SCOWL 2026.02.25 speller release. Its S affix gives vlog the plural vlogs.
+// Apply these after choosing the answer pools to preserve their words and order.
+const EXTRA_GUESSES = [
+  "cafe",
+  "chai",
+  "chia",
+  "dojo",
+  "fava",
+  "loch",
+  "masa",
+  "nori",
+  "roti",
+  "udon",
+  "vlog",
+  "adobo",
+  "asana",
+  "bento",
+  "codec",
+  "cyber",
+  "donut",
+  "doula",
+  "droid",
+  "lidar",
+  "panko",
+  "qubit",
+  "tikka",
+  "vlogs",
+  "voxel",
+  "bugfix",
+  "chakra",
+  "churro",
+  "cliche",
+  "eclair",
+  "entree",
+  "fanfic",
+  "folate",
+  "gelato",
+  "hoisin",
+  "improv",
+  "inkjet",
+  "masala",
+  "mentee",
+  "oolong",
+  "panini",
+  "pinata",
+  "rewild",
+  "ribeye",
+  "uptime",
+  "wonton",
+];
+const guesses = new Set([...wide, ...EXTRA_GUESSES]);
+
 /** A plural or past tense whose stem is a word of its own. */
 function inflected(word) {
   const has = (stem) => wide.has(stem);
@@ -91,7 +144,7 @@ for (const length of LENGTHS) {
     .filter((word) => word.length === length && !inflected(word) && !wordBar(word, "en"))
     .sort();
   const easyAnswers = answers.filter((word) => easy.has(word));
-  const allowed = [...wide].filter((word) => word.length === length).sort();
+  const allowed = [...guesses].filter((word) => word.length === length).sort();
   parts.push(
     `  ${length}: {\n    easy: ${block(easyAnswers)},\n    answers: ${block(answers)},\n    allowed: ${block(allowed)},\n  },`,
   );
@@ -106,7 +159,9 @@ writeWordList(
  * THE ENGLISH WORDS FOR GOMOJI. Written by \`scripts/word-lists.mjs\` from
  * SCOWL 2020.12.07 (http://wordlist.aspell.net/), read 2026-09-25: answers from
  * sizes 10–35 (easy: 10–20), guesses from sizes 10–70, English and American
- * spellings. Never edited by hand; run the script again instead.
+ * spellings. Selected extra guesses are from the en_US dictionary in SCOWL
+ * 2026.02.25 (https://github.com/en-wl/wordlist/releases/tag/rel-2026.02.25).
+ * Never edited by hand; run the script again instead.
  *
  * SCOWL's notice, which its licence asks to travel with the lists:
  *
@@ -114,6 +169,15 @@ ${copyright
   .split("\n")
   .map((line) => ` * ${line}`.trimEnd())
   .join("\n")}
+ *
+ * Copyright 2000-2026 by Kevin Atkinson
+ *
+ * Permission to use, copy, modify, distribute, and sell any part of SCOWLv2, or
+ * word lists created from it, is hereby granted without fee, provided that the
+ * above copyright notice appears in all copies and that both the above copyright
+ * notice and this notice appear in supporting documentation. Kevin Atkinson
+ * makes no representations about the suitability of this database for any
+ * purpose. It is provided "as is" without express or implied warranty.
  */
 export const EN_WORDS: Record<number, { easy: string; answers: string; allowed: string }> = {
 ${parts.join("\n")}

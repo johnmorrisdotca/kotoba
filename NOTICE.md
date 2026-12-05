@@ -71,6 +71,19 @@ its licence asks to travel with the lists:
 The full notice, with the copyrights of the lists SCOWL is built from, is in
 SCOWL's own distribution.
 
+`words-en` also includes selected guesses from the American English dictionary
+in [SCOWL's 2026.02.25 speller release](https://github.com/en-wl/wordlist/releases/tag/rel-2026.02.25).
+That release carries this notice:
+
+> Copyright 2000-2026 by Kevin Atkinson
+>
+> Permission to use, copy, modify, distribute, and sell any part of SCOWLv2, or
+> word lists created from it, is hereby granted without fee, provided that the
+> above copyright notice appears in all copies and that both the above copyright
+> notice and this notice appear in supporting documentation. Kevin Atkinson
+> makes no representations about the suitability of this database for any
+> purpose. It is provided "as is" without express or implied warranty.
+
 ## French and German: Creative Commons Attribution-ShareAlike 4.0
 
 `words-fr` is derived from Lexique 3.83 (http://www.lexique.org), `words-de`

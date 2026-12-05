@@ -1004,7 +1004,9 @@ EN_WORDS: Record<number, { easy: string; answers: string; allowed: string; }>
 THE ENGLISH WORDS FOR GOMOJI. Written by `scripts/word-lists.mjs` from
 SCOWL 2020.12.07 (http://wordlist.aspell.net/), read 2026-09-25: answers from
 sizes 10–35 (easy: 10–20), guesses from sizes 10–70, English and American
-spellings. Never edited by hand; run the script again instead.
+spellings. Selected extra guesses are from the en_US dictionary in SCOWL
+2026.02.25 (https://github.com/en-wl/wordlist/releases/tag/rel-2026.02.25).
+Never edited by hand; run the script again instead.
 
 SCOWL's notice, which its licence asks to travel with the lists:
 
@@ -1021,6 +1023,15 @@ as any of the copyrights mentioned below:
   supporting documentation. Kevin Atkinson makes no representations
   about the suitability of this array for any purpose. It is provided
   "as is" without express or implied warranty.
+
+Copyright 2000-2026 by Kevin Atkinson
+
+Permission to use, copy, modify, distribute, and sell any part of SCOWLv2, or
+word lists created from it, is hereby granted without fee, provided that the
+above copyright notice appears in all copies and that both the above copyright
+notice and this notice appear in supporting documentation. Kevin Atkinson
+makes no representations about the suitability of this database for any
+purpose. It is provided "as is" without express or implied warranty.
 
 ## `@johnmorrisdotca/kotoba/words-fr`
 
@@ -1400,7 +1411,7 @@ distribution of the software and/or database. Title to copyright in this softwar
 shall at all times remain with Princeton University and LICENSEE agrees to preserve same. This list is derived from it, under
 the same licence.
 
-2614 of the 3168 words of the 4-letter English lists have a meaning; each row is the word, a tab and a short line.
+2617 of the 3179 words of the 4-letter English lists have a meaning; each row is the word, a tab and a short line.
 
 ## `@johnmorrisdotca/kotoba/meanings-en-5`
 
@@ -1428,7 +1439,7 @@ distribution of the software and/or database. Title to copyright in this softwar
 shall at all times remain with Princeton University and LICENSEE agrees to preserve same. This list is derived from it, under
 the same licence.
 
-5363 of the 6421 words of the 5-letter English lists have a meaning; each row is the word, a tab and a short line.
+5369 of the 6435 words of the 5-letter English lists have a meaning; each row is the word, a tab and a short line.
 
 ## `@johnmorrisdotca/kotoba/meanings-en-6`
 
@@ -1456,7 +1467,7 @@ distribution of the software and/or database. Title to copyright in this softwar
 shall at all times remain with Princeton University and LICENSEE agrees to preserve same. This list is derived from it, under
 the same licence.
 
-8845 of the 10742 words of the 6-letter English lists have a meaning; each row is the word, a tab and a short line.
+8854 of the 10763 words of the 6-letter English lists have a meaning; each row is the word, a tab and a short line.
 
 ## `@johnmorrisdotca/kotoba/meanings-en`
 

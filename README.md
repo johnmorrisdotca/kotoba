@@ -616,7 +616,7 @@ may be guessed.
 | `@johnmorrisdotca/kotoba/idioms-ja` | `JA_IDIOMS` | 2,011 Japanese set phrases: written form, reading, English meanings, and whose judgement put each there; read with `readIdioms` |
 | `@johnmorrisdotca/kotoba/shiritori-ja` | `JA_SHIRITORI` | 6,390 everyday Japanese nouns, one a reading, commonest first, for a word chain; read with `readShiritoriWords` |
 | `@johnmorrisdotca/kotoba/meanings-en` | `englishMeaning`, `readMeanings` | What an English word means, one short line, from Open English WordNet: `englishMeaning(word, words)` fetches the file for the word's length |
-| `@johnmorrisdotca/kotoba/meanings-en-4`, `/meanings-en-5`, `/meanings-en-6` | `EN_MEANINGS_4`, `EN_MEANINGS_5`, `EN_MEANINGS_6` | 2,614, 5,363 and 8,845 words, each with a short definition. Read with `readMeanings`. |
+| `@johnmorrisdotca/kotoba/meanings-en-4`, `/meanings-en-5`, `/meanings-en-6` | `EN_MEANINGS_4`, `EN_MEANINGS_5`, `EN_MEANINGS_6` | 2,617, 5,369 and 8,854 words, each with a short definition. Read with `readMeanings`. |
 | `@johnmorrisdotca/kotoba/proverbs-ja`, `/yojijukugo-ja` | `JA_PROVERBS`, `JA_YOJIJUKUGO` | 931 proverbs and 1,837 four-character compounds, each with its reading and English meanings; read with `readSayings` |
 | `@johnmorrisdotca/kotoba/children-filter` | `checkText`, `isClean` | A check for names children type ([guide](docs/guides/children-filter.md)) |
 
@@ -627,9 +627,9 @@ the lists):
 
 | List | Size | Easy | Answers | Allowed |
 | --- | --- | --- | --- | --- |
-| English | 4 | 788 | 1470 | 3168 |
-| English | 5 | 883 | 2041 | 6421 |
-| English | 6 | 1047 | 2978 | 10742 |
+| English | 4 | 788 | 1470 | 3179 |
+| English | 5 | 883 | 2041 | 6435 |
+| English | 6 | 1047 | 2978 | 10763 |
 | Français | 4 | 306 | 612 | 1731 |
 | Français | 5 | 658 | 1317 | 4489 |
 | Français | 6 | 903 | 1808 | 8773 |
@@ -940,8 +940,8 @@ The [architecture guide](docs/guides/architecture.md) explains the parts, with t
 The code is MIT. The lists are data under their sources' terms, set out in full in
 [NOTICE.md](./NOTICE.md) (shipped in the package) and at the top of each list file:
 
-- **English**: SCOWL 2020.12.07 (http://wordlist.aspell.net/), under its
-  permissive notice.
+- **English**: SCOWL 2020.12.07 (http://wordlist.aspell.net/), with selected
+  guesses from the 2026.02.25 speller release, under their permissive notices.
 - **French**: Lexique 3.83, ranked by hermitdave's FrequencyWords, checked
   against Wiktionary: CC BY-SA 4.0.
 - **German**: LanguageTool's german-pos-dict, ranked the same way, checked

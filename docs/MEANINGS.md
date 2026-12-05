@@ -28,8 +28,8 @@ The meanings are the host's, and so is their licence and their credit, except th
 
 **English meanings are in the package.** `englishMeaning(word, words)` from `@johnmorrisdotca/kotoba/meanings-en` has the
 shape of the option, so `meanings: englishMeaning` is all it takes. It answers one short line from Open English WordNet
-(CC BY 4.0, derived from Princeton WordNet 3.1; see [NOTICE.md](../NOTICE.md), which a page showing them must carry): 16,822
-of the 20,331 words of the 4, 5 and 6-letter lists and 97% of the answers, such as `crane: lifts and moves heavy objects`, and `plural of farm: …` for a regular plural or past form. A word WordNet lacks (`from`, `that`), or that is not for
+(CC BY 4.0, derived from Princeton WordNet 3.1; see [NOTICE.md](../NOTICE.md), which a page showing them must carry): 16,840
+of the 20,377 words of the 4, 5 and 6-letter lists and 97% of the answers, such as `crane: lifts and moves heavy objects`, and `plural of farm: …` for a regular plural or past form. A word WordNet lacks (`from`, `that`), or that is not for
 children (a rude, sexual, drug or strong-drink word or first sense), answers `null`. The files measure 56 to 194 kB each when bundled, minified and gzipped.
 Only the file for the requested length is fetched. French, German and kana answer `null`.
 

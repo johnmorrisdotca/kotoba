@@ -155,6 +155,14 @@ const NOT_AN_ANSWER_AT_SIX: Record<"en" | "fr" | "de", readonly string[]> = {
 const LEAST_ANSWERS_AT_SIX = 4 * 365;
 
 describe("the Gomoji word lists", () => {
+  it("accepts newer SCOWL words as English guesses without adding them to answer pools", () => {
+    for (const word of ["chai", "vlog", "donut", "vlogs", "gelato", "rewild"]) {
+      expect(isWord(word, word.length, "en"), word).toBe(true);
+      expect(answersFor(word.length, false, "en"), word).not.toContain(word);
+      expect(answersFor(word.length, true, "en"), word).not.toContain(word);
+    }
+  });
+
   for (const lang of ["fr", "de"] as const) {
     it(`${lang}: no name or subtitle noise may be guessed or hidden`, () => {
       for (const word of NOT_WORDS) {

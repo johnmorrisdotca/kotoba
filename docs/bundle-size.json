@@ -10,8 +10,8 @@
       "gzip": 5052
     },
     "./words-en": {
-      "minified": 186711,
-      "gzip": 74290
+      "minified": 186997,
+      "gzip": 74425
     },
     "./words-fr": {
       "minified": 132559,
@@ -58,40 +58,40 @@
       "gzip": 81627
     },
     "./cli": {
-      "minified": 937634,
-      "gzip": 473599
+      "minified": 937920,
+      "gzip": 473706
     },
     "./meanings-en-4": {
-      "minified": 145113,
-      "gzip": 55984
+      "minified": 145263,
+      "gzip": 56045
     },
     "./meanings-en-5": {
-      "minified": 313763,
-      "gzip": 116624
+      "minified": 314116,
+      "gzip": 116774
     },
     "./meanings-en-6": {
-      "minified": 528882,
-      "gzip": 193538
+      "minified": 529360,
+      "gzip": 193723
     },
     "./meanings-en": {
-      "minified": 988668,
-      "gzip": 364350
+      "minified": 989649,
+      "gzip": 364742
     },
     "./load": {
-      "minified": 895589,
-      "gzip": 459747
+      "minified": 895875,
+      "gzip": 459889
     },
     "./play": {
-      "minified": 958625,
-      "gzip": 480587
+      "minified": 958911,
+      "gzip": 480711
     },
     "./element": {
-      "minified": 966069,
-      "gzip": 483082
+      "minified": 966355,
+      "gzip": 483237
     },
     "./element/define": {
-      "minified": 966074,
-      "gzip": 483086
+      "minified": 966360,
+      "gzip": 483241
     }
   }
 }
