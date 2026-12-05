@@ -18,4 +18,4 @@ A cycle deals each pool position once before repeating. The choice depends on th
 
 ## Use the same boundary everywhere
 
-UTC is the default; `dayKey` and `DailyOptions.zone` can name an IANA time zone for host-local midnight. Invalid moments, dates, zones or nonpositive counts throw. Pass a valid nonempty pool. The element's daily attribute uses validated UTC dates, resolves today at mount time and has no rollover timer. A host-selected hidden word takes precedence, then daily, then seed. See [the embed contract](../embeds.md).
+UTC is the default. `dayKey` and `DailyOptions.zone` accept an IANA time zone for local midnight. The local calendar year must be between 0000 and 9999. Invalid moments, dates, zones or nonpositive counts throw. Pass a valid nonempty pool. The element's daily attribute uses validated UTC dates, resolves today at mount time and has no rollover timer. A host-selected hidden word takes precedence, then daily, then seed. See [the embed contract](../embeds.md).

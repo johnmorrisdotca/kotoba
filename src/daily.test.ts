@@ -49,6 +49,21 @@ describe("days", () => {
     expect(() => dayKey(new Date("nonsense"))).toThrow(RangeError);
     expect(() => dayKey(new Date(), "Nowhere/Land")).toThrow(RangeError);
   });
+
+  it("keeps year zero and checks the local calendar year at the limits", () => {
+    const leapDay = new Date("0000-02-29T12:00:00Z");
+    const words = ["a", "b", "c"];
+    expect(dayKey(leapDay)).toBe("0000-02-29");
+    expect(dayKey(leapDay, "Asia/Tokyo")).toBe("0000-02-29");
+    expect(dailyWord(words, leapDay, { zone: "Asia/Tokyo" })).toBe(dailyWord(words, "0000-02-29"));
+    const firstDay = new Date("0000-01-01T00:00:00Z");
+    expect(() => dayKey(firstDay, "America/Los_Angeles")).toThrow(RangeError);
+    expect(() => dayKey(firstDay.getTime() - 1)).toThrow(RangeError);
+    const lastDay = new Date("9999-12-31T23:59:59.999Z");
+    expect(() => dayKey(lastDay, "Asia/Tokyo")).toThrow(RangeError);
+    expect(() => dayKey(lastDay.getTime() + 1)).toThrow(RangeError);
+    expect(dayKey(lastDay.getTime() + 1, "America/Los_Angeles")).toBe("9999-12-31");
+  });
 });
 
 describe("the word of the day", () => {

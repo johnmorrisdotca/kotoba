@@ -11,7 +11,7 @@ English, French, German and Japanese (kana) dictionaries for five-letter and oth
   <a href="./NOTICE.md"><img alt="Code MIT; word lists SCOWL, CC BY-SA 4.0" src="https://img.shields.io/badge/licence-MIT%20code%2C%20CC%20BY--SA%20lists-2f5d4a"></a>
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/kotoba/docs/api/main/index.html"><img alt="11.1 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-11.1%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/kotoba/docs/api/main/index.html"><img alt="11.2 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-11.2%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/kotoba#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
@@ -93,7 +93,7 @@ npx @johnmorrisdotca/kotoba check crane
 - **A round as plain data** (`game.ts`): typing, erasing, sending a guess,
   romaji into kana, the size and mark of a kana, and the score.
 - **A word of the day** (`dailyWord`), the same for everybody, every word once
-  before any comes round again.
+  per shuffle.
 - **Shiritori**, the Japanese word chain: what a word starts and ends on, house
   rules, a judge for each word, and a list of 6,390 everyday nouns to play from.
 - **Japanese idioms, proverbs and four-character compounds**: 2,009 set phrases, 929 proverbs and 1,832 compounds from JMdict with their readings and English meanings, nothing vulgar, derogatory or about sex.
@@ -686,7 +686,7 @@ dayKey(new Date("2026-10-01T23:30:00Z"), "Asia/Tokyo");            // "2026-10-0
 ```
 
 The words are dealt like a shuffled pack the length of the list: every word comes
-up once before any comes up again, in an order a hash of the `salt`, the length
+up once per shuffle, in an order a hash of the `salt`, the length
 and the cycle decides, so the day alone picks the word and no state or clock is
 kept. The `salt` names the list: the command line and the board use
 `<language>-<size>-<easy|answers>`, so all three agree. A day is a calendar date,

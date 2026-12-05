@@ -2,8 +2,8 @@
   "measured": "esbuild 0.28.2, bundled, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
-      "minified": 34271,
-      "gzip": 11085
+      "minified": 34416,
+      "gzip": 11174
     },
     "./children-filter": {
       "minified": 11045,
@@ -58,8 +58,8 @@
       "gzip": 81338
     },
     "./cli": {
-      "minified": 923047,
-      "gzip": 468712
+      "minified": 923192,
+      "gzip": 468799
     },
     "./meanings-en-4": {
       "minified": 145113,
@@ -82,16 +82,16 @@
       "gzip": 459108
     },
     "./play": {
-      "minified": 944077,
-      "gzip": 475342
+      "minified": 944222,
+      "gzip": 475423
     },
     "./element": {
-      "minified": 951437,
-      "gzip": 477733
+      "minified": 951582,
+      "gzip": 477817
     },
     "./element/define": {
-      "minified": 951442,
-      "gzip": 477740
+      "minified": 951587,
+      "gzip": 477824
     }
   }
 }

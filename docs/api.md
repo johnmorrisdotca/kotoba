@@ -80,8 +80,8 @@ dayKey(moment?: Date | number, zone?: string): DayKey
 ```
 
 The calendar day a moment falls on, as `YYYY-MM-DD`: in UTC unless an IANA
-time zone such as `Asia/Tokyo` is named. A name is passed on to `Intl`, which
-throws a `RangeError` for a zone it does not know.
+time zone such as `Asia/Tokyo` is named. Throws a `RangeError` for an invalid
+moment, an unknown zone or a local year outside 0000–9999.
 
 <a id="main-DayKey"></a>
 
