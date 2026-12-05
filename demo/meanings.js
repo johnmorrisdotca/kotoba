@@ -4,7 +4,7 @@
 // the demo's. Jisho is a development dependency of the demo only, and site.mjs copies the few files this needs into site/jisho/.
 // A reading that several words share shows the commonest two or three with their written forms ("紙 paper · 神 god · 髪 hair"),
 // kept to about 60 characters. English uses the package's own meanings (Open English WordNet).
-// French and German each load one small file of reviewed definitions from their own dictionary.
+// French and German each load one small file of definitions selected from their own dictionary.
 import { englishMeaning, readMeanings } from "./dist/meaningsEn.js";
 import { loadWords, wordsOf } from "./jisho/words.js";
 

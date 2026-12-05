@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Writes the demo's French and German definitions from reviewed dictionary entries.
+ * Writes the demo's French and German definitions from XMLittré and OdeNet entries.
  *
  *   curl -fL -o littre.tar.gz https://bitbucket.org/Mytskine/xmlittre-data/get/b44d144d12a153799e2c8f357ea91b049f8d83e2.tar.gz
  *   tar xzf littre.tar.gz
@@ -9,7 +9,7 @@
  *
  * XMLittré by François Gannaz (CC BY-SA 3.0) transcribes Émile Littré's dictionary.
  * OdeNet 1.4 by Melanie Siegel and Francis Bond (CC BY-SA 4.0) supplies the German definitions.
- * See NOTICE.md. The selection is limited to verified senses of words in the boards' answer pools.
+ * See NOTICE.md. The senses are picked by hand from words in the boards' answer pools; no native speaker has checked them.
  */
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
