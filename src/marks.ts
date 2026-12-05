@@ -104,8 +104,8 @@ export function decodeHidden(givens: string, size: number, lang: GomojiLanguage 
 /** Guesses run together, `size` letters each, read back as a list; null for anything else.
  *
  * @param code - Guesses concatenated in lowercase, with size characters per guess.
- * @param size - The number of letters or kana in each word.
- * @param lang - The English, French or German alphabet.
+ * @param size - The positive whole number of letters in each guess.
+ * @param lang - The alphabet game's language, including the English pop list.
  * @returns Guesses run together, `size` letters each, read back as a list; null for anything else.
  * @example
  * ```ts
@@ -116,6 +116,7 @@ export function decodeHidden(givens: string, size: number, lang: GomojiLanguage 
  */
 export function decodeGuesses(code: string, size: number, lang: GomojiLanguage = "en"): string[] | null {
   const re = new RegExp(`^[${ALPHABETS[lang].toLowerCase()}]*$`);
-  if (typeof code !== "string" || code.length % size !== 0 || !re.test(code)) return null;
+  if (!Number.isInteger(size) || size < 1 || typeof code !== "string" || code.length % size !== 0 || !re.test(code))
+    return null;
   return Array.from({ length: code.length / size }, (_, row) => code.slice(row * size, row * size + size));
 }

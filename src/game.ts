@@ -333,15 +333,15 @@ export function keyMarks(game: WordGame): Map<string, LetterMark> {
 
 /**
  * The guess being typed sent in, `now` being the time in milliseconds. Kana
- * still waiting as romaji are finished first (`finishRomaji`). A guess that is
- * too short, or not in the list, is not taken: the round comes back with what
- * was typed kept, and says why. A guess that is taken ends the round when it is
- * the hidden word or the last guess, and the round is then scored.
+ * still waiting as romaji are finished first (`finishRomaji`). The exact
+ * hidden word is accepted even when it is outside the dictionary. For a
+ * refused guess, the round keeps what was typed and says why. An accepted
+ * guess ends the round when it finds the hidden word or uses the last row.
  *
  * @param game - The current immutable word-game state.
  * @param words - The ordered nonempty word pool or accepted-guess dictionary specified by the signature.
  * @param now - Host clock time in milliseconds.
- * @returns The guess being typed sent in, `now` being the time in milliseconds. Kana still waiting as romaji are finished first (`finishRomaji`). A guess that is too short, or not in the list, is not taken: the round comes back with what was typed kept, and says why. A guess that is taken ends the round when it is the hidden word or the last guess, and the round is then scored.
+ * @returns The new round, scored if it ended, and the refusal reason or null for an accepted guess.
  * @example
  * ```ts
  * import { readWordLists, startWordGame, submitWordGame, typeWordGame } from "@johnmorrisdotca/kotoba";
@@ -361,10 +361,10 @@ export function submitWordGame(game: WordGame, words: WordGameWords, now = Date.
   const settled = { ...game, typed, pending: "" };
   if (typed.length < game.size) return { game: settled, refused: "too-short" };
   const word = typed.join("");
-  if (!words.allowed.has(word) && !(words.answers ?? []).includes(word))
+  const found = kana ? kanaFound(typed, [...game.hidden]) : word === game.hidden;
+  if (!found && !words.allowed.has(word) && !(words.answers ?? []).includes(word))
     return { game: settled, refused: "not-a-word" };
   const guesses = [...game.guesses, word];
-  const found = kana ? kanaFound(typed, [...game.hidden]) : word === game.hidden;
   const over = found || guesses.length >= game.rows;
   const elapsed = Math.max(0, now - (game.startedAt ?? now));
   const score = over

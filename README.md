@@ -427,7 +427,7 @@ console.log(keyMarks(round).get("r"));                     // → hit
 
 ### A word that is not in the list is refused
 
-`submitWordGame` checks a guess against the list and says why it was not taken, leaving the round as it was:
+`submitWordGame` accepts the exact hidden word and checks every other guess against the list. A refused guess keeps the typed letters or kana and leaves the row available.
 
 ```ts
 import { startWordGame, submitWordGame, typeWordGame } from "@johnmorrisdotca/kotoba";

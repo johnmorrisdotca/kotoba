@@ -752,10 +752,10 @@ submitWordGame(game: WordGame, words: WordGameWords, now?: number): WordGameSubm
 ```
 
 The guess being typed sent in, `now` being the time in milliseconds. Kana
-still waiting as romaji are finished first (`finishRomaji`). A guess that is
-too short, or not in the list, is not taken: the round comes back with what
-was typed kept, and says why. A guess that is taken ends the round when it is
-the hidden word or the last guess, and the round is then scored.
+still waiting as romaji are finished first (`finishRomaji`). The exact
+hidden word is accepted even when it is outside the dictionary. For a
+refused guess, the round keeps what was typed and says why. An accepted
+guess ends the round when it finds the hidden word or uses the last row.
 
 <a id="main-toggleSize"></a>
 
