@@ -1,10 +1,13 @@
-import { embedSnippet } from "@johnmorrisdotca/kazoku-ui/embed-panel";
+import { type EmbedKind, embedSnippet, type SnippetSpec } from "@johnmorrisdotca/kazoku-ui/embed-panel";
 import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
 import "./dist/element-define.js";
+
+import type { WordListName } from "../src/load.ts";
 import { VERSION } from "./dist/index.js";
 import { WORD_LIST_SIZES } from "./dist/load.js";
 
 const SITE = "https://johnmorrisdotca.github.io/kotoba/";
+
 const NAMES = { en: "English", fr: "Français", de: "Deutsch", ja: "かな" };
 const WORDS = {
   en: {
@@ -26,19 +29,27 @@ const WORDS = {
     code: "mountKotoba",
   },
 };
-const SIZE_NAMES = { 320: "small", 640: "large" };
-const panel = document.getElementById("embed-panel");
-const lists = document.getElementById("embed-lists");
-const letters = document.getElementById("embed-letters");
-const easy = document.getElementById("embed-easy");
-const daily = document.getElementById("embed-daily");
+const SIZE_NAMES: Partial<Record<number, string>> = { 320: "small", 640: "large" };
+type EmbedContext = { kind: string; size: number; preview: boolean };
+type EmbedPanelElement = HTMLElement & {
+  labels: Record<string, string>;
+  openHref: string;
+  generate: (context: EmbedContext) => string;
+  preview: (context: EmbedContext) => Node | undefined;
+  update(): void;
+};
+const panel = document.getElementById("embed-panel") as EmbedPanelElement;
+const lists = document.getElementById("embed-lists")!;
+const letters = document.getElementById("embed-letters")!;
+const easy = document.getElementById("embed-easy")!;
+const daily = document.getElementById("embed-daily")!;
 const major = VERSION.split(".")[0];
 const lang = () => (document.documentElement.lang === "ja" ? "ja" : "en");
 const words = () => WORDS[lang()];
-const heights = new Map();
+const heights = new Map<string, number>();
 const asked = new URLSearchParams(location.search);
 const state = {
-  words: Object.keys(NAMES).includes(asked.get("words")) ? asked.get("words") : "en",
+  words: Object.keys(NAMES).includes(asked.get("words") as string) ? (asked.get("words") as WordListName) : "en",
   size: 5,
   easy: asked.get("easy") === "1",
   daily: asked.get("daily") === "1",
@@ -50,20 +61,20 @@ state.size = WORD_LIST_SIZES[state.words].includes(Number(asked.get("size")))
     ? 4
     : 5;
 
-const attrs = (size) => [
+const attrs = (size: number): [string, string][] => [
   ["words", state.words],
   ["letters", String(state.size)],
-  ...(state.easy ? [["easy", ""]] : []),
-  ...(state.daily ? [["daily", "today"]] : []),
-  ...(lang() === "ja" ? [["lang", "ja"]] : []),
-  ...(SIZE_NAMES[size] === undefined ? [] : [["size", SIZE_NAMES[size]]]),
+  ...(state.easy ? [["easy", ""] as [string, string]] : []),
+  ...(state.daily ? [["daily", "today"] as [string, string]] : []),
+  ...(lang() === "ja" ? [["lang", "ja"] as [string, string]] : []),
+  ...(SIZE_NAMES[size] === undefined ? [] : [["size", SIZE_NAMES[size]] as [string, string]]),
 ];
-const query = (size) =>
+const query = (size: number) =>
   attrs(size)
     .map(([name, value]) => `${name}=${value === "" ? "on" : value}`)
     .join("&");
-const heightKey = (size) => `${query(size)}`;
-const spec = (size, preview) => ({
+const heightKey = (size: number) => `${query(size)}`;
+const spec = (size: number, preview: boolean): SnippetSpec => ({
   package: "@johnmorrisdotca/kotoba",
   cdn: `https://cdn.jsdelivr.net/npm/@johnmorrisdotca/kotoba@${major}`,
   tag: "kotoba-game",
@@ -94,7 +105,7 @@ play.game.hidden;            // the word to find (a round is plain data: guesses
 await play.newGame({ seed: 8 });   // another round, the same choices`;
 };
 
-const button = (id, text, pressed, press) => {
+const button = (id: string | number, text: string, pressed: boolean, press: () => void) => {
   const one = document.createElement("button");
   one.type = "button";
   one.dataset.id = String(id);
@@ -108,7 +119,7 @@ const draw = () => {
   lists.setAttribute("aria-label", words().lists);
   letters.setAttribute("aria-label", words().letters);
   lists.replaceChildren(
-    ...Object.keys(NAMES).map((id) =>
+    ...(Object.keys(NAMES) as WordListName[]).map((id) =>
       button(id, NAMES[id], id === state.words, () => {
         state.words = id;
         if (!WORD_LIST_SIZES[id].includes(state.size)) state.size = id === "ja" ? 4 : 5;
@@ -119,11 +130,16 @@ const draw = () => {
   );
   letters.replaceChildren(
     ...WORD_LIST_SIZES[state.words].map((size) =>
-      button(size, words()[state.words === "ja" ? "kana" : "letter"].replace("{n}", size), size === state.size, () => {
-        state.size = size;
-        draw();
-        refresh();
-      }),
+      button(
+        size,
+        words()[state.words === "ja" ? "kana" : "letter"].replace("{n}", size as unknown as string),
+        size === state.size,
+        () => {
+          state.size = size;
+          draw();
+          refresh();
+        },
+      ),
     ),
   );
   easy.textContent = words().easy;
@@ -138,7 +154,8 @@ const refresh = () => {
   panel.update();
 };
 
-panel.generate = ({ kind, size, preview }) => (kind === "code" ? mountCode() : embedSnippet(kind, spec(size, preview)));
+panel.generate = ({ kind, size, preview }) =>
+  kind === "code" ? mountCode() : embedSnippet(kind as EmbedKind, spec(size, preview));
 panel.preview = ({ kind, size }) => {
   if (kind === "iframe") return undefined;
   const game = document.createElement("kotoba-game");
@@ -166,7 +183,7 @@ daily.addEventListener("click", () => {
 });
 // The game above chose something: the code follows it.
 document.addEventListener("kotoba-demo-game", (event) => {
-  Object.assign(state, event.detail);
+  Object.assign(state, (event as CustomEvent<Partial<typeof state>>).detail);
   draw();
   refresh();
 });

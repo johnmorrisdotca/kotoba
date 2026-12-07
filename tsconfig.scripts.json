@@ -5,9 +5,10 @@
     "erasableSyntaxOnly": true,
     "noEmit": true,
     "rootDir": ".",
+    "rootDirs": ["./demo/dist", "./src"],
     "paths": { "/dist/*": ["./src/*"] },
     "noUncheckedIndexedAccess": false
   },
-  "include": ["scripts/**/*.ts", "src/**/*.test.ts", "e2e/**/*.ts", "playwright.config.ts"],
+  "include": ["scripts/**/*.ts", "demo/**/*.ts", "src/**/*.test.ts", "e2e/**/*.ts", "playwright.config.ts"],
   "exclude": []
 }
