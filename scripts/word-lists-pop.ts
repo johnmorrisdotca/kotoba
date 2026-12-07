@@ -118,7 +118,7 @@ ${answerParts.join("\n")}
 );
 console.log(`Wrote ${ANSWERS_OUT}`);
 
-/* The dictionary's three- and seven-letter words, as Gomoji's English guesses are read (\`word-lists.mjs\`). */
+/* The dictionary's three- and seven-letter words, as Gomoji's English guesses are read (\`word-lists.ts\`). */
 const wide = new Set<string>();
 for (const spelling of ["english", "american"]) {
   for (const size of [10, 20, 35, 40, 50, 55, 60, 70]) {

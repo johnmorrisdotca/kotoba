@@ -1,6 +1,6 @@
 # POP GOMOJI'S WORDS: every answer, with the category shown as its clue.
 #
-# Hand-kept, and read by `node scripts/word-lists-pop.mjs`, which checks every
+# Hand-kept, and read by `node scripts/word-lists-pop.ts`, which checks every
 # word (a to z only, three to seven letters, family-safe, no word twice) and
 # writes `src/lib/puzzles/gomoji/words.pop.data.ts`. Edit here, never there.
 #

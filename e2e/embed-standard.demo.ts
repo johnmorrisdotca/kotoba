@@ -72,7 +72,7 @@ test("focused keyboard and callbacks preserve independent games and outside inpu
   await expect(page.locator(".kt-cell")).toHaveCount(30);
   await roundReady(page.locator("kotoba-game"));
   await page.evaluate(async () => {
-    const { defineGame } = await import("../dist/element.js");
+    const { defineGame }: typeof import("../src/element.ts") = await import("../dist/element.js" as string);
     defineGame("article-word");
     defineGame("article-word");
     const host = document.createElement("div");

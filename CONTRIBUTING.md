@@ -130,9 +130,9 @@ pnpm site           # builds the demo into ./site
   and polite. If you cannot write it, say so in the pull request.
 - **Every export gets a doc comment**, and `pnpm docs:api` brings `docs/api.md` up
   to date. A test fails without either.
-- **Examples and tables in the README are run by `src/docs.test.js`.** Change a
+- **Examples and tables in the README are run by `src/docs.test.ts`.** Change a
   number in one and the other has to follow.
-- **The demo is tested by tapping it.** `e2e/*.demo.mjs` are Playwright tests that
+- **The demo is tested by tapping it.** The Playwright specs under `e2e/`
   open the built demo in Chromium and WebKit, at a phone's width by touch and at a
   desktop's by mouse. After every flow they check that nothing is wider than the
   screen, nothing to tap is under 44px, and the page complained of nothing. The
