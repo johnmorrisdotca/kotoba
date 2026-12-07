@@ -9,28 +9,29 @@ import { extname, join, relative } from "node:path";
 import process from "node:process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { chromium } from "@playwright/test";
+import { type Browser, chromium, type FrameLocator, type Page } from "@playwright/test";
 import { build as esbuild } from "esbuild";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const at = (...parts) => join(root, ...parts);
+const at = (...parts: string[]) => join(root, ...parts);
 const usage = at(".usage");
 const NAME = "@johnmorrisdotca/kotoba";
 const require = createRequire(import.meta.url);
 
 /** Run a program and, if it fails, say what it printed. */
-const sh = (program, args, cwd) => {
+const sh = (program: string, args: string[], cwd: string) => {
   try {
     return execFileSync(program, args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
-  } catch (error) {
+  } catch (cause) {
+    const error = cause as { stdout?: string; stderr?: string };
     throw new Error(`${program} ${args.join(" ")} failed:\n${error.stdout ?? ""}${error.stderr ?? ""}`);
   }
 };
 
 const only = process.argv.slice(2);
-const results = [];
+const results: string[] = [];
 const failures = [];
-const step = async (name, run) => {
+const step = async (name: string, run: () => void | Promise<void>) => {
   if (only.length > 0 && !only.includes(name)) return;
   const started = Date.now();
   try {
@@ -46,7 +47,7 @@ const step = async (name, run) => {
 // 1. The package as npm packs it, installed beside the examples.
 rmSync(usage, { recursive: true, force: true });
 mkdirSync(usage, { recursive: true });
-const packed = JSON.parse(
+const packed: { filename: string }[] = JSON.parse(
   execFileSync("npm", ["pack", "--json", "--ignore-scripts", "--pack-destination", usage], {
     cwd: root,
     encoding: "utf8",
@@ -57,10 +58,10 @@ const installed = join(usage, "node_modules", "@johnmorrisdotca", "kotoba");
 mkdirSync(installed, { recursive: true });
 execFileSync("tar", ["-xzf", tarball, "-C", installed, "--strip-components=1"]);
 cpSync(at("examples"), join(usage, "examples"), { recursive: true });
-const examples = (name) => join(usage, "examples", name);
+const examples = (name: string) => join(usage, "examples", name);
 
 // 2. A page that is a folder of built files, served to the browser without a port.
-const TYPES = {
+const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".mjs": "text/javascript; charset=utf-8",
@@ -69,7 +70,7 @@ const TYPES = {
   ".svg": "image/svg+xml",
   ".png": "image/png",
 };
-const serve = async (page, origin, folder, prefix = "") => {
+const serve = async (page: Page, origin: string, folder: string, prefix = "") => {
   await page.route(`${origin}${prefix}/**`, (route) => {
     const pathname = new URL(route.request().url()).pathname.slice(prefix.length);
     const file = join(folder, decodeURIComponent(pathname.endsWith("/") ? `${pathname}index.html` : pathname));
@@ -78,12 +79,12 @@ const serve = async (page, origin, folder, prefix = "") => {
   });
 };
 
-let browser;
-const opened = async (run) => {
+let browser: Browser | undefined;
+const opened = async (run: (page: Page, errors: string[]) => Promise<void>) => {
   browser ??= await chromium.launch();
   const context = await browser.newContext({ viewport: { width: 800, height: 900 }, reducedMotion: "reduce" });
   const page = await context.newPage();
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   try {
@@ -95,7 +96,7 @@ const opened = async (run) => {
 };
 
 /** The game is drawn: a <kotoba-game> holding its six rows of tiles and its keys. */
-const seesGame = async (scope) => {
+const seesGame = async (scope: Page | FrameLocator) => {
   await scope.locator('kotoba-game [data-kt="grid"] .kt-row').nth(5).waitFor({ state: "attached", timeout: 60_000 });
   await scope.locator('kotoba-game [data-kt="keys"] .kt-key').first().waitFor({ state: "attached", timeout: 60_000 });
   if ((await scope.locator("kotoba-game").count()) !== 1)
@@ -103,7 +104,7 @@ const seesGame = async (scope) => {
 };
 
 /** A CDN's answer: a file of the installed package, under the address the page asks for. */
-const cdn = async (page, host, base) => {
+const cdn = async (page: Page, host: string, base: string) => {
   await page.route(`${host}/**`, (route) => {
     const { pathname } = new URL(route.request().url());
     const file = pathname.startsWith(base) ? join(installed, pathname.slice(base.length)) : "";
@@ -111,7 +112,7 @@ const cdn = async (page, host, base) => {
     return route.fulfill({ body: readFileSync(file), contentType: "text/javascript" });
   });
 };
-const showPage = async (page, file) => {
+const showPage = async (page: Page, file: string) => {
   await page.route("https://page.test/**", (route) =>
     route.fulfill({ body: readFileSync(join(examples(""), file), "utf8"), contentType: "text/html" }),
   );
@@ -193,7 +194,11 @@ await step("iframe", () => {
 
 // The bundlers and frameworks: built, then opened.
 const { build: viteBuild } = await import("vite");
-const viteApp = async (name, plugins = [], configFile = false) => {
+const viteApp = async (
+  name: string,
+  plugins: import("vite").PluginOption[] = [],
+  configFile: string | false = false,
+) => {
   const dir = examples(name);
   const out = join(usage, "out", name);
   await viteBuild({
@@ -257,9 +262,10 @@ await step("react-ssr", async () => {
 await step("webpack", async () => {
   const { default: webpack } = await import("webpack");
   const dir = examples("webpack");
-  const config = (await import(pathToFileURL(join(dir, "webpack.config.mjs")).href)).default;
+  const config: import("webpack").Configuration = (await import(pathToFileURL(join(dir, "webpack.config.mjs")).href))
+    .default;
   const out = join(usage, "out", "webpack");
-  const stats = await new Promise((resolve, reject) => {
+  const stats = await new Promise<import("webpack").Stats>((resolve, reject) => {
     webpack({ ...config, context: dir, output: { ...config.output, path: out } }, (error, result) =>
       error || !result ? reject(error ?? new Error("no result")) : resolve(result),
     );
@@ -313,7 +319,7 @@ await browser?.close();
 
 // 3. The guides hold what was tested, word for word.
 const everything = only.length === 0;
-const guide = (name) => [`docs/guides/${name}.md`, `docs/guides/ja/${name}.md`];
+const guide = (name: string) => [`docs/guides/${name}.md`, `docs/guides/ja/${name}.md`];
 const FILES = {
   "cdn-jsdelivr.html": guide("html-and-cdn"),
   "cdn-unpkg.html": guide("html-and-cdn"),
@@ -335,7 +341,7 @@ const FILES = {
   "typescript/index.ts": guide("typescript-and-node"),
   "node/server.mjs": guide("typescript-and-node"),
 };
-const normal = (text) => text.replace(/\r\n/g, "\n").trim();
+const normal = (text: string) => text.replace(/\r\n/g, "\n").trim();
 for (const [file, places] of everything ? Object.entries(FILES) : []) {
   const code = normal(readFileSync(at("examples", file), "utf8"));
   for (const place of places) {
@@ -343,7 +349,7 @@ for (const [file, places] of everything ? Object.entries(FILES) : []) {
       failures.push(`${place} does not hold examples/${file} word for word`);
   }
 }
-const unlisted = (folder) =>
+const unlisted = (folder: string): string[] =>
   readdirSync(at("examples", folder), { withFileTypes: true }).flatMap((entry) =>
     entry.isDirectory()
       ? unlisted(join(folder, entry.name))
@@ -359,7 +365,7 @@ const known = new Set([
 ]);
 for (const file of everything ? unlisted("") : [])
   if (!known.has(file))
-    failures.push(`examples/${file} is not listed in scripts/check-usage.mjs: say where the guides show it`);
+    failures.push(`examples/${file} is not listed in scripts/check-usage.ts: say where the guides show it`);
 
 console.log(
   failures.length === 0

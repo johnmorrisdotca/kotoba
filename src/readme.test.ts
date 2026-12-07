@@ -3,7 +3,10 @@
 // every package. A fault names the line and what to do.
 import { describe, expect, it } from "vitest";
 
-import { lintReadme, readInputs, REQUIRED_SECTIONS } from "../scripts/readme-lint.mjs";
+import { lintReadme as lint, readInputs, REQUIRED_SECTIONS } from "../scripts/readme-lint.mjs";
+
+type ReadmeInputs = Omit<ReturnType<typeof readInputs>, "job"> & { minSubjects?: number; apiUrl?: string; job?: string | null };
+const lintReadme = lint as (inputs: ReadmeInputs) => string[];
 
 describe("the README keeps the family's standard", () => {
   it("has no fault", () => {
@@ -22,8 +25,8 @@ describe("the README keeps the family's standard", () => {
 describe("the standard's checks catch what they are for", () => {
   const pkg = { name: "@johnmorrisdotca/sample", version: "2.1.0", files: ["dist", "README.md"] };
   const raw = "https://raw.githubusercontent.com/johnmorrisdotca/sample/main/docs/images/";
-  const ok = (name) => ({ file: name, bytes: 1000 });
-  const faultsFor = (readme, pictures = []) => lintReadme({ readme, pkg, pictures, minSubjects: 0 });
+  const ok = (name: string) => ({ file: name, bytes: 1000 });
+  const faultsFor = (readme: string, pictures: ReadmeInputs["pictures"] = []) => lintReadme({ readme, pkg, pictures, minSubjects: 0 });
 
 
   it("uses the repository owner and published homepage for another GitHub account", () => {

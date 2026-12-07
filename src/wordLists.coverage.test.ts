@@ -19,7 +19,7 @@ const answersFor = (size: number, easy: boolean, lang: WordListLanguage): readon
  * same problem, which is not acceptable." The French and German lists were a
  * count of film subtitles, and dubbed dialogue is full of English names and
  * words. Real dictionaries decide what is a word now
- * (`scripts/word-lists-fr-de.mjs`); this holds the words that got through
+ * (`scripts/word-lists-fr-de.ts`); this holds the words that got through
  * before, so a rebuild from a looser source fails here rather than on a
  * player's board.
  */

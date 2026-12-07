@@ -5,7 +5,7 @@
  * make again, never hand-kept tables. See docs/plans/other/WORD-04-kana.md.
  *
  *   curl -sL -o JMdict_e.gz http://ftp.edrdg.org/pub/Nihongo/JMdict_e.gz
- *   node scripts/word-lists-ja.mjs JMdict_e.gz
+ *   node scripts/word-lists-ja.ts JMdict_e.gz
  *
  * JMdict is the Electronic Dictionary Research and Development Group's
  * dictionary, under CC BY-SA 4.0 with EDRDG's own conditions
@@ -20,7 +20,7 @@
  * checked against them), less the readings barred below. THE BAR: a reading is barred
  * from the whole list, answers and guesses alike, when every entry that spells it has
  * JMdict's mark for vulgar, X-rated, sensitive or derogatory, or a gloss naming a sex act,
- * a sex organ or the sex trade, on its first sense (`scripts/children-bar.mjs`, the rule every list uses; a gloss that only
+ * a sex organ or the sex trade, on its first sense (`scripts/children-bar.ts`, the rule every list uses; a gloss that only
  * mentions sex, as 性別 does, never bars), so it has no ordinary meaning left, or when it is on the short list of readings
  * obscene in themselves (`VULGAR_READINGS`, まんこ among them, though 万古 is spelt the same); the barred words
  * and their English are written to scripts/kana-barred.json for a person to read. The answers are the COMMONEST readings, ranked by a rule rather than
@@ -44,7 +44,7 @@
  *
  * JMdict is a real dictionary, so every word here is Japanese; any language
  * Gomoji adds later takes its words from a real dictionary of that language
- * too, never from a frequency count alone (`word-lists-fr-de.mjs` says why).
+ * too, never from a frequency count alone (`word-lists-fr-de.ts` says why).
  *
  * Stored one character a kana, the words of one length run together with
  * nothing between them, one file a length: a 3-kana puzzle loads about fifty
@@ -52,16 +52,16 @@
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
-import { japaneseBar, VULGAR_READINGS } from "./children-bar.mjs";
-import { firstSenseNotForEveryone, keepGuessable, readAllowed, readTileWords } from "./kana-keep.mjs";
-import { writeWordList } from "./word-list-docs.mjs";
+import { japaneseBar, VULGAR_READINGS } from "./children-bar.ts";
+import { firstSenseNotForEveryone, keepGuessable, readAllowed, readTileWords } from "./kana-keep.ts";
+import { writeWordList } from "./word-list-docs.ts";
 
 const SOURCE = process.argv[2];
 if (SOURCE === undefined) {
-  console.error("Usage: node scripts/word-lists-ja.mjs <JMdict_e.gz>");
+  console.error("Usage: node scripts/word-lists-ja.ts <JMdict_e.gz>");
   process.exit(1);
 }
-const OUT = (length) => `src/lists/kana-${length}.data.ts`;
+const OUT = (length: number) => `src/lists/kana-${length}.data.ts`;
 /*
  * Kumimoji's Japanese list lives in its own repository (github.com/johnmorrisdotca/kumimoji):
  * written into a checkout of it, KUMIMOJI_REPO or ../kumimoji, and left out when there is none.
@@ -75,7 +75,7 @@ const TILE_WORD_MIN = 2;
 const TILE_WORD_MAX = 15;
 const JAPANESE_SET_SIZE = 144;
 /** Where a commonness mark with no newspaper band stands among the bands. */
-const BAND = { ichi1: 12, spec1: 12, gai1: 16, spec2: 30 };
+const BAND: Record<string, number | undefined> = { ichi1: 12, spec1: 12, gai1: 16, spec2: 30 };
 
 /** Parts of speech that are not the kind of word a puzzle hides. */
 const NOT_ANSWER_POS = new Set([
@@ -164,12 +164,12 @@ const CODES = Array.from({ length: 0x7e - 0x21 + 1 }, (_, at) => String.fromCode
   (char) => char !== '"' && char !== "\\",
 );
 if (CODES.length < KANA.length) throw new Error("Not enough printable characters for the kana.");
-const encode = (word) => [...word].map((kana) => CODES[KANA.indexOf(kana)]).join("");
+const encode = (word: string) => [...word].map((kana) => CODES[KANA.indexOf(kana)]).join("");
 
-const toHiragana = (text) =>
+const toHiragana = (text: string) =>
   [...text]
     .map((char) => {
-      const code = char.codePointAt(0);
+      const code = char.codePointAt(0)!;
       return code >= 0x30a1 && code <= 0x30f6 ? String.fromCodePoint(code - 0x60) : char;
     })
     .join("");
@@ -178,16 +178,16 @@ const xml = gunzipSync(readFileSync(SOURCE)).toString("utf8");
 const created = /<!-- JMdict created: (\d{4}-\d{2}-\d{2}) -->/.exec(xml)?.[1];
 if (created === undefined) throw new Error("No JMdict release date in the file.");
 
-const allowed = Object.fromEntries(LENGTHS.map((length) => [length, new Set()]));
+const allowed = Object.fromEntries(LENGTHS.map((length) => [length, new Set<string>()]));
 /** Each reading fit to hide, and its best rank: lower is commoner. */
-const ranked = Object.fromEntries(LENGTHS.map((length) => [length, new Map()]));
-const tileWords = new Set();
+const ranked = Object.fromEntries(LENGTHS.map((length) => [length, new Map<string, number>()]));
+const tileWords = new Set<string>();
 /** The tile lines of readings whose entry's main meaning is not for everyone, and those with an ordinary entry; barred is the first less the second. */
-const tileUnfit = new Map();
-const tileOrdinary = new Set();
+const tileUnfit = new Map<string, string>();
+const tileOrdinary = new Set<string>();
 /** Readings an entry spells whose main meaning is not for everyone, and those with an ordinary entry; barred is the first less the second. */
-const unfit = Object.fromEntries(LENGTHS.map((length) => [length, new Map()]));
-const ordinary = Object.fromEntries(LENGTHS.map((length) => [length, new Set()]));
+const unfit = Object.fromEntries(LENGTHS.map((length) => [length, new Map<string, string>()]));
+const ordinary = Object.fromEntries(LENGTHS.map((length) => [length, new Set<string>()]));
 
 /**
  * KUMIMOJI'S TILES ARE THE 45 BASE KANA, and every other kana is one of them
@@ -199,7 +199,7 @@ const ordinary = Object.fromEntries(LENGTHS.map((length) => [length, new Set()])
  * ゑ, which no modern word uses, read as い and え.
  */
 const BASE_KANA = [..."あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわん"];
-const SMALL_TO_LARGE = {
+const SMALL_TO_LARGE: Record<string, string> = {
   ぁ: "あ",
   ぃ: "い",
   ぅ: "う",
@@ -216,7 +216,7 @@ const SMALL_TO_LARGE = {
   ゐ: "い",
   ゑ: "え",
 };
-function tileKanaOf(reading) {
+function tileKanaOf(reading: string) {
   const folded = [];
   for (const kana of reading
     .normalize("NFD")
@@ -240,7 +240,7 @@ for (const entry of xml.split("<entry>").slice(1)) {
     !misc.some((each) => NOT_ANSWER_MISC.has(each)) &&
     japaneseBar(entry, "first") === null;
   for (const [, element] of entry.matchAll(/<r_ele>([\s\S]*?)<\/r_ele>/g)) {
-    const reading = toHiragana(/<reb>([^<]+)<\/reb>/.exec(element)[1]);
+    const reading = toHiragana(/<reb>([^<]+)<\/reb>/.exec(element)![1]);
     if (!HIRAGANA.test(reading)) continue;
     // A reading with ー is a loanword spelt in katakana, and there is no ー tile.
     const tiles = tileKanaOf(reading);
@@ -253,7 +253,7 @@ for (const entry of xml.split("<entry>").slice(1)) {
     if (!LENGTHS.includes(length)) continue;
     allowed[length].add(reading);
     if (firstSenseNotForEveryone(entry)) {
-      const gloss = [.../<sense>[\s\S]*?<\/sense>/.exec(entry)[0].matchAll(/<gloss[^>]*>([^<]*)<\/gloss>/g)]
+      const gloss = [.../<sense>[\s\S]*?<\/sense>/.exec(entry)![0].matchAll(/<gloss[^>]*>([^<]*)<\/gloss>/g)]
         .map((match) => match[1])
         .slice(0, 3)
         .join("; ");
@@ -263,7 +263,7 @@ for (const entry of xml.split("<entry>").slice(1)) {
     if (/<re_inf>&(ik|ok|rk|sk);<\/re_inf>/.test(element) || !fit || NOT_AN_ANSWER.has(reading)) continue;
     // A word may not start with ー or a small kana, whatever a dictionary spells.
     if (reading.startsWith("ー") || /^[ぁぃぅぇぉっゃゅょゎゕゖ]/u.test(reading)) continue;
-    const loanword = !entry.includes("<k_ele>") && /[ァ-ヶ]/u.test(/<reb>([^<]+)<\/reb>/.exec(element)[1]);
+    const loanword = !entry.includes("<k_ele>") && /[ァ-ヶ]/u.test(/<reb>([^<]+)<\/reb>/.exec(element)![1]);
     // A loanword JMdict marks common only by spec1 or spec2 is English in katakana (クレイジー, トレジャー, ネイチャー), not yet Japanese.
     const marks = [...element.matchAll(/<re_pri>([^<]+)<\/re_pri>/g)]
       .map((match) => match[1])
@@ -297,7 +297,7 @@ const tiers = Object.fromEntries(
       .filter(([reading]) => !bars.has(reading))
       .sort((a, b) => a[1] - b[1] || (a[0] < b[0] ? -1 : 1))
       .map(([reading]) => reading);
-    const before = existsSync(OUT(length)) ? readAllowed(readFileSync(OUT(length), "utf8"), length) : new Set();
+    const before = existsSync(OUT(length)) ? readAllowed(readFileSync(OUT(length), "utf8"), length) : new Set<string>();
     return [
       length,
       {
@@ -313,7 +313,7 @@ writeFileSync(
   `${JSON.stringify(Object.fromEntries(LENGTHS.map((length) => [length, Object.fromEntries(barred[length])])), null, 2)}\n`,
 );
 
-const packed = (set) => JSON.stringify([...set].sort().map(encode).join(""));
+const packed = (set: ReadonlySet<string>) => JSON.stringify([...set].sort().map(encode).join(""));
 const counts = LENGTHS.map(
   (length) =>
     `${length}: ${tiers[length].easy.size} easy, ${tiers[length].answers.size} answers, ${tiers[length].allowed.size} allowed`,
@@ -353,16 +353,18 @@ if (tileWords.size === 0) throw new Error("JMdict produced no Japanese Kumimoji 
 
 /*
  * THE BAR ON KUMIMOJI'S WORDS is the kana lists' (children play it): a tile line is barred when every entry that
- * spells it is unfit on its first sense (`children-bar.mjs`), so it has no ordinary meaning left. The words of the
+ * spells it is unfit on its first sense (`children-bar.ts`), so it has no ordinary meaning left. The words of the
  * list before stay, as the kana lists keep theirs: a game kept or half way through was checked against them, and a
  * word leaves only by the bar.
  */
 const tileBarred = new Set([
   ...[...tileUnfit.keys()].filter((tiles) => !tileOrdinary.has(tiles)),
-  ...[...NOT_GUESSABLE.keys()].map(tileKanaOf).filter((tiles) => tiles !== null && !tileOrdinary.has(tiles)),
+  ...[...NOT_GUESSABLE.keys()]
+    .map(tileKanaOf)
+    .filter((tiles): tiles is string => tiles !== null && !tileOrdinary.has(tiles)),
   ...[...VULGAR_READINGS.keys()].map(tileKanaOf).filter((tiles) => tiles !== null),
 ]);
-const tileBefore = existsSync(TILE_WORDS_OUT) ? readTileWords(readFileSync(TILE_WORDS_OUT, "utf8")) : new Set();
+const tileBefore = existsSync(TILE_WORDS_OUT) ? readTileWords(readFileSync(TILE_WORDS_OUT, "utf8")) : new Set<string>();
 const tileKept = keepGuessable({ before: tileBefore, fresh: tileWords, barred: tileBarred });
 console.log(
   `Kumimoji Japanese bar: ${[...tileWords].filter((tiles) => tileBarred.has(tiles)).length} of JMdict's ${tileWords.size} lines barred, ${[...tileBefore].filter((tiles) => tileBarred.has(tiles)).length} of the ${tileBefore.size} before, ${[...tileBefore].filter((tiles) => !tileWords.has(tiles) && !tileBarred.has(tiles)).length} kept that JMdict no longer lists`,
@@ -389,29 +391,29 @@ const kanaUse = new Map(BASE_KANA.map((kana) => [kana, 0]));
 for (const length of LENGTHS) {
   for (const word of tiers[length].answers) {
     const tiles = tileKanaOf(word);
-    if (tiles !== null) for (const kana of tiles) kanaUse.set(kana, kanaUse.get(kana) + 1);
+    if (tiles !== null) for (const kana of tiles) kanaUse.set(kana, kanaUse.get(kana)! + 1);
   }
 }
 const useTotal = [...kanaUse.values()].reduce((sum, count) => sum + count, 0);
-const shares = BASE_KANA.map((kana) => ({ kana, share: (JAPANESE_SET_SIZE * kanaUse.get(kana)) / useTotal }));
+const shares = BASE_KANA.map((kana) => ({ kana, share: (JAPANESE_SET_SIZE * kanaUse.get(kana)!) / useTotal }));
 const mix = new Map(shares.map(({ kana, share }) => [kana, Math.max(1, Math.floor(share))]));
 let dealt = [...mix.values()].reduce((sum, count) => sum + count, 0);
 const byRemainder = shares
   .filter(({ share }) => share >= 1)
   .sort((a, b) => b.share - Math.floor(b.share) - (a.share - Math.floor(a.share)) || (a.kana < b.kana ? -1 : 1));
 for (let at = 0; dealt < JAPANESE_SET_SIZE; at += 1, dealt += 1)
-  mix.set(byRemainder[at].kana, mix.get(byRemainder[at].kana) + 1);
+  mix.set(byRemainder[at].kana, mix.get(byRemainder[at].kana)! + 1);
 if (dealt !== JAPANESE_SET_SIZE)
   throw new Error(`Japanese Kumimoji mix has ${dealt} tiles, expected ${JAPANESE_SET_SIZE}.`);
 
-const byTileLength = new Map();
+const byTileLength = new Map<number, string[]>();
 for (const word of tileWords) {
   if (!byTileLength.has(word.length)) byTileLength.set(word.length, []);
-  byTileLength.get(word.length).push([...word].map((kana) => TILE_CODES[BASE_KANA.indexOf(kana)]).join(""));
+  byTileLength.get(word.length)!.push([...word].map((kana) => TILE_CODES[BASE_KANA.indexOf(kana)]).join(""));
 }
 
 /* Front-coded, as the English list is: a hex digit of letters shared with the word before, then the rest. */
-function packTileWords(words) {
+function packTileWords(words: string[]) {
   const sorted = [...new Set(words)].sort();
   let out = "";
   let before = "";

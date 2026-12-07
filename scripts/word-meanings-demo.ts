@@ -5,7 +5,7 @@
  *   curl -fL -o littre.tar.gz https://bitbucket.org/Mytskine/xmlittre-data/get/b44d144d12a153799e2c8f357ea91b049f8d83e2.tar.gz
  *   tar xzf littre.tar.gz
  *   curl -fL -o odenet.xml https://raw.githubusercontent.com/hdaSprachtechnologie/odenet/v1.4/odenet/wordnet/deWordNet.xml
- *   node scripts/word-meanings-demo.mjs Mytskine-xmlittre-data-b44d144d12a1 odenet.xml
+ *   node scripts/word-meanings-demo.ts Mytskine-xmlittre-data-b44d144d12a1 odenet.xml
  *
  * XMLittré by François Gannaz (CC BY-SA 3.0) transcribes Émile Littré's dictionary.
  * OdeNet 1.4 by Melanie Siegel and Francis Bond (CC BY-SA 4.0) supplies the German definitions.
@@ -18,7 +18,7 @@ import { FR_WORDS } from "../src/lists/words-fr.data.ts";
 
 const [littre, odenet] = process.argv.slice(2);
 if (!littre || !odenet) {
-  console.error("Usage: node scripts/word-meanings-demo.mjs <XMLittré directory> <OdeNet XML>");
+  console.error("Usage: node scripts/word-meanings-demo.ts <XMLittré directory> <OdeNet XML>");
   process.exit(1);
 }
 
@@ -60,7 +60,7 @@ werk:12463-n wirt:17414-n wolle:12136-n zeit:11078-n ziel:1135-n
   .split(/\s+/u);
 
 const MAX_LENGTH = 85;
-const decode = (text) =>
+const decode = (text: string) =>
   text
     .replaceAll("&lt;", "<")
     .replaceAll("&gt;", ">")
@@ -68,7 +68,7 @@ const decode = (text) =>
     .replaceAll("&apos;", "'")
     .replaceAll("&amp;", "&");
 
-const frenchEntries = new Map();
+const frenchEntries = new Map<string, string>();
 const wantedFrench = new Set(FRENCH);
 for (const file of readdirSync(littre).filter((name) => /^[a-z]\.xml$/u.test(name))) {
   const xml = readFileSync(join(littre, file), "utf8");
@@ -89,14 +89,14 @@ for (const file of readdirSync(littre).filter((name) => /^[a-z]\.xml$/u.test(nam
 }
 
 const germanXml = readFileSync(odenet, "utf8");
-const wantedGerman = new Map(GERMAN.map((pick) => pick.split(":")));
-const germanDefinitions = new Map();
+const wantedGerman = new Map(GERMAN.map((pick) => pick.split(":") as [string, string]));
+const germanDefinitions = new Map<string, string>();
 for (const [, id, definition] of germanXml.matchAll(
   /<Synset id="odenet-([^"]+)"[^>]*>\s*<Definition>([^<]+)<\/Definition>/gu,
 )) {
   germanDefinitions.set(id, decode(definition).split(";", 1)[0]);
 }
-const germanEntries = new Map();
+const germanEntries = new Map<string, string | undefined>();
 for (const [, lemma, body] of germanXml.matchAll(
   /<LexicalEntry id="[^"]*"[^>]*>\s*<Lemma writtenForm="([^"]+)"[^>]*?\/>([\s\S]*?)<\/LexicalEntry>/gu,
 )) {
@@ -136,7 +136,7 @@ for (const [language, data, picks, entries, notice] of [
 # software and/or database. Title to copyright in this software, database and any associated documentation shall at all times
 # remain with Princeton University and LICENSEE agrees to preserve same.`,
   ],
-]) {
+] as const) {
   const answers = new Set(Object.values(data).flatMap((list) => list.answers.trim().split(/\s+/u)));
   const rows = new Map();
   for (const pick of picks) {

@@ -64,7 +64,7 @@ src/
 ```
 
 Tests sit beside the code they test (`*.test.ts`), `src/wordLists.coverage.test.ts`
-holds the lists to their rules, and `src/docs.test.js` holds this README's
+holds the lists to their rules, and `src/docs.test.ts` holds this README's
 examples and tables to the code. `bin/` is the command line's few lines. `scripts/`
 builds the lists from their sources, checks the package as npm packs it
 (`pnpm test:package`), runs the command line as a child process (`pnpm test:cli`),
@@ -76,4 +76,4 @@ GitHub Pages.
 
 Each dictionary entry has an independent source module. Packed alphabet strings split on whitespace; kana use a release-specific alphabet/code mapping. The loader exposes read arrays and sets while preserving source release information. Loading all entries is a host choice, never required by the pure rules.
 
-The four corpus writers use `scripts/word-list-docs.mjs` to add import examples to public data. Its `--refresh` path changes comments only, leaving corpus data, ordering and notices intact. Full dictionary generation still follows the original source workflow. [NOTICE.md](../../NOTICE.md) records data credits; the documentation site adds no runtime dependencies to the published library.
+The four corpus writers use `scripts/word-list-docs.ts` to add import examples to public data. Its `--refresh` path changes comments only, leaving corpus data, ordering and notices intact. Full dictionary generation still follows the original source workflow. [NOTICE.md](../../NOTICE.md) records data credits; the documentation site adds no runtime dependencies to the published library.

@@ -52,7 +52,7 @@ const BUILDING_WORDS =
  * first: sex as gender or as the other sex, "sexual selection", an "erection" of a monument, "rape" the plant, an
  * "adulteration", a "(sexual)" in brackets after "insertion".
  */
-export function adultGloss(text) {
+export function adultGloss(text: string) {
   const plain = text.replace(NEUTRAL_SEX, " ");
   return ADULT_GLOSS.test(BUILDING_WORDS.test(plain) ? plain.replace(/\berection\b/gi, " ") : plain);
 }
@@ -73,14 +73,14 @@ export const VULGAR_READINGS = new Map([
   ["れいぷ", "rape (loanword)"],
 ]);
 
-const decode = (text) =>
+const decode = (text: string) =>
   text.replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&quot;", '"').replaceAll("&amp;", "&");
 
 /** The senses of an entry, as text. */
-export const sensesOf = (entry) => [...entry.matchAll(/<sense>[\s\S]*?<\/sense>/g)].map((match) => match[0]);
+export const sensesOf = (entry: string) => [...entry.matchAll(/<sense>[\s\S]*?<\/sense>/g)].map((match) => match[0]);
 
 /** Every gloss of a piece of an entry. */
-export const glossesIn = (text) =>
+export const glossesIn = (text: string) =>
   [...text.matchAll(/<gloss(?:\s[^>]*)?>([\s\S]*?)<\/gloss>/g)].map((match) => decode(match[1].trim()));
 
 /**
@@ -89,7 +89,7 @@ export const glossesIn = (text) =>
  * @param {string} entry - The entry's XML.
  * @param {"all" | "first"} scope - Whether any sense counts or only the first.
  */
-export function japaneseBar(entry, scope = "all") {
+export function japaneseBar(entry: string, scope: "all" | "first" = "all") {
   const senses = scope === "first" ? sensesOf(entry).slice(0, 1) : sensesOf(entry);
   const text = senses.join("\n");
   if (NOT_FOR_EVERYONE.test(text)) return "mark";
@@ -125,10 +125,10 @@ const SETS = Object.fromEntries(
 );
 
 /** Whether a word is never hidden as an answer. */
-export const wordBar = (word, language = "en") => SETS[language]?.has(word) ?? false;
+export const wordBar = (word: string, language = "en") => SETS[language]?.has(word) ?? false;
 
 /** Words of one language the bar names, for a script that needs them (a set, not to be changed). */
-export const barredWords = (language) => SETS[language];
+export const barredWords = (language: keyof typeof WORDS) => SETS[language];
 
 /**
  * What a short English line, or the word it explains, may not say: vulgar, offensive, sexual, a sex organ or the sex trade,
@@ -139,4 +139,4 @@ export const NOT_FOR_CHILDREN =
   /\b(vulgar|obscene|offensive|derogatory|disparag\w*|slur|pejorative|insulting|sexual\w*|sex appeal|has sex|have sex|having sex|gigolo\w*|damn\w*|expletive\w*|erotic\w*|genital\w*|penis|vagina|testicle\w*|nipple|anus|fornicat\w*|prostitut\w*|whore\w*|rape[sd]?|raping|rapist|suicid\w*|tortur\w*|massacre\w*|lustful|lusty|pornograph\w*|orgasm\w*|masturbat\w*|intercourse|copulat\w*|mistress|concubine|brothel|liquors?|whisk(?:e)?y|brandy|vodka|booze|boozy|inebriat\w*|intoxicat\w*|vape|marijuana|narcotic\w*|opium|heroin|cocaine|idiot|moron|imbecile)\b/i;
 
 /** Whether a short English line, or the word it is for, is not for children. */
-export const lineBar = (text) => NOT_FOR_CHILDREN.test(text);
+export const lineBar = (text: string) => NOT_FOR_CHILDREN.test(text);

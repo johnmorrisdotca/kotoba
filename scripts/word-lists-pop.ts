@@ -4,7 +4,7 @@
  *
  *   curl -sL -o scowl.tar.gz https://downloads.sourceforge.net/wordlist/scowl-2020.12.07.tar.gz
  *   tar xzf scowl.tar.gz
- *   node scripts/word-lists-pop.mjs scowl-2020.12.07/final
+ *   node scripts/word-lists-pop.ts scowl-2020.12.07/final
  *
  * John, 2026-09-26: a pop-culture Gomoji "built as a curated corpus, not a
  * script that invents 2,000 per length: each word with its category shown as
@@ -28,12 +28,12 @@
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { barredWords } from "./children-bar.mjs";
-import { writeWordList } from "./word-list-docs.mjs";
+import { barredWords } from "./children-bar.ts";
+import { writeWordList } from "./word-list-docs.ts";
 
 const FINAL = process.argv[2];
 if (FINAL === undefined) {
-  console.error("Usage: node scripts/word-lists-pop.mjs <scowl>/final");
+  console.error("Usage: node scripts/word-lists-pop.ts <scowl>/final");
   process.exit(1);
 }
 const CORPUS = "scripts/pop-corpus.txt";
@@ -44,15 +44,15 @@ const LENGTHS = [3, 4, 5, 6, 7];
 const OWN_GUESS_LENGTHS = [3, 7];
 
 /**
- * Never an answer: the shared list of such words (`children-bar.mjs`), and the
+ * Never an answer: the shared list of such words (`children-bar.ts`), and the
  * pop-culture words a children's site keeps out, John's examples first.
  */
 const NEVER = new Set([...barredWords("en"), ...`gyatt twerk twerking sake poker casino bet uranus`.split(/\s+/)]);
 
 const problems = [];
-const categories = [];
+const categories: string[] = [];
 /** word -> category index, the first category it was met under. */
-const found = new Map();
+const found = new Map<string, number>();
 let doubled = 0;
 
 for (const [number, raw] of readFileSync(CORPUS, "utf8").split("\n").entries()) {
@@ -66,7 +66,7 @@ for (const [number, raw] of readFileSync(CORPUS, "utf8").split("\n").entries()) 
   const category = line.slice(0, colon).trim();
   if (categories.includes(category)) problems.push(`line ${number + 1}: the category "${category}" appears twice`);
   const index = categories.push(category) - 1;
-  const seen = new Set();
+  const seen = new Set<string>();
   for (const word of line
     .slice(colon + 1)
     .split(/\s+/)
@@ -87,7 +87,7 @@ if (problems.length > 0) {
 }
 
 /** Words of one length as lines of text, a hundred and twenty to a line, so a diff shows what moved. */
-function block(words) {
+function block(words: string[]) {
   const lines = [];
   for (let at = 0; at < words.length; at += 120) lines.push(words.slice(at, at + 120).join(" "));
   return `\`\n${lines.join("\n")}\n\``;
@@ -119,7 +119,7 @@ ${answerParts.join("\n")}
 console.log(`Wrote ${ANSWERS_OUT}`);
 
 /* The dictionary's three- and seven-letter words, as Gomoji's English guesses are read (\`word-lists.mjs\`). */
-const wide = new Set();
+const wide = new Set<string>();
 for (const spelling of ["english", "american"]) {
   for (const size of [10, 20, 35, 40, 50, 55, 60, 70]) {
     const text = readFileSync(join(FINAL, `${spelling}-words.${size}`), "latin1");

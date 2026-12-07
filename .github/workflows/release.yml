@@ -29,9 +29,9 @@ jobs:
       - run: pnpm check
       - run: pnpm build
       - name: The package as npm packs it installs, imports and runs
-        run: node scripts/check-package.mjs
+        run: node scripts/check-package.ts
       - name: The command line runs as a child process
-        run: node scripts/check-cli.mjs
+        run: node scripts/check-cli.ts
       - name: The tag is the version in package.json
         run: |
           VERSION="$(node -p "require('./package.json').version")"

@@ -5,7 +5,7 @@
  *
  *   curl -sL -o scowl.tar.gz https://downloads.sourceforge.net/wordlist/scowl-2020.12.07.tar.gz
  *   tar xzf scowl.tar.gz
- *   node scripts/word-lists.mjs scowl-2020.12.07/final
+ *   node scripts/word-lists.ts scowl-2020.12.07/final
  *
  * SCOWL (Spell Checker Oriented Word Lists, Kevin Atkinson) is under a
  * permissive notice that asks only that its copyright notice travel with the
@@ -19,29 +19,29 @@
  * whose stem is itself a word are left out of the answers (a puzzle whose
  * answer is "cats" is a puzzle about "cat"), as are slurs, vulgarity,
  * anything sexual, drink, drugs, killing and insults a player could read as aimed at them,
- * by the list in `scripts/children-bar.mjs`. All of them may still be GUESSED: the allowed list is every
+ * by the list in `scripts/children-bar.ts`. All of them may still be GUESSED: the allowed list is every
  * word, because refusing a real word is the one thing a word puzzle must not
  * do.
  *
  * SCOWL is a real dictionary, so a word here is English; any language Gomoji
  * adds later takes its words from a real dictionary of that language too, never
- * from a frequency count alone (`word-lists-fr-de.mjs` says why).
+ * from a frequency count alone (`word-lists-fr-de.ts` says why).
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { wordBar } from "./children-bar.mjs";
-import { writeWordList } from "./word-list-docs.mjs";
+import { wordBar } from "./children-bar.ts";
+import { writeWordList } from "./word-list-docs.ts";
 
 const FINAL = process.argv[2];
 if (FINAL === undefined) {
-  console.error("Usage: node scripts/word-lists.mjs <scowl>/final");
+  console.error("Usage: node scripts/word-lists.ts <scowl>/final");
   process.exit(1);
 }
 const OUT = "src/lists/words-en.data.ts";
 const LENGTHS = [4, 5, 6];
 
-function wordsAt(sizes) {
-  const found = new Set();
+function wordsAt(sizes: number[]) {
+  const found = new Set<string>();
   for (const spelling of ["english", "american"]) {
     for (const size of sizes) {
       const text = readFileSync(join(FINAL, `${spelling}-words.${size}`), "latin1");
@@ -112,8 +112,8 @@ const EXTRA_GUESSES = [
 const guesses = new Set([...wide, ...EXTRA_GUESSES]);
 
 /** A plural or past tense whose stem is a word of its own. */
-function inflected(word) {
-  const has = (stem) => wide.has(stem);
+function inflected(word: string) {
+  const has = (stem: string) => wide.has(stem);
   if (word.endsWith("s") && !word.endsWith("ss")) {
     if (has(word.slice(0, -1))) return true;
     if (word.endsWith("es") && has(word.slice(0, -2))) return true;
@@ -128,7 +128,7 @@ function inflected(word) {
 }
 
 /** Words of one length as lines of text, a hundred and fifty to a line, so a diff shows what moved. */
-function block(words) {
+function block(words: string[]) {
   const lines = [];
   for (let at = 0; at < words.length; at += 150) lines.push(words.slice(at, at + 150).join(" "));
   return `\`\n${lines.join("\n")}\n\``;

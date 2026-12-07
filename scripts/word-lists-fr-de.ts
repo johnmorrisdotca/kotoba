@@ -2,7 +2,7 @@
 /**
  * WRITES THE FRENCH AND GERMAN GOMOJI LISTS, so the lists in the repository
  * are a machine's output that anybody can make again, never a hand-kept table.
- * Modelled on `scripts/word-lists.mjs`, which does the same for English from
+ * Modelled on `scripts/word-lists.ts`, which does the same for English from
  * SCOWL.
  *
  * A REAL DICTIONARY DECIDES WHAT IS A WORD; the subtitles only say how common
@@ -40,7 +40,7 @@
  *   curl -sL -o fr.jsonl https://kaikki.org/dictionary/French/kaikki.org-dictionary-French.jsonl
  *   curl -sL -o de.jsonl https://kaikki.org/dictionary/German/kaikki.org-dictionary-German.jsonl
  *
- *   node scripts/word-lists-fr-de.mjs fr_50k.txt de_50k.txt Lexique383.tsv german.txt fr.jsonl de.jsonl
+ *   node scripts/word-lists-fr-de.ts fr_50k.txt de_50k.txt Lexique383.tsv german.txt fr.jsonl de.jsonl
  *
  * WHAT MAY BE GUESSED: every spelling of the length the dictionary has, less a
  * proper name or an abbreviation — refusing a real word is the one thing a
@@ -94,13 +94,13 @@
  */
 import { createReadStream, readFileSync } from "node:fs";
 import { createInterface } from "node:readline";
-import { barredWords } from "./children-bar.mjs";
-import { writeWordList } from "./word-list-docs.mjs";
+import { barredWords } from "./children-bar.ts";
+import { writeWordList } from "./word-list-docs.ts";
 
 const [frPath, dePath, frDictPath, deDictPath, frWiktPath, deWiktPath] = process.argv.slice(2);
-if ([frPath, dePath, frDictPath, deDictPath, frWiktPath, deWiktPath].includes(undefined)) {
+if ([frPath, dePath, frDictPath, deDictPath, frWiktPath, deWiktPath].some((path) => path === undefined)) {
   console.error(
-    "Usage: node scripts/word-lists-fr-de.mjs <fr_50k.txt> <de_50k.txt> <Lexique383.tsv> <german.txt> <fr.jsonl> <de.jsonl>",
+    "Usage: node scripts/word-lists-fr-de.ts <fr_50k.txt> <de_50k.txt> <Lexique383.tsv> <german.txt> <fr.jsonl> <de.jsonl>",
   );
   process.exit(1);
 }
@@ -144,9 +144,9 @@ const NOT_AN_ANSWER = {
   fr: new Set(`${FR_NAMES} ${FR_FRAGMENTS}`.split(/\s+/).filter(Boolean)),
   de: new Set(DE_NAMES.split(/\s+/).filter(Boolean)),
 };
-for (const lang of ["fr", "de"]) for (const word of barredWords(lang)) NOT_AN_ANSWER[lang].add(word);
+for (const lang of ["fr", "de"] as const) for (const word of barredWords(lang)) NOT_AN_ANSWER[lang].add(word);
 
-const FOLD_FR = {
+const FOLD_FR: Record<string, string> = {
   é: "e",
   è: "e",
   ê: "e",
@@ -163,14 +163,14 @@ const FOLD_FR = {
   ç: "c",
 };
 
-function foldFrench(word) {
+function foldFrench(word: string) {
   return [...word].map((ch) => FOLD_FR[ch] ?? ch).join("");
 }
 
 /** Every English word Gomoji knows (its SCOWL list), to find the words this language shares with English. */
-function readEnglish(path) {
+function readEnglish(path: string) {
   const text = readFileSync(path, "utf8");
-  const words = new Set();
+  const words = new Set<string>();
   for (const match of text.matchAll(/allowed: `([^`]*)`/g))
     for (const word of match[1].split(/\s+/)) if (word !== "") words.add(word);
   return words;
@@ -181,12 +181,12 @@ function readEnglish(path) {
  * `answerable` whether one may also be hidden (before the English check). In
  * this game's spelling: folded, lower case.
  */
-function readLexique(path) {
+function readLexique(path: string) {
   const plain = /^[a-zàâäçèéêëîïôöùûü]+$/;
-  const words = new Set();
+  const words = new Set<string>();
   // Per folded spelling: how much all its readings are used, and how much its base readings that books use and that are not onomatopoeia.
-  const used = new Map();
-  const usedAsBase = new Map();
+  const used = new Map<string, number>();
+  const usedAsBase = new Map<string, number>();
   for (const line of readFileSync(path, "utf8").split("\n").slice(1)) {
     const cells = line.split("\t");
     const ortho = cells[0];
@@ -201,22 +201,22 @@ function readLexique(path) {
     if (ortho === cells[2] && book > 0 && cells[3] !== "ONO")
       usedAsBase.set(spelled, (usedAsBase.get(spelled) ?? 0) + film + book);
   }
-  const answerable = (word) => {
+  const answerable = (word: string) => {
     const base = usedAsBase.get(word);
     return base !== undefined && base >= BASE_SHARE * (used.get(word) ?? 0);
   };
   // How often books and films use the word as the word it is, per million: Lexique counts "juan" (of don Juan), not the name.
-  const commonness = (word) => usedAsBase.get(word) ?? 0;
+  const commonness = (word: string) => usedAsBase.get(word) ?? 0;
   return { words, answerable, commonness };
 }
 
-function readGermanPos(path) {
+function readGermanPos(path: string) {
   const plain = /^[a-zäöü]+$/;
-  const words = new Set();
+  const words = new Set<string>();
   // Per spelling: the parts of speech it is a base form of, and whether it is also a form of another noun.
-  const baseOf = new Map();
-  const formOfAnotherNoun = new Set();
-  const formOfAnAdjective = new Set();
+  const baseOf = new Map<string, Set<string>>();
+  const formOfAnotherNoun = new Set<string>();
+  const formOfAnAdjective = new Set<string>();
   for (const line of readFileSync(path, "utf8").split("\n")) {
     const [lemma, form, tag] = line.split("_");
     if (lemma === undefined || form === undefined || tag === undefined) continue;
@@ -230,7 +230,7 @@ function readGermanPos(path) {
       // "die Neue" is neu inflected, wearing a noun's tag: not a base form.
       if (pos === "SUB" && tag.endsWith(":ADJ")) continue;
       if (!baseOf.has(spelled)) baseOf.set(spelled, new Set());
-      baseOf.get(spelled).add(pos);
+      baseOf.get(spelled)!.add(pos);
     } else if (pos === "SUB" && tag.includes(":PLU")) {
       // A plural, not a spelling variant: "Sauce" is a form of "Soße", and a word of its own.
       formOfAnotherNoun.add(spelled);
@@ -238,7 +238,7 @@ function readGermanPos(path) {
       formOfAnAdjective.add(spelled);
     }
   }
-  const answerable = (word) => {
+  const answerable = (word: string) => {
     const kinds = baseOf.get(word);
     if (kinds === undefined) return false;
     const nounOnly = [...kinds].every((kind) => kind === "SUB");
@@ -270,8 +270,17 @@ const SOURCE_TEMPLATES = new Set([
 /** Its newer templates, which name it inside their later arguments ("en:cool"). */
 const ETYMON_TEMPLATES = new Set(["ety", "etymon"]);
 
+type WiktionaryEntry = {
+  word: string;
+  lang_code: string;
+  pos: string;
+  senses?: unknown[];
+  etymology_templates?: { name: string; args?: Record<string, string> }[];
+  etymology_text?: string;
+};
+
 /** The languages one Wiktionary entry says its word came from, from its templates, or from its text when it has none. */
-function sourcesOf(entry) {
+function sourcesOf(entry: WiktionaryEntry) {
   const languages = [];
   for (const template of entry.etymology_templates ?? []) {
     const args = template.args ?? {};
@@ -302,13 +311,18 @@ function sourcesOf(entry) {
  * no entry in this language at all. A proper name's entry says nothing about
  * the word.
  */
-async function readOrigins(path, langCode, candidates, fold) {
-  const senses = new Map();
+async function readOrigins(
+  path: string,
+  langCode: "fr" | "de",
+  candidates: ReadonlySet<string>,
+  fold: (word: string) => string,
+) {
+  const senses = new Map<string, { english: number; other: number }>();
   const lines = createInterface({ input: createReadStream(path), crlfDelay: Infinity });
   for await (const line of lines) {
     if (![...line.matchAll(/"word": "([^"]*)"/g)].some((match) => candidates.has(fold(match[1].toLowerCase()))))
       continue;
-    const entry = JSON.parse(line);
+    const entry: WiktionaryEntry = JSON.parse(line);
     const word = fold(entry.word.toLowerCase());
     if (entry.lang_code !== langCode || !candidates.has(word) || entry.pos === "name") continue;
     // French entries are lower case, so a capital is a name; German nouns are capitalised.
@@ -322,7 +336,7 @@ async function readOrigins(path, langCode, candidates, fold) {
     else if (sources.length > 0) count.other += weight;
     senses.set(word, count);
   }
-  const origins = new Map();
+  const origins = new Map<string, "english" | "other" | "unknown">();
   for (const [word, count] of senses) {
     // A tie goes to English: German "Gate" is the airport's before it is a Hungarian pair of long johns.
     origins.set(
@@ -339,10 +353,11 @@ async function readOrigins(path, langCode, candidates, fold) {
  * folded (French) or as-is (German), deduplicated keeping the most frequent
  * spelling's rank (the file is already ranked, most frequent first).
  */
-function readSource(path, lang) {
+function readSource(path: string, lang: "fr" | "de") {
   const raw = lang === "fr" ? /^[a-zàâäçèéêëîïôöùûüœæ]+$/ : /^[a-zäöüß]+$/;
-  const excluded = lang === "fr" ? (word) => word.includes("œ") || word.includes("æ") : (word) => word.includes("ß");
-  const byRank = new Map();
+  const excluded =
+    lang === "fr" ? (word: string) => word.includes("œ") || word.includes("æ") : (word: string) => word.includes("ß");
+  const byRank = new Map<string, number>();
   const lines = readFileSync(path, "utf8").split("\n");
   lines.forEach((line, rank) => {
     const word = line.trim().split(/\s+/)[0];
@@ -354,7 +369,7 @@ function readSource(path, lang) {
 }
 
 /** Words of one length as lines of text, a hundred and fifty to a line, so a diff shows what moved. */
-function block(words) {
+function block(words: string[]) {
   const lines = [];
   for (let at = 0; at < words.length; at += 150) lines.push(words.slice(at, at + 150).join(" "));
   return `\`\n${lines.join("\n")}\n\``;
@@ -376,7 +391,15 @@ const CREDIT = {
  * says where a word English also spells came from`,
 };
 
-async function buildLanguage(path, lang, dictionary, wiktPath, english, outPath, label) {
+async function buildLanguage(
+  path: string,
+  lang: "fr" | "de",
+  dictionary: ReturnType<typeof readGermanPos> & { commonness?: (word: string) => number },
+  wiktPath: string,
+  english: ReadonlySet<string>,
+  outPath: string,
+  label: string,
+) {
   const byRank = readSource(path, lang);
   const wide = dictionary.words;
   // Only what could be hidden needs its origin read.
@@ -385,9 +408,9 @@ async function buildLanguage(path, lang, dictionary, wiktPath, english, outPath,
   );
   const origins = await readOrigins(wiktPath, lang, candidates, lang === "fr" ? foldFrench : (word) => word);
   // Two dictionaries must agree: one the main dictionary has and Wiktionary does not is a brand or a name ("lego", "ajax", "Volvo", "Rhein").
-  const inWiktionary = (word) => origins.has(word);
+  const inWiktionary = (word: string) => origins.has(word);
   // A shared word is this language's only when Wiktionary says so: no entry, no origin or an English one all hold it back.
-  const borrowed = (word) => english.has(word) && origins.get(word) !== "other";
+  const borrowed = (word: string) => english.has(word) && origins.get(word) !== "other";
   const parts = [];
   for (const length of LENGTHS) {
     // Ranked by how often dialogue says it, but only words the dictionary has.
@@ -404,8 +427,8 @@ async function buildLanguage(path, lang, dictionary, wiktPath, english, outPath,
         !/(.)\1\1/.test(word),
     );
     // A dictionary that counts its own words ranks them itself: the subtitles count "juan" and "jules" as the names they mostly are.
-    if (dictionary.commonness !== undefined)
-      answerRanked.sort((a, b) => dictionary.commonness(b[0]) - dictionary.commonness(a[0]) || a[1] - b[1]);
+    const { commonness } = dictionary;
+    if (commonness !== undefined) answerRanked.sort((a, b) => commonness(b[0]) - commonness(a[0]) || a[1] - b[1]);
     const answers = answerRanked.map(([word]) => word).sort();
     // Easy: the more frequent half of the answers.
     const easy = answerRanked

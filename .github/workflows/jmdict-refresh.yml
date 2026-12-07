@@ -6,7 +6,7 @@ name: JMdict refresh
 # John chose that on 2026-09-25 (docs/plans/other/WORD-04-kana.md).
 #
 # On the 1st of each month this fetches the newest JMdict and writes the kana
-# lists and Japanese tile mix again (scripts/word-lists-ja.mjs). If they changed,
+# lists and Japanese tile mix again (scripts/word-lists-ja.ts). If they changed,
 # it pushes them to a branch, data/jmdict-YYYY-MM, and FAILS on purpose, so the failure is the
 # reminder: an agent lands the branch through the ordinary gated release.
 # It opens no pull request and never pushes to main (John, 2026-09-25: "don't
@@ -38,15 +38,15 @@ jobs:
           curl -sSfL -o "$RUNNER_TEMP/kanjidic2.xml.gz" http://ftp.edrdg.org/pub/Nihongo/kanjidic2.xml.gz
       # Kumimoji's Japanese list is its own repository's to refresh (github.com/johnmorrisdotca/kumimoji).
       - name: Write the kana lists
-        run: node scripts/word-lists-ja.mjs "$RUNNER_TEMP/JMdict_e.gz"
+        run: node scripts/word-lists-ja.ts "$RUNNER_TEMP/JMdict_e.gz"
       - name: Write the idioms, the proverbs, the compounds and the shiritori words
-        run: node scripts/word-lists-ja-phrases.mjs "$RUNNER_TEMP/JMdict_e.gz" "$RUNNER_TEMP/kanjidic2.xml.gz"
-      # Both scripts leave out what is not for children through scripts/children-bar.mjs, the one rule every list uses;
+        run: node scripts/word-lists-ja-phrases.ts "$RUNNER_TEMP/JMdict_e.gz" "$RUNNER_TEMP/kanjidic2.xml.gz"
+      # Both scripts leave out what is not for children through scripts/children-bar.ts, the one rule every list uses;
       # this holds the known bad words out of what they wrote, so a release that lets one through fails here.
       - name: Hold the bar on what is not for children
         run: |
           pnpm install --frozen-lockfile
-          pnpm exec vitest run src/childrenBar.test.js src/kanaAllowed.test.js
+          pnpm exec vitest run src/childrenBar.test.ts src/kanaAllowed.test.ts
       - name: Leave the new lists on a branch, and say so by failing
         run: |
           if git diff --quiet -- src/lists scripts/kana-barred.json; then

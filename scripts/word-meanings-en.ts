@@ -4,7 +4,7 @@
  * output anybody can make again, never hand-kept tables.
  *
  *   curl -sL -o oewn.xml.gz https://github.com/globalwordnet/english-wordnet/releases/download/2025-edition/english-wordnet-2025.xml.gz
- *   node scripts/word-meanings-en.mjs oewn.xml.gz
+ *   node scripts/word-meanings-en.ts oewn.xml.gz
  *
  * Open English WordNet is the Open English WordNet team's, under the Creative Commons Attribution 4.0 licence, and
  * derived from Princeton WordNet 3.1, whose licence lets anyone "use, copy, modify and distribute this software and
@@ -19,7 +19,7 @@
  *   still long, at a word.
  * - A word that is not an entry itself but is a regular form of one (arms, walked, taller) or one of the entry's irregular
  *   forms (ate) shows the entry's line after "plural of arm:", "past form of walk:" and so on.
- * - Children play: a word is left out when it is one the bar names (`wordBar`) or it or its line (`lineBar`, both in `scripts/children-bar.mjs`) says it is vulgar, offensive,
+ * - Children play: a word is left out when it is one the bar names (`wordBar`) or it or its line (`lineBar`, both in `scripts/children-bar.ts`) says it is vulgar, offensive,
  *   derogatory, obscene or a slur, or names sex, killing, violence, weapons, drink, drugs or the body parts and functions a
  *   child's dictionary skips. The line is the first sense only, so a
  *   word with a rude sense further down (blue, screw) keeps its first.
@@ -27,20 +27,22 @@
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { gunzipSync } from "node:zlib";
-import { lineBar, wordBar } from "./children-bar.mjs";
-import { writeWordList } from "./word-list-docs.mjs";
+import { lineBar, wordBar } from "./children-bar.ts";
+import { writeWordList } from "./word-list-docs.ts";
 
 const [FILE] = process.argv.slice(2);
 if (FILE === undefined) {
-  console.error("Usage: node scripts/word-meanings-en.mjs <english-wordnet-2025.xml.gz>");
+  console.error("Usage: node scripts/word-meanings-en.ts <english-wordnet-2025.xml.gz>");
   process.exit(1);
 }
-const { EN_WORDS } = await import(pathToFileURL("src/lists/words-en.data.ts").href);
+const { EN_WORDS }: typeof import("../src/lists/words-en.data.ts") = await import(
+  pathToFileURL("src/lists/words-en.data.ts").href
+);
 
 const xml = gunzipSync(readFileSync(FILE)).toString("utf8");
 const release = /<Lexicon [^>]*version="([^"]+)"/.exec(xml)?.[1];
 if (release === undefined) throw new Error("No version in the file.");
-const decode = (text) =>
+const decode = (text: string) =>
   text
     .replaceAll("&lt;", "<")
     .replaceAll("&gt;", ">")
@@ -48,15 +50,16 @@ const decode = (text) =>
     .replaceAll("&apos;", "'")
     .replaceAll("&amp;", "&");
 
-const definitions = new Map();
+const definitions = new Map<string, string>();
 for (const match of xml.matchAll(/<Synset id="([^"]*)"[^>]*>([\s\S]*?)<\/Synset>/g)) {
   const text = /<Definition>([\s\S]*?)<\/Definition>/.exec(match[2])?.[1];
   if (text !== undefined) definitions.set(match[1], decode(text.trim()));
 }
 
 /** word -> its entries, each with its part of speech, its senses' synsets and its irregular forms. */
-const entries = new Map();
-const irregular = new Map();
+type Entry = { word: string; pos: string; senses: string[] };
+const entries = new Map<string, Entry[]>();
+const irregular = new Map<string, Entry[]>();
 for (const match of xml.matchAll(
   /<LexicalEntry id="[^"]*">\s*<Lemma writtenForm="([^"]*)" partOfSpeech="(\w)"(?:\/>|>[\s\S]*?<\/Lemma>)([\s\S]*?)<\/LexicalEntry>/g,
 )) {
@@ -75,19 +78,19 @@ for (const match of xml.matchAll(
 const LONGEST = 70;
 
 /** The line for a definition: up to the first semicolon, and a word's end if that is still long. */
-function lineOf(definition) {
+function lineOf(definition: string) {
   let line = definition.split(";")[0].replace(/\s+/g, " ").trim();
   if (line.length > LONGEST) line = `${line.slice(0, LONGEST - 1).replace(/\s+\S*$/, "")}…`;
   return line;
 }
 
 /** The first entry of a word: a noun before a verb before an adjective before an adverb. */
-function commonest(list) {
+function commonest(list: readonly Entry[]) {
   return [...list].sort((a, b) => "nvasr".indexOf(a.pos) - "nvasr".indexOf(b.pos))[0];
 }
 
 /** null when nothing is to be shown: no entry, no definition, or a word or a line that is not for children. */
-function ownLine(list) {
+function ownLine(list: readonly Entry[]) {
   const entry = commonest(list);
   const first = definitions.get(entry.senses[0]);
   if (first === undefined || first === "" || lineBar(first) || lineBar(entry.word)) return null;
@@ -115,12 +118,12 @@ const RULES = [
   ["iest", "y", "a", "superlative of"],
 ];
 
-function lineFor(word) {
+function lineFor(word: string) {
   if (wordBar(word, "en") || lineBar(word)) return null;
   const own = entries.get(word);
   if (own !== undefined) return ownLine(own);
   for (const entry of irregular.get(word) ?? []) {
-    const line = ownLine(entries.get(entry.word));
+    const line = ownLine(entries.get(entry.word)!);
     if (line !== null) return `form of ${entry.word}: ${line}`;
   }
   for (const [suffix, ending, pos, label] of RULES) {
@@ -128,7 +131,7 @@ function lineFor(word) {
     const base = `${word.slice(0, word.length - suffix.length)}${ending}`;
     const list = (entries.get(base) ?? []).filter((entry) => entry.pos === pos || (pos === "a" && entry.pos === "s"));
     if (list.length === 0) continue;
-    const line = ownLine(entries.get(base));
+    const line = ownLine(entries.get(base)!);
     if (line !== null) return `${label} ${base}: ${line}`;
   }
   return null;

@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "allowJs": true,
+    "erasableSyntaxOnly": true,
+    "noEmit": true,
+    "rootDir": ".",
+    "paths": { "/dist/*": ["./src/*"] },
+    "noUncheckedIndexedAccess": false
+  },
+  "include": ["scripts/**/*.ts", "src/**/*.test.ts"],
+  "exclude": []
+}
