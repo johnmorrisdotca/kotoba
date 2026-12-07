@@ -1,10 +1,10 @@
 /** Preserve checked public examples in generated word lists without changing their data or notices. */
-import { readFileSync, writeFileSync as writeRaw } from "node:fs";
+import { readFileSync, type WriteFileOptions, writeFileSync as writeRaw } from "node:fs";
 import { basename, resolve } from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 
-const entries = {
+const entries: Record<string, string> = {
   "words-en.data.ts": "words-en",
   "words-fr.data.ts": "words-fr",
   "words-de.data.ts": "words-de",
@@ -21,7 +21,7 @@ const entries = {
   "proverbs-ja.data.ts": "proverbs-ja",
   "yojijukugo-ja.data.ts": "yojijukugo-ja",
 };
-export function withWordExamples(source, entry) {
+export function withWordExamples(source: string, entry: string) {
   let text = source;
   const edits = [];
   for (const match of text.matchAll(/^export const (\w+)/gm)) {
@@ -49,7 +49,7 @@ export function withWordExamples(source, entry) {
   return text;
 }
 /** Write the existing dictionary output with its checked import examples. Other targets are passed through. */
-export function writeWordList(file, text, ...options) {
+export function writeWordList(file: string | URL, text: string, ...options: [WriteFileOptions?]) {
   const entry = entries[basename(file instanceof URL ? fileURLToPath(file) : file)];
   return writeRaw(file, entry ? withWordExamples(text, entry) : text, ...options);
 }

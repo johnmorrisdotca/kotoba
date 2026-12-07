@@ -17,7 +17,7 @@ written out in full.
 
 ## English meanings: Open English WordNet
 
-`meanings-en-4`, `-5` and `-6` are written by `scripts/word-meanings-en.mjs` from Open English WordNet 2025
+`meanings-en-4`, `-5` and `-6` are written by `scripts/word-meanings-en.ts` from Open English WordNet 2025
 (https://en-word.net/; https://github.com/globalwordnet/english-wordnet, release 2025-edition, read 2026-11-04), which is
 Copyright the Open English WordNet team, under the Creative Commons Attribution 4.0 International License
 (https://creativecommons.org/licenses/by/4.0/). Its LICENSE.md says it "is derived from Princeton WordNet under the WordNet
@@ -25,7 +25,7 @@ License and further developed under the Creative Commons Attribution 4.0 Interna
 this resource providing attribution is given to both Princeton WordNet and the Open English Wordnet team." Each row is the
 first definition of a word's commonest entry, cut short, or a regular or irregular form of an entry shown with that entry's
 line; the choice of rows and the cutting are this package's own work. Its words that are not for children are left out
-(`scripts/word-meanings-en.mjs` says how).
+(`scripts/word-meanings-en.ts` says how).
 
 The Princeton WordNet licence, as the release's `WNDB_License.txt` carries it, says: "Permission to use, copy, modify and
 distribute this software and database and its documentation for any purpose and without fee or royalty is hereby granted,

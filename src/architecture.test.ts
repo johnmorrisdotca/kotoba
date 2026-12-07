@@ -8,7 +8,7 @@ describe("the architecture guide", () => {
     const section = guide.slice(guide.indexOf("## Source organization"));
     const tree = section.slice(section.indexOf("```text"), section.indexOf("```", section.indexOf("```text") + 7));
     const named = [...tree.matchAll(/[├└]── ([\w.-]+\.(?:ts|tsx|js|mjs))\b/g)].map((match) => match[1]).sort();
-    const files = readdirSync("src", { recursive: true })
+    const files = readdirSync("src", { recursive: true, encoding: "utf8" })
       .filter((path) => /\.(ts|tsx|js|mjs)$/.test(path) && !/\.(test|fixture)\./.test(path))
       .map((path) => path.split(/[\\/]/).at(-1))
       .sort();

@@ -1,5 +1,5 @@
 // The documents that are made from the source, or that quote it, checked against it.
-// Plain JavaScript, so that reading files needs no Node types. `pnpm docs:make` rewrites what is made.
+// `pnpm docs:make` rewrites what is made.
 import { readFileSync, writeFileSync } from "node:fs";
 import process from "node:process";
 
@@ -9,7 +9,7 @@ import { runCli } from "./cli.ts";
 import * as kotoba from "./index.ts";
 import { loadWordList, WORD_LIST_NAMES, WORD_LIST_SIZES } from "./load.ts";
 import { KOTOBA_PLAY_CSS, KOTOBA_PLAY_VARIABLES } from "./play.ts";
-import { KOTOBA_STRINGS } from "./strings.ts";
+import { KOTOBA_STRINGS, type KotobaStrings } from "./strings.ts";
 
 const {
   KANA_SIZES,
@@ -25,11 +25,24 @@ const {
 } = kotoba;
 
 const readme = readFileSync("README.md", "utf8");
-const pkg = JSON.parse(readFileSync("package.json", "utf8"));
-const cell = (text) => text.replace(/\\\|/g, "|").trim();
+const pkg: {
+  version: string;
+  main: string;
+  module: string;
+  types: string;
+  bin: Record<string, string>;
+  exports: Record<string, Record<string, string>>;
+  dependencies?: Record<string, string>;
+  engines: { node: string };
+  keywords: string[];
+  files: string[];
+  license: string;
+  description: string;
+} = JSON.parse(readFileSync("package.json", "utf8"));
+const cell = (text: string) => text.replace(/\\\|/g, "|").trim();
 
 /** The rows of the table under a heading: each row's cells. */
-function table(heading, doc = readme) {
+function table(heading: string, doc = readme) {
   const from = doc.indexOf(heading);
   if (from < 0) throw new Error(`no “${heading}”`);
   const rows = [];
@@ -47,9 +60,9 @@ function table(heading, doc = readme) {
 }
 
 /** A line of a README example: it must be there to the letter. */
-const says = (line) => expect(readme, line).toContain(line);
+const says = (line: string) => expect(readme, line).toContain(line);
 
-const english = async (size) =>
+const english = async (size: number) =>
   (await loadWordList("en", size)) ??
   (() => {
     throw new Error("no list");
@@ -61,7 +74,7 @@ describe("the README in 30 seconds", () => {
     expect(markGuess("crane", "react")).toEqual(["near", "near", "hit", "miss", "near"]);
     says('five.allowed.has("crane");          // true: a word that may be guessed');
     const { EN_WORDS } = await import("./lists/words-en.data.ts");
-    const five = readWordLists(EN_WORDS, 5);
+    const five = readWordLists(EN_WORDS, 5)!;
     expect(five.allowed.has("crane")).toBe(true);
     expect(five.answers.length).toBeGreaterThan(1000);
   });
@@ -104,7 +117,7 @@ describe("the README on the rules alone", () => {
       'const kana = await loadWordList("ja", 4);   // { easy, answers, allowed, release }, or null for a size there is no list of',
     );
     const kana = await loadWordList("ja", 4);
-    expect(Object.keys(kana).sort()).toEqual(["allowed", "answers", "easy", "release"]);
+    expect(Object.keys(kana!).sort()).toEqual(["allowed", "answers", "easy", "release"]);
     expect(await loadWordList("ja", 6)).toBeNull();
   });
 
@@ -122,7 +135,7 @@ describe("the README's lists", () => {
     let at = 0;
     for (const name of WORD_LIST_NAMES) {
       for (const size of WORD_LIST_SIZES[name]) {
-        const list = await loadWordList(name, size);
+        const list = (await loadWordList(name, size))!;
         expect(rows[at], `${name} ${size}`).toEqual([
           names[name],
           String(size),
@@ -166,7 +179,7 @@ describe("the README on a round", () => {
       "wordGameKeys",
     ]);
     // biome-ignore lint/performance/noDynamicNamespaceImportAccess: the test reads each export by its name
-    for (const name of named) expect(typeof kotoba[name], name).toBe("function");
+    for (const name of named) expect(typeof kotoba[name as keyof typeof kotoba], name).toBe("function");
     expect(WORD_GAME_ROWS).toBe(6);
     expect(startWordGame("en", 5, "crane").rows).toBe(6);
   });
@@ -303,9 +316,9 @@ for (const [code, name] of [
   ["ja", "Japanese"],
   ["fr", "French"],
   ["de", "German"],
-]) {
+] as const) {
   describe(`docs/strings-${code}.md`, () => {
-    const escapeCell = (text) => text.replaceAll("|", "\\|").replaceAll("\n", "<br>");
+    const escapeCell = (text: string) => text.replaceAll("|", "\\|").replaceAll("\n", "<br>");
     const lines = [
       `# Kotoba's words, in English and ${name}`,
       "",
@@ -317,7 +330,7 @@ for (const [code, name] of [
       "",
       `| Name | English | ${name} |`,
       "| --- | --- | --- |",
-      ...Object.keys(KOTOBA_STRINGS.en)
+      ...(Object.keys(KOTOBA_STRINGS.en) as (keyof KotobaStrings)[])
         .filter((key) => key !== "cliUsage")
         .map(
           (key) => `| \`${key}\` | ${escapeCell(KOTOBA_STRINGS.en[key])} | ${escapeCell(KOTOBA_STRINGS[code][key])} |`,

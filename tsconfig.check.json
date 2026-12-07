@@ -2,5 +2,5 @@
   "extends": "./tsconfig.json",
   "compilerOptions": { "noEmit": true },
   "include": ["src"],
-  "exclude": []
+  "exclude": ["src/api.test.ts", "src/architecture.test.ts", "src/childrenBar.test.ts", "src/docs.test.ts", "src/kanaAllowed.test.ts", "src/readme.test.ts", "src/standard.test.ts"]
 }

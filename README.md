@@ -207,7 +207,8 @@ A page with no bundler takes the board from a CDN, as an ES module. Name the maj
 </script>
 ```
 
-Node 22 or later is needed to develop it; the rules and lists run in every current browser, Node, Deno and Bun.
+Development requires Node 22.18 or later. The rules and lists run in every current browser, Node, Deno and Bun.
+開発には Node 22.18 以降が必要です。ルールと単語リストは、現在のブラウザー、Node、Deno、Bun で動作します。
 
 Kotoba has two halves: the rules and lists, which are plain functions over plain
 data and work anywhere, and a board, `mountKotoba`, which draws a game into one

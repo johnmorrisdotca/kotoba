@@ -16,12 +16,18 @@ const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"))
 const bare = { ...process.env, LC_ALL: "", LC_MESSAGES: "", LANG: "en_US.UTF-8" };
 
 let failed = 0;
-function check(what, args, want, { input, env } = {}) {
+type ExpectedStream = string | RegExp | ((output: string) => boolean);
+function check(
+  what: string,
+  args: string[],
+  want: { code?: number; out?: ExpectedStream; err?: ExpectedStream },
+  { input, env }: { input?: string; env?: NodeJS.ProcessEnv } = {},
+) {
   const ran = spawnSync(process.execPath, [bin, ...args], { input, encoding: "utf8", env: { ...bare, ...env } });
   const got = { code: ran.status, out: ran.stdout, err: ran.stderr };
   const problems = [];
   if (want.code !== undefined && got.code !== want.code) problems.push(`exit code ${got.code}, wanted ${want.code}`);
-  for (const stream of ["out", "err"]) {
+  for (const stream of ["out", "err"] as const) {
     const wanted = want[stream];
     if (wanted === undefined) continue;
     const ok =
@@ -73,7 +79,7 @@ try {
   console.log("ok   the JSON parses, and names every list");
 } catch (error) {
   failed += 1;
-  console.log(`FAIL the JSON parses: ${error.message}`);
+  console.log(`FAIL the JSON parses: ${error instanceof Error ? error.message : String(error)}`);
 }
 check("a wrong option is exit code 2", ["list", "--bogus"], { code: 2, out: "", err: /unknown option --bogus/ });
 check("Japanese by flag", ["check", "crane", "--lang", "ja"], { code: 0, out: /^crane {2}English、5文字\n/ });

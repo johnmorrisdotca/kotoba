@@ -1,14 +1,14 @@
-// The API reference (made by scripts/api.mjs, published as api.html) checked against the source it is made from.
+// The API reference (made by scripts/api.ts, published as api.html) checked against the source it is made from.
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { apiMarkdown, apiOf } from "../scripts/api.mjs";
+import { apiMarkdown, apiOf } from "../scripts/api.ts";
 
-const pkg = JSON.parse(readFileSync("package.json", "utf8"));
+const pkg: { name: string; exports: Record<string, { default: string }> } = JSON.parse(readFileSync("package.json", "utf8"));
 const entries = Object.entries(pkg.exports).filter(([key, entry]) => !key.includes("*") && String(entry.default).startsWith("./dist/"));
-const source = (entry) => ["ts", "tsx"].map((ext) => resolve(entry.default.replace("./dist/", "src/").replace(/\.js$/, `.${ext}`))).find((file) => existsSync(file));
+const source = (entry: { default: string }) => ["ts", "tsx"].map((ext) => resolve(entry.default.replace("./dist/", "src/").replace(/\.js$/, `.${ext}`))).find((file) => existsSync(file));
 
 describe("the API reference", () => {
   const api = apiOf();
@@ -19,8 +19,8 @@ describe("the API reference", () => {
 
   it("lists every name each entry point really exports", async () => {
     for (const [key, entry] of entries) {
-      const module = await import(/* @vite-ignore */ source(entry));
-      const listed = api.find((one) => one.entry === key).exports.map((one) => one.name);
+      const module = await import(/* @vite-ignore */ source(entry)!);
+      const listed = api.find((one) => one.entry === key)!.exports.map((one) => one.name);
       for (const name of Object.keys(module)) expect(listed, `${key} exports ${name}`).toContain(name);
     }
   });

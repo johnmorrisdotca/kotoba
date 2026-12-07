@@ -12,12 +12,21 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+const pkg: {
+  name: string;
+  version: string;
+  main: string;
+  module: string;
+  types: string;
+  bin?: Record<string, string>;
+  files: string[];
+  exports: Record<string, string | Record<string, string>>;
+} = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const windows = process.platform === "win32";
 const scratch = mkdtempSync(join(tmpdir(), "kotoba-package-"));
 
 /** Run a command and hand back what it printed. On Windows, npm and the installed commands are .cmd files, which only a shell runs; node itself is run directly. */
-function run(command, args, cwd, viaShell = false) {
+function run(command: string, args: string[], cwd: string, viaShell = false) {
   const shell = viaShell && windows;
   // A path is quoted for the shell; a bare name such as npm is left for the shell to find.
   const ran = spawnSync(shell && /[\\/]/.test(command) ? `"${command}"` : command, args, {
@@ -33,7 +42,7 @@ function run(command, args, cwd, viaShell = false) {
 }
 
 // 1. Pack, with npm.
-const packed = JSON.parse(
+const packed: { filename: string; files: { path: string }[] }[] = JSON.parse(
   run("npm", ["pack", "--json", "--ignore-scripts", "--pack-destination", scratch], root, true),
 );
 const tarball = join(scratch, packed[0].filename);
@@ -79,7 +88,7 @@ run("npm", ["install", "--no-audit", "--no-fund", "--silent", tarball], project,
 console.log("ok   npm install of the tarball");
 
 // The deal a seed makes, as the built package in this checkout makes it: the installed one must make the same.
-const local = await import(new URL("../dist/index.js", import.meta.url).href);
+const local: typeof import("../src/index.ts") = await import(new URL("../dist/index.js", import.meta.url).href);
 const dealt = local.markGuess("crane", "react").join(",");
 
 // 4. Every entry in `exports`, by ESM and by require.

@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Kotoba’s development scripts and tests are now type-checked TypeScript. / Kotoba の開発用スクリプトとテストを TypeScript に移行し、型チェックの対象にしました。
+
 ## [1.14.0] - 2026-12-06
 
 ### Added

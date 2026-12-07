@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { adultGloss, barredWords, japaneseBar, lineBar, VULGAR_READINGS, wordBar } from "../scripts/children-bar.mjs";
+import { adultGloss, barredWords, japaneseBar, lineBar, VULGAR_READINGS, wordBar } from "../scripts/children-bar.ts";
 import { JA_IDIOMS } from "./lists/idioms-ja.data.ts";
 import { JA_WORDS_3 } from "./lists/kana-3.data.ts";
 import { JA_WORDS_4 } from "./lists/kana-4.data.ts";
@@ -18,13 +18,13 @@ import { unpack } from "./lists.ts";
 import { readIdioms, readSayings, readShiritoriWords } from "./phrases.ts";
 
 /**
- * NOTHING IN A LIST IS FOR AN ADULT. Children play these games, and one rule keeps every list clean: scripts/children-bar.mjs,
+ * NOTHING IN A LIST IS FOR AN ADULT. Children play these games, and one rule keeps every list clean: scripts/children-bar.ts,
  * which the scripts that write the lists (the monthly JMdict refresh among them) all call. The bar's cases are tried on
  * entries made for the purpose, then the known bad words are held out of every list the package ships.
  */
 
-const entry = (...senses) => `<entry>${senses.map((sense) => `<sense>${sense}</sense>`).join("")}</entry>`;
-const marked = (mark) => `<misc>&${mark};</misc><gloss>a</gloss>`;
+const entry = (...senses: string[]) => `<entry>${senses.map((sense) => `<sense>${sense}</sense>`).join("")}</entry>`;
+const marked = (mark: string) => `<misc>&${mark};</misc><gloss>a</gloss>`;
 
 describe("the bar on Japanese entries", () => {
   it("bars a sense JMdict marks vulgar, X-rated, sensitive or derogatory", () => {
@@ -335,7 +335,7 @@ describe("no Japanese list holds an adult word", () => {
     for (const list of [idioms, proverbs, compounds])
       for (const one of list)
         for (const meaning of one.meanings)
-          expect(adultGloss(meaning), `${one.idiom ?? one.saying}: ${meaning}`).toBe(false);
+          expect(adultGloss(meaning), `${"idiom" in one ? one.idiom : one.saying}: ${meaning}`).toBe(false);
     for (const one of shiritori) expect(adultGloss(one.meaning), `${one.word}: ${one.meaning}`).toBe(false);
   });
 
@@ -394,14 +394,15 @@ describe("no Japanese list holds an adult word", () => {
 });
 
 describe("no alphabet list hides a word that is not for children", () => {
-  const words = (text) => text.split(/\s+/).filter(Boolean);
-  const hidden = (lists) => Object.values(lists).flatMap((one) => [...words(one.easy), ...words(one.answers)]);
+  const words = (text: string) => text.split(/\s+/).filter(Boolean);
+  const hidden = (lists: typeof EN_WORDS) =>
+    Object.values(lists).flatMap((one) => [...words(one.easy), ...words(one.answers)]);
 
   it.each([
     ["en", EN_WORDS],
     ["fr", FR_WORDS],
     ["de", DE_WORDS],
-  ])("hides none of the words barred in %s, though they may be guessed", (language, lists) => {
+  ] as const)("hides none of the words barred in %s, though they may be guessed", (language, lists) => {
     const barred = barredWords(language);
     expect(hidden(lists).filter((word) => barred.has(word))).toEqual([]);
     expect(Object.values(lists).some((one) => words(one.allowed).some((word) => barred.has(word)))).toBe(true);

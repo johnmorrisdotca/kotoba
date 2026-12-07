@@ -6,7 +6,7 @@
  *
  *   curl -sL -o JMdict_e.gz http://ftp.edrdg.org/pub/Nihongo/JMdict_e.gz
  *   curl -sL -o kanjidic2.xml.gz http://ftp.edrdg.org/pub/Nihongo/kanjidic2.xml.gz
- *   node scripts/word-lists-ja-phrases.mjs JMdict_e.gz kanjidic2.xml.gz
+ *   node scripts/word-lists-ja-phrases.ts JMdict_e.gz kanjidic2.xml.gz
  *
  * Both files are the Electronic Dictionary Research and Development Group's,
  * under CC BY-SA 4.0 with the Group's conditions
@@ -41,19 +41,19 @@
  * entries it marks as yojijukugo (misc `&yoji;`). JMdict decides what is one; this package
  * adds nothing. The meanings are the plain glosses of the sense that carries the mark.
  *
- * Every list leaves out what is not for children (`scripts/children-bar.mjs`, the one rule every list script uses): an
+ * Every list leaves out what is not for children (`scripts/children-bar.ts`, the one rule every list script uses): an
  * entry JMdict marks vulgar, X-rated, sensitive or derogatory, or one whose gloss names sex or the sex trade, which JMdict
  * does not always mark (朝雲暮雨 is "sexual liaison", unmarked). An idiom, proverb or compound is left out for either on
  * any of its senses, a shiritori word on its first sense.
  */
 import { existsSync, readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
-import { japaneseBar, sensesOf } from "./children-bar.mjs";
-import { writeWordList } from "./word-list-docs.mjs";
+import { japaneseBar, sensesOf } from "./children-bar.ts";
+import { writeWordList } from "./word-list-docs.ts";
 
 const [JMDICT, KANJIDIC] = process.argv.slice(2);
 if (JMDICT === undefined || KANJIDIC === undefined) {
-  console.error("Usage: node scripts/word-lists-ja-phrases.mjs <JMdict_e.gz> <kanjidic2.xml.gz>");
+  console.error("Usage: node scripts/word-lists-ja-phrases.ts <JMdict_e.gz> <kanjidic2.xml.gz>");
   process.exit(1);
 }
 for (const file of [JMDICT, KANJIDIC])
@@ -69,7 +69,7 @@ const SHORTEST_PHRASE = 4;
 const SHORTEST_WORD = 2;
 
 /** The body parts, 気 and animals the expression rule starts from, each with the English that would make a gloss literal. */
-const HEADWORDS = {
+const HEADWORDS: Record<string, string[]> = {
   頭: ["head"],
   顔: ["face"],
   目: ["eye"],
@@ -143,13 +143,13 @@ const HEADWORDS = {
 const PARTICLE = /[がをにのはも]/;
 const PREDICATE = /<pos>&(v[0-9a-z-]*|adj-[a-z]+);<\/pos>/;
 
-const decode = (text) =>
+const decode = (text: string) =>
   text.replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&quot;", '"').replaceAll("&amp;", "&");
-const all = (text, tag) =>
+const all = (text: string, tag: string) =>
   [...text.matchAll(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`, "g"))].map((match) => decode(match[1].trim()));
 
 /** The written form to show: what the dictionary lists first, past search-only and irregular spellings, preferring one with no katakana. */
-function writtenForm(entry) {
+function writtenForm(entry: string) {
   const forms = [...entry.matchAll(/<k_ele>[\s\S]*?<\/k_ele>/g)]
     .map((match) => match[0])
     .filter((form) => !/&(sK|iK|oK|io|ik);/.test(form))
@@ -158,19 +158,19 @@ function writtenForm(entry) {
 }
 
 /** The first reading that applies to the written form, past search-only ones. */
-function readingOf(entry, written) {
+function readingOf(entry: string, written: string | null) {
   for (const match of entry.matchAll(/<r_ele>[\s\S]*?<\/r_ele>/g)) {
     const element = match[0];
     if (/&(sk|ik|ok);/.test(element)) continue;
     const only = all(element, "re_restr");
-    if (only.length > 0 && !only.includes(written)) continue;
+    if (only.length > 0 && !only.includes(written!)) continue;
     return all(element, "reb")[0];
   }
   return all(entry, "reb")[0] ?? null;
 }
 
 /** The plain glosses of a sense, the one to show first: none is a literal rendering or an explanation, and the first is not led by a bracketed note. */
-function glossesOf(sense) {
+function glossesOf(sense: string) {
   const glosses = [...sense.matchAll(/<gloss(\s[^>]*)?>([\s\S]*?)<\/gloss>/g)].map((match) => ({
     typed: match[1] !== undefined && /g_type="(lit|expl|fig|tm)"/.test(match[1]),
     text: decode(match[2].trim()),
@@ -181,7 +181,7 @@ function glossesOf(sense) {
   return first === undefined ? [] : [first, ...kept.filter((text) => text !== first)];
 }
 
-function takenAsExpression(entry, written, meaning) {
+function takenAsExpression(entry: string, written: string, meaning: string) {
   if (!entry.includes("&exp;") || !PREDICATE.test(entry)) return false;
   const characters = [...written];
   if (characters.length < SHORTEST_PHRASE) return false;
@@ -192,7 +192,7 @@ function takenAsExpression(entry, written, meaning) {
 }
 
 /** The newspaper frequency band, 1 the commonest; 99 for a word in no band. */
-const bandOf = (entry) =>
+const bandOf = (entry: string) =>
   Math.min(99, ...[...entry.matchAll(/<(?:ke|re)_pri>nf(\d\d)<\/(?:ke|re)_pri>/g)].map((match) => Number(match[1])));
 
 const jmdict = gunzipSync(readFileSync(JMDICT)).toString("utf8");
@@ -202,18 +202,25 @@ if (release === undefined) throw new Error("No JMdict release date in the file."
 const kanjidic = gunzipSync(readFileSync(KANJIDIC)).toString("utf8");
 const kanjidicRelease = /<date_of_creation>(\d{4}-\d{2}-\d{2})<\/date_of_creation>/.exec(kanjidic)?.[1];
 if (kanjidicRelease === undefined) throw new Error("No KANJIDIC2 release date in the file.");
-const taught = new Set();
+const taught = new Set<string>();
 for (const match of kanjidic.matchAll(/<character>[\s\S]*?<\/character>/g)) {
   const grade = Number(/<grade>(\d+)<\/grade>/.exec(match[0])?.[1] ?? 0);
-  if (grade >= 1 && grade <= 6) taught.add(/<literal>([\s\S]*?)<\/literal>/.exec(match[0])[1]);
+  if (grade >= 1 && grade <= 6) taught.add(/<literal>([\s\S]*?)<\/literal>/.exec(match[0])![1]);
 }
 if (taught.size !== 1026) throw new Error(`KANJIDIC2 gives ${taught.size} elementary kanji, not 1,026: read it.`);
 
-const idioms = new Map();
-const words = new Map();
-const sayings = { proverb: new Map(), yoji: new Map() };
-const leftOut = { idioms: [], words: [], proverb: [], yoji: [] };
-/** Why each entry was left out ("mark" or "gloss", `children-bar.mjs`), by list. */
+type PhraseRow = { reading: string; meanings: string[]; elementary: boolean; common: boolean };
+const idioms = new Map<string, PhraseRow & { idiom: string; kind: "idiom" | "expression" }>();
+const words = new Map<string, { reading: string; word: string; meaning: string; band: number }>();
+type SayingRow = PhraseRow & { text: string };
+const sayings = { proverb: new Map<string, SayingRow>(), yoji: new Map<string, SayingRow>() };
+const leftOut: Record<keyof typeof sayings | "idioms" | "words", string[]> = {
+  idioms: [],
+  words: [],
+  proverb: [],
+  yoji: [],
+};
+/** Why each entry was left out ("mark" or "gloss", `children-bar.ts`), by list. */
 const why = {
   idioms: { mark: 0, gloss: 0 },
   words: { mark: 0, gloss: 0 },
@@ -261,7 +268,7 @@ for (const match of jmdict.matchAll(/<entry>[\s\S]*?<\/entry>/g)) {
   for (const [kind, mark] of [
     ["proverb", "&proverb;"],
     ["yoji", "&yoji;"],
-  ]) {
+  ] as const) {
     const carrying = senses.find((sense) => sense.includes(mark));
     const glosses = carrying === undefined ? [] : glossesOf(carrying);
     if (glosses.length === 0 || sayings[kind].has(word)) continue;
@@ -306,7 +313,8 @@ for (const match of jmdict.matchAll(/<entry>[\s\S]*?<\/entry>/g)) {
   if (held === undefined || band < held.band) words.set(reading, { reading, word, meaning: gloss, band });
 }
 
-const byReading = (a, b) => (a.reading < b.reading ? -1 : a.reading > b.reading ? 1 : 0);
+const byReading = (a: { reading: string }, b: { reading: string }) =>
+  a.reading < b.reading ? -1 : a.reading > b.reading ? 1 : 0;
 const idiomRows = [...idioms.values()].sort(byReading);
 const counts = {
   idiom: idiomRows.filter((row) => row.kind === "idiom").length,
@@ -329,7 +337,7 @@ if (counts.idiom < 1000 || wordRows.length < 3000 || sayingRows.proverb.length <
 for (const row of wordRows)
   if (/[\t\n]/.test(row.word + row.reading + row.meaning)) throw new Error(`A separator in the row for ${row.word}.`);
 
-const NOTICE = (what) => ` * JMdict and KANJIDIC2 are the property of the Electronic Dictionary Research and
+const NOTICE = (what: string) => ` * JMdict and KANJIDIC2 are the property of the Electronic Dictionary Research and
  * Development Group (EDRDG), used under the Creative Commons Attribution-ShareAlike
  * 4.0 licence and the Group's conditions: https://www.edrdg.org/edrdg/licence.html.
  * ${what} derived from them and under the same licence.`;
@@ -386,7 +394,7 @@ export const JA_SHIRITORI = {
 const SAYINGS = [
   ["proverb", "proverbs-ja", "JA_PROVERBS", "THE PROVERBS", "entries JMdict marks as proverbs"],
   ["yoji", "yojijukugo-ja", "JA_YOJIJUKUGO", "THE FOUR-CHARACTER COMPOUNDS", "entries JMdict marks as yojijukugo"],
-];
+] as const;
 for (const [kind, entry, name, title, what] of SAYINGS) {
   const rows = sayingRows[kind];
   writeWordList(
