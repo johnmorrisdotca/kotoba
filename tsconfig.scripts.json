@@ -8,6 +8,6 @@
     "paths": { "/dist/*": ["./src/*"] },
     "noUncheckedIndexedAccess": false
   },
-  "include": ["scripts/**/*.ts", "src/**/*.test.ts"],
+  "include": ["scripts/**/*.ts", "src/**/*.test.ts", "e2e/**/*.ts", "playwright.config.ts"],
   "exclude": []
 }

@@ -3,10 +3,10 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
 const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
-const TYPES = {
+const TYPES: Record<string, string> = {
   ".html": "text/html",
   ".js": "text/javascript",
   ".css": "text/css",
@@ -15,8 +15,8 @@ const TYPES = {
 };
 const P = '[data-testid="embed-panel"]';
 
-const open = async (page, query = "?words=en&size=5&seed=3") => {
-  const errors = [];
+const open = async (page: Page, query = "?words=en&size=5&seed=3") => {
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   await page.route("http://kotoba.test/**", (route) => {
@@ -37,7 +37,7 @@ const open = async (page, query = "?words=en&size=5&seed=3") => {
   await expect(page.locator(`${P} [part="copy"]`)).toBeVisible();
   return errors;
 };
-const code = (page) => page.locator(`${P} [part="code"]`);
+const code = (page: Page) => page.locator(`${P} [part="code"]`);
 
 test("the panel holds the family's seven tabs and its own, three sizes, a picker of every list and length, Copy and the two links", async ({
   page,

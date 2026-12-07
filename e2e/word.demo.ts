@@ -4,10 +4,12 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { expect, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
+
+import type { KotobaPlay } from "../src/play.ts";
 
 const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
-const TYPES = {
+const TYPES: Record<string, string> = {
   ".html": "text/html",
   ".js": "text/javascript",
   ".css": "text/css",
@@ -16,10 +18,10 @@ const TYPES = {
 };
 
 /** Open the demo (or another page of it), the computers moving at once, and collect anything the page complains of. */
-async function open(page, address = "?lang=en") {
+async function open(page: Page, address = "?lang=en") {
   if (!existsSync(join(site, "index.html")))
     throw new Error("site/ is not built: run `pnpm site` first (`pnpm test:demo` does)");
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   await page.route("http://kotoba.test/**", (route) => {
@@ -40,7 +42,7 @@ async function open(page, address = "?lang=en") {
   return errors;
 }
 
-async function tap(page, selector) {
+async function tap(page: Page, selector: string | Locator) {
   const target = typeof selector === "string" ? page.locator(selector).first() : selector;
   await target.scrollIntoViewIfNeeded();
   if (test.info().project.use.hasTouch === true) await target.tap();
@@ -48,7 +50,7 @@ async function tap(page, selector) {
 }
 
 /** A page setting, chosen in the header's Menu: opened if it is shut, and closed again so the next tap lands where it is aimed. */
-async function tapInMenu(page, selector) {
+async function tapInMenu(page: Page, selector: string | Locator) {
   const opener = page.locator("kazoku-menu.fam-menu button.opener");
   if ((await opener.getAttribute("aria-expanded")) !== "true") await tap(page, opener);
   await tap(page, selector);
@@ -56,9 +58,9 @@ async function tapInMenu(page, selector) {
 }
 
 /** The page fits the screen, and everything to press is at least 44 pixels. */
-async function sound(page, errors) {
+async function sound(page: Page, errors: string[]) {
   const found = await page.evaluate(() => {
-    const seen = (el) => {
+    const seen = (el: Element) => {
       const box = el.getBoundingClientRect();
       return box.width > 0 && box.height > 0 && getComputedStyle(el).visibility !== "hidden";
     };
@@ -67,7 +69,7 @@ async function sound(page, errors) {
     ]
       .filter(seen)
       .map((el) => ({
-        what: `${el.id} ${el.className} ${el.textContent.trim().slice(0, 20)}`,
+        what: `${el.id} ${el.className} ${el.textContent!.trim().slice(0, 20)}`,
         box: el.getBoundingClientRect(),
       }))
       .filter(({ what, box }) => (what.includes("key") ? box.height < 43.5 : box.width < 43.5 || box.height < 43.5))
@@ -79,12 +81,14 @@ async function sound(page, errors) {
   expect(errors, "the page complained").toEqual([]);
 }
 
-const status = (page) => page.locator('[data-testid="game"] [data-kt="status"]');
-const cells = (page, row) => page.locator('[data-testid="game"] [data-kt="grid"] .kt-row').nth(row).locator(".kt-cell");
-const hidden = (page) => page.evaluate(() => window.kotobaState.hidden);
-const key = (page, letter) => page.locator(`[data-testid="game"] [data-kt="keys"] .kt-key[data-letter="${letter}"]`);
+const status = (page: Page) => page.locator('[data-testid="game"] [data-kt="status"]');
+const cells = (page: Page, row: number) =>
+  page.locator('[data-testid="game"] [data-kt="grid"] .kt-row').nth(row).locator(".kt-cell");
+const hidden = (page: Page) => page.evaluate(() => window.kotobaState.hidden!);
+const key = (page: Page, letter: string) =>
+  page.locator(`[data-testid="game"] [data-kt="keys"] .kt-key[data-letter="${letter}"]`);
 
-async function typeWord(page, word) {
+async function typeWord(page: Page, word: string) {
   for (const letter of word) await tap(page, key(page, letter));
 }
 
@@ -140,7 +144,7 @@ test("a wrong word is marked by the package's own rule, and six wrong words lose
     const { EN_WORDS } = await import("/dist/lists/words-en.data.js");
     const { readWordLists } = await import("/dist/index.js");
     const lists = readWordLists(EN_WORDS, 5);
-    return lists.answers.filter((one) => one !== window.kotobaState.hidden).slice(0, 6);
+    return lists!.answers.filter((one) => one !== window.kotobaState.hidden).slice(0, 6);
   });
   for (let row = 0; row < 6; row += 1) {
     await typeWord(page, tries[row]);
@@ -162,10 +166,10 @@ test("a wrong word is marked by the package's own rule, and six wrong words lose
   await expect(card.locator('[data-kt="answer"]')).toHaveAttribute("aria-label", word.toUpperCase());
   await expect(card.locator(".kt-result-tile")).toHaveText([...word]);
   const tile = await card.locator(".kt-result-tile").first().boundingBox();
-  expect(tile.height).toBeGreaterThanOrEqual(36);
+  expect(tile!.height).toBeGreaterThanOrEqual(36);
   const heights = await page.evaluate(() => ({
-    over: document.querySelector('[data-testid="game"] .kt-keys').getBoundingClientRect().height,
-    card: document.querySelector('[data-testid="game"] .kt-result').getBoundingClientRect().height,
+    over: document.querySelector('[data-testid="game"] .kt-keys')!.getBoundingClientRect().height,
+    card: document.querySelector('[data-testid="game"] .kt-result')!.getBoundingClientRect().height,
   }));
   expect(heights.card, "the card fits the keyboard's place").toBeLessThanOrEqual(heights.over + 0.5);
   await sound(page, errors);
@@ -246,7 +250,7 @@ test("a kana guess is marked by the package's own rule", async ({ page }) => {
   await page.evaluate(() => window.kotobaState.play.newGame({ words: "ja", size: 3, hidden: "さくら" }));
   await expect(cells(page, 0)).toHaveCount(3);
   await typeWord(page, "ikura");
-  await page.evaluate(() => document.activeElement?.blur());
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
   await page.keyboard.press("Enter");
   const expected = await page.evaluate(async () => {
     const { markKanaGuess } = await import("/dist/index.js");
@@ -291,7 +295,7 @@ test("Today's word is the day's word of the list, the same as the package gives,
   const expected = await page.evaluate(async () => {
     const { dailyWord, dayKey } = await import("/dist/index.js");
     const { loadWordList } = await import("/dist/load.js");
-    return dailyWord((await loadWordList("en", 5)).answers, dayKey(Date.now()), { salt: "en-5-answers" });
+    return dailyWord((await loadWordList("en", 5))!.answers, dayKey(Date.now()), { salt: "en-5-answers" });
   });
   expect(word).toBe(expected);
   await expect(page.locator('[data-testid="credit"]')).toContainText("same for everybody");
@@ -321,14 +325,14 @@ test("Put it in your page: the code and the command are the game's own, and the 
     const holder = document.createElement("div");
     document.body.append(holder);
     const source = document
-      .querySelector('[data-testid="embed-panel"]')
+      .querySelector<HTMLElement & { code: string }>('[data-testid="embed-panel"]')!
       .code.replace(/^import .*$/m, "")
       .split("\n")
       .filter((line) => !line.includes("newGame"))
       .join("\n");
     const run = new Function("mountKotoba", "document", `return (async () => { ${source}\n return play; })();`);
-    const play = await run(mountKotoba, { getElementById: () => holder });
-    const mine = play.game.hidden;
+    const play: KotobaPlay = await run(mountKotoba, { getElementById: () => holder });
+    const mine = play.game!.hidden;
     play.destroy();
     return { mine, shown: window.kotobaState.hidden, boards: document.querySelectorAll("[data-kotoba]").length };
   });
@@ -400,7 +404,7 @@ test("Help is off at first, and on it shows a line under each option row, in eit
         return (
           line?.classList.contains("fam-help") &&
           window.getComputedStyle(line).display !== "none" &&
-          line.textContent.length > 10
+          line.textContent!.length > 10
         );
       });
       expect(shown).toBe(true);
@@ -410,16 +414,18 @@ test("Help is off at first, and on it shows a line under each option row, in eit
   }
   const after = await surface.boundingBox();
   // The play area keeps its box (to a fraction of a pixel).
-  expect(Math.abs(after.width - before.width)).toBeLessThan(0.5);
-  expect(Math.abs(after.height - before.height)).toBeLessThan(0.5);
+  expect(Math.abs(after!.width - before!.width)).toBeLessThan(0.5);
+  expect(Math.abs(after!.height - before!.height)).toBeLessThan(0.5);
   // Every button in an option row says what it does on hover.
   const untitled = await page.evaluate(() =>
-    [...document.querySelectorAll("[data-help-en] button")].filter((b) => !b.title).map((b) => b.textContent.trim()),
+    [...document.querySelectorAll<HTMLButtonElement>("[data-help-en] button")]
+      .filter((b) => !b.title)
+      .map((b) => b.textContent!.trim()),
   );
   expect(untitled).toEqual([]);
   const english = await lines.first().textContent();
   await tapInMenu(page, 'kazoku-language-picker [data-v="ja"]');
-  await expect(lines.first()).not.toHaveText(english);
+  await expect(lines.first()).not.toHaveText(english!);
   // The choice is kept, and turning it off hides every line again.
   await page.reload();
   await expect(page.locator("[data-help-switch]")).toHaveAttribute("aria-pressed", "true");
@@ -444,13 +450,17 @@ test("the word chain answers a word, refuses a wrong one, and says where the wor
 
   // A word from the list that starts where the chain stands: the computer answers it.
   const said = await page.evaluate(async () => {
-    const { JA_SHIRITORI } = await import("./dist/lists/shiritori-ja.data.js");
-    const { readShiritoriWords, shiritoriChoices } = await import("./dist/index.js");
+    const { JA_SHIRITORI }: typeof import("../src/lists/shiritori-ja.data.ts") = await import(
+      "./dist/lists/shiritori-ja.data.js" as string
+    );
+    const { readShiritoriWords, shiritoriChoices }: typeof import("../src/index.ts") = await import(
+      "./dist/index.js" as string
+    );
     const words = readShiritoriWords(JA_SHIRITORI);
     const shown =
       document.querySelector("#chain-list li .phrase-head span")?.textContent ??
       document.querySelector("#chain-list li .phrase-head")?.textContent;
-    return shiritoriChoices(words, [shown])[0].reading;
+    return shiritoriChoices(words, [shown!])[0].reading;
   });
   await page.getByTestId("chain-input").fill(said);
   await tap(page, page.getByTestId("chain-say"));
@@ -500,7 +510,7 @@ test("every key is whole on the felt at a phone's width", async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await open(page, "?lang=en&seed=3");
     const past = await page.evaluate(() => {
-      const felt = document.querySelector(".fam-felt.game").getBoundingClientRect();
+      const felt = document.querySelector(".fam-felt.game")!.getBoundingClientRect();
       return [...document.querySelectorAll('[data-testid="game"] [data-kt="keys"] button')]
         .filter((key) => {
           const box = key.getBoundingClientRect();
@@ -555,7 +565,7 @@ test("the kana guide adds yellow and the arrows, and kana marks show both arrows
 // ---- What a guess means: the host's `meanings` function, drawn in the status line and on the end card ----
 
 /** Hand the page a stand-in `meanings` function of its own, before it loads: `null` for no function at all. Every word it is asked is kept in `window.kotobaAsked`. */
-async function withMeanings(page, how) {
+async function withMeanings(page: Page, how: "ok" | "none" | "fails" | "slow" | "long") {
   await page.addInitScript((mode) => {
     window.kotobaAsked = [];
     if (mode === "none") window.kotobaTestMeanings = false;
@@ -573,20 +583,20 @@ async function withMeanings(page, how) {
   }, how);
 }
 
-const rowOf = (page, row) => page.locator('[data-testid="game"] [data-kt="grid"] .kt-row').nth(row);
-const boardBox = (page) =>
+const rowOf = (page: Page, row: number) => page.locator('[data-testid="game"] [data-kt="grid"] .kt-row').nth(row);
+const boardBox = (page: Page) =>
   page.evaluate(() => {
-    const box = (selector) => {
-      const { width, height } = document.querySelector(`[data-testid="game"] ${selector}`).getBoundingClientRect();
+    const box = (selector: string) => {
+      const { width, height } = document.querySelector(`[data-testid="game"] ${selector}`)!.getBoundingClientRect();
       return `${Math.round(width)}×${Math.round(height * 10) / 10}`;
     };
     // The status line is as wide as its words; what must not change is every height and the width of the rest.
-    const high = (selector) =>
-      Math.round(document.querySelector(`[data-testid="game"] ${selector}`).getBoundingClientRect().height * 10) / 10;
+    const high = (selector: string) =>
+      Math.round(document.querySelector(`[data-testid="game"] ${selector}`)!.getBoundingClientRect().height * 10) / 10;
     return `${[".kt-root", ".kt-grid", ".kt-keys"].map(box).join(" ")} status ${high(".kt-status")}`;
   });
 /** Guess a word that is not the hidden one, sending it with the keys. */
-async function guess(page, word) {
+async function guess(page: Page, word: string) {
   await typeWord(page, word);
   await tap(page, '[data-testid="game"] [data-kt="keys"] [data-act="enter"]');
 }
@@ -611,7 +621,7 @@ test("tapping a guess says what its word means in the status line, and nothing m
   expect(await boardBox(page)).toBe(before);
   // A press anywhere else puts the line back.
   await tap(page, "h1");
-  await expect(status(page)).toHaveText(prompt);
+  await expect(status(page)).toHaveText(prompt!);
   expect(await boardBox(page)).toBe(before);
   await sound(page, errors);
 });
@@ -620,10 +630,7 @@ test("a tap on a guess does not type, and what is typed after it still lands", a
   await withMeanings(page, "ok");
   const errors = await open(page, "?lang=en&seed=3");
   const secret = await hidden(page);
-  await guess(
-    page,
-    ["crane", "stone"].find((word) => word !== secret),
-  );
+  await guess(page, ["crane", "stone"].find((word) => word !== secret)!);
   await tap(page, rowOf(page, 0));
   await expect(status(page)).toContainText("meaning of");
   // The tap typed nothing and kept the focus where it was: not on the row.
@@ -651,7 +658,7 @@ test("a guess can be focused with the keyboard, says what it means, and does not
   await withMeanings(page, "ok");
   const errors = await open(page, "?lang=en&seed=3");
   const secret = await hidden(page);
-  const word = ["crane", "stone"].find((one) => one !== secret);
+  const word = ["crane", "stone"].find((one) => one !== secret)!;
   await guess(page, word);
   const row = rowOf(page, 0);
   await expect(row).toHaveAttribute("tabindex", "0");
@@ -673,13 +680,13 @@ test("a mouse shows the meaning while it is over a guess", async ({ page }) => {
   await withMeanings(page, "ok");
   await open(page, "?lang=en&seed=3");
   const secret = await hidden(page);
-  const word = ["crane", "stone"].find((one) => one !== secret);
+  const word = ["crane", "stone"].find((one) => one !== secret)!;
   await guess(page, word);
   const prompt = await status(page).textContent();
   await rowOf(page, 0).hover();
   await expect(status(page)).toContainText(`meaning of ${word}`);
   await page.mouse.move(2, 2);
-  await expect(status(page)).toHaveText(prompt);
+  await expect(status(page)).toHaveText(prompt!);
 });
 
 test("a word with no meaning shows nothing, and a failing source stays silent", async ({ page }) => {
@@ -692,7 +699,7 @@ test("a word with no meaning shows nothing, and a failing source stays silent", 
   const before = await boardBox(page);
   await tap(page, rowOf(page, 0));
   await expect.poll(() => page.evaluate(() => window.kotobaAsked)).toContain("plant");
-  await expect(status(page)).toHaveText(prompt);
+  await expect(status(page)).toHaveText(prompt!);
   expect(await boardBox(page)).toBe(before);
   await expect(page.locator('[data-testid="game"] [data-kt="meaning"]')).toHaveCount(0);
   await sound(page, errors);
@@ -702,14 +709,11 @@ test("a source that fails is silent: no line, no error on the page", async ({ pa
   await withMeanings(page, "fails");
   const errors = await open(page, "?lang=en&seed=3");
   const secret = await hidden(page);
-  await guess(
-    page,
-    ["crane", "stone"].find((word) => word !== secret),
-  );
+  await guess(page, ["crane", "stone"].find((word) => word !== secret)!);
   const prompt = await status(page).textContent();
   await tap(page, rowOf(page, 0));
   await expect.poll(() => page.evaluate(() => window.kotobaAsked.length)).toBeGreaterThan(0);
-  await expect(status(page)).toHaveText(prompt);
+  await expect(status(page)).toHaveText(prompt!);
   await expect(page.locator('[data-testid="game"] [data-kt="meaning"]')).toHaveCount(0);
   await sound(page, errors);
 });
@@ -718,11 +722,11 @@ test("the first time may take a moment: nothing shows until the meaning arrives,
   await withMeanings(page, "slow");
   await open(page, "?lang=en&seed=3");
   const secret = await hidden(page);
-  const word = ["crane", "stone"].find((one) => one !== secret);
+  const word = ["crane", "stone"].find((one) => one !== secret)!;
   await guess(page, word);
   const prompt = await status(page).textContent();
   await tap(page, rowOf(page, 0));
-  await expect(status(page)).toHaveText(prompt);
+  await expect(status(page)).toHaveText(prompt!);
   await expect(status(page)).toContainText(`meaning of ${word}`);
 });
 
@@ -748,10 +752,10 @@ test("the hidden word's meaning is never asked for or shown before the round end
   // The score stays, and the card still fits the keyboard's place.
   await expect(card).toContainText("points");
   const fit = await page.evaluate(() => {
-    const card = document.querySelector('[data-testid="game"] .kt-result');
+    const card = document.querySelector('[data-testid="game"] .kt-result')!;
     return {
       card: card.getBoundingClientRect().height,
-      keys: document.querySelector('[data-testid="game"] .kt-keys').getBoundingClientRect().height,
+      keys: document.querySelector('[data-testid="game"] .kt-keys')!.getBoundingClientRect().height,
       overflow: card.scrollHeight - card.clientHeight,
     };
   });
@@ -772,10 +776,10 @@ test("a won round shows the meaning on the card too, and the longest meaning sti
     [4, "bake"],
     [5, "crane"],
     [6, "garden"],
-  ]) {
+  ] as const) {
     await page.evaluate(
-      ([size, word]) => window.kotobaState.play.newGame({ words: "en", size, hidden: word }),
-      [size, hiddenWord],
+      ([size, word]: [number, string]) => window.kotobaState.play.newGame({ words: "en", size, hidden: word }),
+      [size, hiddenWord] as [number, string],
     );
     await expect(cells(page, 0)).toHaveCount(size);
     await typeWord(page, hiddenWord);
@@ -784,11 +788,11 @@ test("a won round shows the meaning on the card too, and the longest meaning sti
     await expect(card).toHaveAttribute("data-result", "won");
     await expect(card.locator('[data-kt="meaning"]')).toContainText(`the meaning of ${hiddenWord}`);
     const fit = await page.evaluate(() => {
-      const card = document.querySelector('[data-testid="game"] .kt-result');
+      const card = document.querySelector('[data-testid="game"] .kt-result')!;
       const parts = [...card.children].map((part) => part.getBoundingClientRect());
       return {
         card: card.getBoundingClientRect().height,
-        keys: document.querySelector('[data-testid="game"] .kt-keys').getBoundingClientRect().height,
+        keys: document.querySelector('[data-testid="game"] .kt-keys')!.getBoundingClientRect().height,
         overflow: card.scrollHeight - card.clientHeight,
         wide: Math.max(...parts.map((part) => part.right)) - card.getBoundingClientRect().right,
       };
@@ -797,7 +801,7 @@ test("a won round shows the meaning on the card too, and the longest meaning sti
     expect(fit.overflow, `${size} letters: nothing runs out of the card`).toBeLessThanOrEqual(1);
     expect(fit.wide).toBeLessThanOrEqual(1);
     const tile = await card.locator(".kt-result-tile").first().boundingBox();
-    expect(tile.height, "the word is still large").toBeGreaterThanOrEqual(34);
+    expect(tile!.height, "the word is still large").toBeGreaterThanOrEqual(34);
   }
   await sound(page, errors);
 });
@@ -821,10 +825,10 @@ test("kana: a guess says what it means, and the card does too", async ({ page })
     "meaning of さくら",
   );
   const fit = await page.evaluate(() => {
-    const card = document.querySelector('[data-testid="game"] .kt-result');
+    const card = document.querySelector('[data-testid="game"] .kt-result')!;
     return {
       card: card.getBoundingClientRect().height,
-      keys: document.querySelector('[data-testid="game"] .kt-keys').getBoundingClientRect().height,
+      keys: document.querySelector('[data-testid="game"] .kt-keys')!.getBoundingClientRect().height,
     };
   });
   expect(fit.card).toBeLessThanOrEqual(fit.keys + 0.5);
@@ -835,7 +839,7 @@ test("in Japanese the guide says guesses can be tapped", async ({ page }) => {
   await withMeanings(page, "ok");
   const errors = await open(page, "?lang=ja&seed=3");
   const secret = await hidden(page);
-  const word = ["crane", "stone"].find((one) => one !== secret);
+  const word = ["crane", "stone"].find((one) => one !== secret)!;
   await guess(page, word);
   await tap(page, rowOf(page, 0));
   await expect(status(page)).toContainText(`${word.toUpperCase()}: meaning of ${word}`);
@@ -864,15 +868,12 @@ test("with no meanings function nothing is added: no focusable guess, no line in
   await withMeanings(page, "none");
   const errors = await open(page, "?lang=en&seed=3");
   const secret = await hidden(page);
-  await guess(
-    page,
-    ["crane", "stone"].find((word) => word !== secret),
-  );
+  await guess(page, ["crane", "stone"].find((word) => word !== secret)!);
   await expect(page.locator('[data-testid="game"] [data-kt="grid"] [tabindex]')).toHaveCount(0);
   await expect(page.locator('[data-testid="game"] [data-kt="grid"] [data-guess]')).toHaveCount(0);
   const prompt = await status(page).textContent();
   await tap(page, rowOf(page, 0));
-  await expect(status(page)).toHaveText(prompt);
+  await expect(status(page)).toHaveText(prompt!);
   await tap(page, '[data-testid="game"] [data-kt="guide-open"]');
   await expect(page.locator('[data-testid="game"] [data-kt="guide"] .kt-guide-tap')).toHaveCount(0);
   await page.keyboard.press("Escape");
@@ -883,7 +884,7 @@ test("a real kana guess shows what Jisho says it means in its safe mode, from on
   page,
 }) => {
   const errors = await open(page, "?lang=en&seed=3");
-  const fetched = [];
+  const fetched: string[] = [];
   page.on("request", (request) => {
     const { pathname } = new URL(request.url());
     if (pathname.startsWith("/jisho/")) fetched.push(pathname);
@@ -901,7 +902,7 @@ test("a real kana guess shows what Jisho says it means in its safe mode, from on
   await expect(status(page)).toContainText("こうふく: 幸福 happiness");
   await expect(status(page)).toContainText("降伏 surrender");
   const line = await page.locator('[data-testid="game"] [data-kt="meaning"]').textContent();
-  expect([...line.replace(/^[^:]*: /, "")].length, "about sixty characters at most").toBeLessThanOrEqual(60);
+  expect([...line!.replace(/^[^:]*: /, "")].length, "about sixty characters at most").toBeLessThanOrEqual(60);
   expect(await boardBox(page)).toBe(before);
   // One small piece of the dictionary, its table of contents, the entry and the tool file it imports: not the index of written forms, nor the pieces of what safe mode leaves out.
   const pieces = fetched.filter((path) => /\/data\/words\/r\d+\.data\.js$/.test(path));
@@ -931,7 +932,7 @@ test("a real English guess shows what WordNet says it means, from the one file f
   page,
 }) => {
   const errors = await open(page, "?lang=en&words=en&size=5&seed=3");
-  const fetched = [];
+  const fetched: string[] = [];
   page.on("request", (request) => {
     const { pathname } = new URL(request.url());
     if (/\/meanings-en/.test(pathname)) fetched.push(pathname);
@@ -957,9 +958,9 @@ test("a real English guess shows what WordNet says it means, from the one file f
 for (const [words, guess, answer, line, result, source] of [
   ["fr", "ecole", "pomme", "Établissement où l'on enseigne", "fruit à pepins", "XMLittré"],
   ["de", "wald", "haus", "Land, das mit Bäumen", "Ein Gebäude", "OdeNet 1.4"],
-]) {
+] as const) {
   test(`${words} loads its own definitions on demand and credits their source`, async ({ page }) => {
-    const fetched = [];
+    const fetched: string[] = [];
     page.on("request", (request) => {
       const { pathname } = new URL(request.url());
       if (/\/meanings-(fr|de)\.tsv$/.test(pathname)) fetched.push(pathname);

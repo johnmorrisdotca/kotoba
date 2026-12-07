@@ -5,7 +5,7 @@ const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile:
 
 export default defineConfig({
   testDir: "e2e",
-  testMatch: "*.demo.mjs",
+  testMatch: "*.demo.{ts,mjs}",
   fullyParallel: true,
   forbidOnly: true,
   reporter: "list",
