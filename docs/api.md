@@ -307,7 +307,7 @@ Found: every place plain green — the right kana, the right size, the right mar
 type KanaMark = "hit" | "near" | "kin" | "miss";
 ```
 
-HOW A KANA GUESS IS COLOURED, by John's rules for Gomoji in kana
+HOW A KANA GUESS IS COLOURED, by the rules for Gomoji in kana
 (2026-09-25; the table is in docs/plans/other/WORD-04-kana.md):
 
  - green: the same kana in this place;
@@ -815,11 +815,10 @@ The guesses a round gives unless said.
 WORD_SCORE: { readonly placed: 10; readonly elsewhere: 4; readonly rowLeft: 25; readonly speedMost: 50; readonly speedFreeMs: 60000; readonly speedStepMs: 6000; }
 ```
 
-WHAT A GOMOJI WORD SCORES, won or lost. John, 2026-09-25: "lost words
-would give you more than 0 for getting some GREEN and some yellow. like time
-gives you some points, number of guesses, number of green, sooner the better
-green, yellows, number of yellows, etc." and "0 points is only possible for
-never hitting even one letter".
+WHAT A GOMOJI WORD SCORES, won or lost. Decided 2026-09-25: a lost word
+scores more than 0 for getting some green and some yellow; time, the number of
+guesses, the number of greens (the sooner the better) and of yellows all give
+points; 0 points is only possible for never hitting even one letter.
 
 Every letter of the word is worth something the first time it is found, and
 more the sooner: a guess's WEIGHT is the rows that were still to come when

@@ -40,7 +40,7 @@ const personal = (text: string) =>
   /[^\s@]+@[^\s@]+\.[^\s@]+|https?:|www\.|\.[a-z]{2,6}(?:\/|$)|\.(?:com|net|org|jp|ca|io|co)\b|\d{4,}|(?:\+?\d[\s().-]*){7,}|\b\d+\s+[\p{L}][\p{L}\s.'-]*\s(?:street|st|road|rd|avenue|ave|lane|ln|drive|dr|boulevard|blvd)\b/iu.test(
     text.normalize("NFKC"),
   );
-/** Barred words that are also ordinary given names, so a child's own name or a story's (Puss in Boots) passes (John, 2026-11-09); "dickhead" stays barred. */
+/** Barred words that are also ordinary given names, so a child's own name or a story's (Puss in Boots) passes (decided 2026-11-09); "dickhead" stays barred. */
 const NAMES = new Set(["dick", "puss"]);
 
 /** Names that are also slang for a body part: they pass alone ("Dick Smith"), never beside a word that makes the joke ("Big Dick"). */

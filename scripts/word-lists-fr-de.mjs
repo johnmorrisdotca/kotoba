@@ -6,10 +6,9 @@
  * SCOWL.
  *
  * A REAL DICTIONARY DECIDES WHAT IS A WORD; the subtitles only say how common
- * one is. John, 2026-09-26, on a French puzzle whose answer was RUDD: "Why is
- * the French Word RUDD accepted??? what is wrong with our dictionary!?" — and
- * then "other languages might have this same problem, which is not
- * acceptable." These lists used to be a count of film subtitles alone, and
+ * one is. Decided 2026-09-26, after a French puzzle whose answer was RUDD was
+ * accepted: the lists must come from a real dictionary, and so must those of
+ * any other language. These lists used to be a count of film subtitles alone, and
  * dubbed dialogue is full of English names and words, so RUDD, ROOD, AANG and
  * ALEC were French. ANY LANGUAGE ADDED LATER TAKES ITS WORDS FROM A REAL
  * DICTIONARY OF THAT LANGUAGE TOO; a frequency count may rank them, never
