@@ -6,10 +6,10 @@
  *   tar xzf scowl.tar.gz
  *   node scripts/word-lists-pop.mjs scowl-2020.12.07/final
  *
- * John, 2026-09-26: a pop-culture Gomoji "built as a curated corpus, not a
+ * Decided 2026-09-26: a pop-culture Gomoji built as a curated corpus, not a
  * script that invents 2,000 per length: each word with its category shown as
- * the clue, checked true and family-safe… deduplicated, quality over count…
- * guesses accepted from the dictionary lists and the corpus, lengths 3-7".
+ * the clue, checked true and family-safe, deduplicated, quality over count,
+ * guesses accepted from the dictionary lists and the corpus, lengths 3-7.
  *
  * So the ANSWERS are `scripts/pop-corpus.txt`, a person's list, each word with
  * its category; this checks every one of them — a to z only, three to seven
@@ -45,7 +45,7 @@ const OWN_GUESS_LENGTHS = [3, 7];
 
 /**
  * Never an answer: the shared list of such words (`children-bar.mjs`), and the
- * pop-culture words a children's site keeps out, John's examples first.
+ * pop-culture words a children's site keeps out, the first ones given as examples.
  */
 const NEVER = new Set([...barredWords("en"), ...`gyatt twerk twerking sake poker casino bet uranus`.split(/\s+/)]);
 

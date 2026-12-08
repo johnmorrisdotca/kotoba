@@ -24,9 +24,9 @@
  * mentions sex, as 性別 does, never bars), so it has no ordinary meaning left, or when it is on the short list of readings
  * obscene in themselves (`VULGAR_READINGS`, まんこ among them, though 万古 is spelt the same); the barred words
  * and their English are written to scripts/kana-barred.json for a person to read. The answers are the COMMONEST readings, ranked by a rule rather than
- * picked by hand, and about as many as English has (John, 2026-09-25: "a
- * programmatic way to narrow down words to best words… shouldn't be too much
- * larger than english"): easy the first 900 at each length, medium and hard the
+ * picked by hand, and about as many as English has (decided 2026-09-25: a
+ * programmatic way to narrow down words to the best words, not much
+ * larger than English): easy the first 900 at each length, medium and hard the
  * first 2,000. The rank: words in the textbook-common list (ichi1) first; then
  * the newspaper frequency band (nf01 is the 500 commonest, nf02 the next 500),
  * with spec1 counted as band 12, gai1 as 16 and spec2 as 30; then more marks
@@ -126,7 +126,7 @@ const NOT_AN_ANSWER = new Set([
   "なんしょく", // male homosexuality; sodomy
   "じさつ", // suicide
   "しんじゅう", // double suicide; group suicide
-  // Killing, death by violence and abuse: children play (John, 2026-11-02, default to stricter). Still words that may be guessed.
+  // Killing, death by violence and abuse: children play (decided 2026-11-02, default to stricter). Still words that may be guessed.
   "ころす", // to kill; to murder
   "たさつ", // murder
   "さつじん", // murder; homicide
@@ -191,8 +191,8 @@ const ordinary = Object.fromEntries(LENGTHS.map((length) => [length, new Set()])
 
 /**
  * KUMIMOJI'S TILES ARE THE 45 BASE KANA, and every other kana is one of them
- * played another way (John, 2026-09-28: "any letters can have it work like the
- * HA letter"): a voiced or half-voiced kana is its base (が is か, ば and ぱ are
+ * played another way (decided 2026-09-28: any letter can work like the
+ * HA letter): a voiced or half-voiced kana is its base (が is か, ば and ぱ are
  * は), a small kana is its large one (ゃ is や, っ is つ), and を is お, which
  * it sounds like. So a line of tiles is a word when it spells one read that
  * way — the rule Japanese crosswords have always kept for small kana. ゐ and
