@@ -87,7 +87,7 @@ describe("the bar on Japanese entries", () => {
 });
 
 /**
- * ORDINARY GOOD WORDS ARE NEVER FILTERED OUT (decided 2026-11-04). Each row is a word and its first sense as JMdict writes it
+ * ORDINARY GOOD WORDS ARE NEVER FILTERED OUT (John, 2026-11-04). Each row is a word and its first sense as JMdict writes it
  * (read from the 2026-11-04 release): sex as gender or as the other sex, school, a building going up, a thing adulterated, a
  * plant, the body, birth, love, death, war and crime. The bar names a sex act, a sex organ or the sex trade, and JMdict's own marks.
  */

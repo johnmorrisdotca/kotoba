@@ -3,14 +3,14 @@ name: JMdict refresh
 # THE KANA GOMOJI WORDS, THE IDIOMS, THE PROVERBS, THE FOUR-CHARACTER COMPOUNDS AND THE SHIRITORI WORDS, KEPT CURRENT (KUMIMOJI'S ARE ITS OWN REPOSITORY'S). JMdict's licence (EDRDG, clause 4,
 # https://www.edrdg.org/edrdg/licence.html, read 2026-09-25) asks a site using
 # its data for "a procedure for regular updating… at least once a month";
-# That was decided on 2026-09-25 (docs/plans/other/WORD-04-kana.md).
+# John chose that on 2026-09-25 (docs/plans/other/WORD-04-kana.md).
 #
 # On the 1st of each month this fetches the newest JMdict and writes the kana
 # lists and Japanese tile mix again (scripts/word-lists-ja.mjs). If they changed,
 # it pushes them to a branch, data/jmdict-YYYY-MM, and FAILS on purpose, so the failure is the
 # reminder: an agent lands the branch through the ordinary gated release.
-# It opens no pull request and never pushes to main (decided 2026-09-25: no pull
-# requests without the maintainer's permission), the way UmaKuma's EDRDG refresh works.
+# It opens no pull request and never pushes to main (John, 2026-09-25: "don't
+# make any prs without my permission"), the way UmaKuma's EDRDG refresh works.
 # A push to a branch that is not main starts no other workflow here, so a month
 # with a change costs one short run and nothing else.
 on:

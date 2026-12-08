@@ -6,7 +6,7 @@
  * - A GLOSS: a gloss names a sex act, a sex organ or the sex trade, which JMdict does not always mark (朝雲暮雨 is "sexual
  *   liaison"). A gloss that only MENTIONS sex never bars (`adultGloss`): 性別 is "sex; gender", 異性 "the opposite sex",
  *   共学 "mixed-sex education", 建立 an "erection" of a temple, 混ぜ物 an "adulteration", 挿入 an "insertion". Ordinary good
- *   words are never filtered out (decided 2026-11-04).
+ *   words are never filtered out (John, 2026-11-04: "we can't filter out regular good words").
  * `scope` is whose senses count: "all" (idioms, proverbs, compounds: any sense bars the entry) or "first" (shiritori
  * words and kana readings: the first sense is the main meaning, so a word with a rude sense further down keeps its
  * first, as 犬 is a dog whatever else it can be called).
@@ -102,8 +102,8 @@ export function japaneseBar(entry, scope = "all") {
  * Words never hidden as an answer, found by scanning the lists at these lengths, not guessed blind. What is barred is what
  * is not for a child in itself: slurs and insults aimed at a person, profanity and vulgarity, sex, sex organs and the sex
  * trade, and drugs and strong drink. An ordinary word is never barred because its subject is hard: blood, kill, murder,
- * weapon, bomb, naked, nude, urine, ugly, dumb, beer and wine are plain words a child learns early (decided 2026-11-04:
- * ordinary good words are not filtered out). Every one of them may still be GUESSED, barred or not.
+ * weapon, bomb, naked, nude, urine, ugly, dumb, beer and wine are plain words a child learns early (John, 2026-11-04: "we
+ * can't filter out regular good words"). Every one of them may still be GUESSED, barred or not.
  *
  * English, kept barred, and why:
  * - slurs: chink coon dago dyke fag fags faggot gook homo honky kike negro spic wop gypsy nazi queer midget retard cretin.
