@@ -44,7 +44,7 @@ describe("reading a kana", () => {
   });
 });
 
-describe("colouring a guess, by the table", () => {
+describe("colouring a guess, by John's table", () => {
   it("greens the same kana in its place, and finds the word only when every place is plain green", () => {
     expect(marks("さくら", "さくら")).toBe("ggg");
     expect(kanaFound(kana("さくら"), kana("さくら"))).toBe(true);
