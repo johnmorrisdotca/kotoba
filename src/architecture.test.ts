@@ -18,16 +18,16 @@ describe("the architecture guide", () => {
 });
 
 it("keeps TypeScript checking enabled and documents expected errors", () => {
-  const problems = ["src", "demo", "scripts", "e2e", "examples"].flatMap((directory) =>
+  const problems = ["src", "bin", "demo", "scripts", "e2e", "examples"].flatMap((directory) =>
     readdirSync(directory, { recursive: true, encoding: "utf8" })
       .filter((name) => /\.[cm]?[jt]sx?$/.test(name) && !name.endsWith(".data.ts"))
       .flatMap((name) => {
         const file = join(directory, name);
         const comments = readFileSync(file, "utf8").matchAll(
-          /^\s*(?:\/\/|\/\*+|\*)\s*@ts-(nocheck|expect-error)\b([^\r\n]*)/gm,
+          /^\s*(?:\/\/|\/\*+|\*)\s*@ts-(ignore|nocheck|expect-error)\b([^\r\n]*)/gm,
         );
         return [...comments].flatMap(([, directive, reason]) =>
-          directive === "nocheck" || (reason ?? "").replace(/[\W_]/g, "").length < 3
+          directive !== "expect-error" || (reason ?? "").replace(/[^\p{L}\p{N}]/gu, "").length < 3
             ? [`${file}: @ts-${directive}`]
             : [],
         );
