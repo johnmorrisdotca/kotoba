@@ -1,17 +1,83 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "extends": ["./scripts/biome-family.json"],
+  "extends": ["@johnmorrisdotca/kazoku-ui/biome.json"],
   "files": {
     "includes": [
-      "!scripts/check-standard.mjs",
-      "!examples",
-      "!.usage",
-      "!.docs-examples",
+      "**",
+      "!**/*.md",
+      "!**/*.html",
+      "!**/*.yml",
+      "!**/*.yaml",
+      "!**/*.data.ts",
+      "!**/tsconfig*.json",
+      "!docs",
+      "!examples/**/*.{ts,js,mjs,vue,svelte}",
+      "!demo/family.css",
+      "!e2e/docs-site.demo.mjs",
       "!scripts/api.ts",
+      "!scripts/biome-family.json",
       "!scripts/check-readme-examples.ts",
+      "!scripts/check-standard.mjs",
+      "!scripts/docs-site.mjs",
       "!scripts/docs.ts",
+      "!scripts/family-readme.mjs",
+      "!scripts/family-template.mjs",
+      "!scripts/readme-lint.mjs",
+      "!scripts/readme-pictures-lib.mjs",
+      "!scripts/release-notes.mjs",
       "!src/api.test.ts",
+      "!src/docs-site.test.js",
+      "!src/embed-day.ts",
+      "!src/embed-day.test.ts",
+      "!src/family.test.js",
       "!src/readme.test.ts"
     ]
+  },
+  "formatter": {
+    "enabled": true,
+    "lineWidth": 120
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "javascript": {
+    "globals": ["familyLanguage"]
+  },
+  "linter": {
+    "domains": {
+      "react": "recommended"
+    },
+    "rules": {
+      "a11y": {
+        "preset": "recommended"
+      },
+      "complexity": {
+        "noImportantStyles": "off"
+      },
+      "correctness": {
+        "noUnusedImports": "error"
+      },
+      "nursery": {
+        "noFloatingPromises": "error",
+        "noMisusedPromises": "error",
+        "useExhaustiveSwitchCases": "error"
+      },
+      "style": {
+        "noDescendingSpecificity": "off",
+        "noNonNullAssertion": "off",
+        "noParameterAssign": "error",
+        "noUselessElse": "error",
+        "useConst": "error",
+        "useExportType": "error",
+        "useImportType": "error",
+        "useNodejsImportProtocol": "error",
+        "useSingleVarDeclarator": "error",
+        "useTemplate": "error"
+      }
+    }
   }
 }

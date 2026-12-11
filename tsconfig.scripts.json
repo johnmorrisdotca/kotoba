@@ -9,6 +9,6 @@
     "paths": { "/dist/*": ["./src/*"] },
     "noUncheckedIndexedAccess": false
   },
-  "include": ["scripts/**/*.ts", "demo/**/*.ts", "src/**/*.test.ts", "e2e/**/*.ts", "playwright.config.ts"],
+  "include": ["scripts/**/*.ts", "demo/**/*.ts", "src/**/*.test.ts", "e2e/**/*.ts", "playwright.config.ts", "vitest.config.ts"],
   "exclude": []
 }

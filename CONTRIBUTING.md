@@ -100,10 +100,10 @@ entry), never the list.
 ### Commands and rules
 
 ```sh
-pnpm check          # lint, types and tests (including the checks on the lists' words)
+pnpm check          # Biome, types, build, Vitest coverage, packed package and source-file size
 pnpm test:cli       # the command line, run as a child process
 pnpm test:package   # pack it as npm does, install it in an empty project, import every entry, run the command
-pnpm test:demo      # the demo in real browsers: builds it, then taps it
+pnpm test:demo      # Playwright with screenshots and axe on port 8420
 pnpm site           # builds the demo into ./site
 ```
 

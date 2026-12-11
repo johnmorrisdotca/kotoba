@@ -8,6 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Changed
 
+- Standardized the development checks on the shared Biome config, Vitest coverage floors, Playwright screenshots and axe, and pnpm's dependency install safeguards. / 開発時の検査を、共通の Biome 設定、Vitest のカバレッジ下限、Playwright の基準画像と axe、pnpm の依存関係のインストール制限に統一しました。
 - Kotoba’s development scripts and tests are now type-checked TypeScript. / Kotoba の開発用スクリプトとテストを TypeScript に移行し、型チェックの対象にしました。
 
 ## [1.14.0] - 2026-12-06

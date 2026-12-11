@@ -1053,12 +1053,19 @@ Kotoba is one of forty-two packages, each made for the same site, each at
 
 ## Development
 
+Use official Node.js 22 or 24 and pnpm 10.34.10. Biome checks lint and formatting. Vitest uses V8 coverage floors for lines, branches, functions and statements. CI runs Playwright with axe accessibility checks and screenshot baselines from its Linux browser image.
+
+公式の Node.js 22 または 24 と pnpm 10.34.10 を使います。Biome でリントと書式を検査します。Vitest と V8 で、行・分岐・関数・文のカバレッジの下限を検査します。CI では Playwright と axe でアクセシビリティを検査し、Linux の基準画像と比較します。
+
 ```sh
 pnpm install --frozen-lockfile
-pnpm check             # lint, types and tests, including the checks on the lists' words and on this README
+pnpm check             # lint, types, build, coverage, packed package and source-file size
+pnpm lint              # Biome lint and formatting
+pnpm typecheck         # strict TypeScript
+pnpm test:coverage     # Vitest and V8 coverage report in coverage/
 pnpm test:cli          # the command line, run as a child process
 pnpm test:package      # pack it as npm does, install it, import every entry and run the command
-pnpm test:demo         # the demo in real browsers, by taps
+pnpm test:demo         # Playwright on port 8420, with screenshots and axe
 pnpm test:readme       # every TypeScript and JavaScript example in this README, type-checked and run
 pnpm screenshots:readme  # retake the README's pictures into docs/images (builds the demo first)
 ```

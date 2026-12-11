@@ -1,42 +1,18 @@
 // The demo, driven as a person drives it: taps on a real page. Each flow ends by checking that the page fits the
 // screen and nothing was complained of. `pnpm test:demo` builds the demo and runs these.
-import { existsSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
 import type { KotobaPlay } from "../src/play.ts";
 
-const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
-const TYPES: Record<string, string> = {
-  ".html": "text/html",
-  ".js": "text/javascript",
-  ".css": "text/css",
-  ".json": "application/json",
-  ".svg": "image/svg+xml",
-};
-
 /** Open the demo (or another page of it), the computers moving at once, and collect anything the page complains of. */
 async function open(page: Page, address = "?lang=en") {
-  if (!existsSync(join(site, "index.html")))
-    throw new Error("site/ is not built: run `pnpm site` first (`pnpm test:demo` does)");
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
-  await page.route("http://kotoba.test/**", (route) => {
-    const { pathname } = new URL(route.request().url());
-    const file = join(site, pathname === "/" ? "index.html" : pathname);
-    if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
-    return route.fulfill({
-      body: readFileSync(file),
-      contentType: TYPES[file.slice(file.lastIndexOf("."))] ?? "application/octet-stream",
-    });
-  });
   await page.addInitScript(() => {
     window.kotobaTest = true;
   });
-  await page.goto(`http://kotoba.test/${address}`);
+  await page.goto(`/${address}`);
   if (!address.startsWith("api")) await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
   else await expect(page.locator("h1")).toBeVisible();
   return errors;
@@ -280,7 +256,7 @@ test("the address names the game: the list, the length, easy words and the seed,
   // The first word is the seed's; a new word is another one, and the address follows it.
   await tap(page, '[data-testid="new"]');
   await expect.poll(() => new URL(page.url()).searchParams.get("seed")).not.toBe("7");
-  await page.goto(`http://kotoba.test/?lang=en&words=fr&size=4&easy=1&seed=7`);
+  await page.goto(`/?lang=en&words=fr&size=4&easy=1&seed=7`);
   await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
   expect(await hidden(page)).toBe(word);
   await sound(page, errors);

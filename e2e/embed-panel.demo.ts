@@ -1,37 +1,16 @@
 // The demo's "Put it in your page" is kazoku-ui's <kazoku-embed-panel>: its tabs, sizes and picker are all there, the code follows the game's choices, and the picture is the code running.
-import { existsSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-
 import { expect, type Page, test } from "@playwright/test";
 
-const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
-const TYPES: Record<string, string> = {
-  ".html": "text/html",
-  ".js": "text/javascript",
-  ".css": "text/css",
-  ".json": "application/json",
-  ".svg": "image/svg+xml",
-};
 const P = '[data-testid="embed-panel"]';
 
 const open = async (page: Page, query = "?words=en&size=5&seed=3") => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
-  await page.route("http://kotoba.test/**", (route) => {
-    const { pathname } = new URL(route.request().url());
-    const file = join(site, pathname.endsWith("/") ? `${pathname}index.html` : pathname);
-    if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
-    return route.fulfill({
-      body: readFileSync(file),
-      contentType: TYPES[file.slice(file.lastIndexOf("."))] ?? "application/octet-stream",
-    });
-  });
   await page.addInitScript(() => {
     window.kotobaTest = true;
   });
-  await page.goto(`http://kotoba.test/${query}`);
+  await page.goto(`/${query}`);
   await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
   await page.locator(`${P} [part="copy"]`).scrollIntoViewIfNeeded();
   await expect(page.locator(`${P} [part="copy"]`)).toBeVisible();

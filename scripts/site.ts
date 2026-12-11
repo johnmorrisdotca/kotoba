@@ -1,7 +1,7 @@
 // Builds the static demo for GitHub Pages into ./site: the table's page and the API reference, each put together
 // from the family's shared header and footer (scripts/family-template.mjs, which every package shares unchanged)
 // and this package's own body, the two stylesheets, and the compiled library.
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { build } from "esbuild";
 
 import { apiBody } from "./api.ts";
@@ -76,6 +76,8 @@ for (const file of [
   "meanings-de.tsv",
 ])
   cpSync(`demo/${file}`, `site/${file}`);
+// The docs builder also uses this published stylesheet. Keep the shared source and Kotoba's contrast adjustment together in the output.
+appendFileSync("site/family.css", readFileSync("demo/contrast.css"));
 cpSync("NOTICE.md", "site/NOTICE.md");
 cpSync("dist", "site/dist", { recursive: true });
 // What the demo's meanings need of Jisho: its words entry and the pieces of its dictionary a lookup by reading fetches (r…), in Jisho's
