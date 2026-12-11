@@ -3,8 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
 const host = "127.0.0.1";
-const port = 8420;
-const baseURL = `http://${host}:${port}`;
+const ports = [8420, 8421];
 
 export default defineConfig({
   testDir: "e2e",
@@ -12,11 +11,11 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: true,
   reporter: "list",
-  use: { baseURL, reducedMotion: "reduce", locale: "en-US" },
-  webServer: {
+  use: { baseURL: `http://${host}:8420`, reducedMotion: "reduce", locale: "en-US" },
+  webServer: ports.map((port) => ({
     command: `pnpm exec vite preview --host ${host} --port ${port} --strictPort --outDir site`,
-    url: baseURL,
-  },
+    url: `http://${host}:${port}`,
+  })),
   projects: [
     { name: "chromium-phone", use: { ...devices["Desktop Chrome"], ...phone } },
     { name: "chromium-desk", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 900 } } },

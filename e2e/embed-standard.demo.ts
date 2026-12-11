@@ -130,20 +130,17 @@ test("native finish detail composes and asynchronous loader errors are visible",
   await expect(game.getByRole("status")).toHaveText("No list available");
 });
 test("copied iframe forwards detail, fits a phone and ignores invalid parameters", async ({ page, baseURL }) => {
-  const article = "http://127.0.0.1:8421/";
   await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-stage .kt-cell")).toHaveCount(30);
   await page.locator('#bld-formats [data-format="iframe"]').click();
   const code = (await page.locator("#bld-code").textContent())!
     .replaceAll("https://johnmorrisdotca.github.io/kotoba/", `${baseURL}/`)
     .replace('loading="lazy"', "");
-  await page.route(article, (route) =>
-    route.fulfill({
-      contentType: "text/html",
-      body: `<style>body{margin:0;width:320px}</style><script>window.messages=[];addEventListener('message',e=>messages.push(e.data));</script>${code}`,
-    }),
+  // A real navigation gives the article a loopback origin before it loads the cross-origin iframe.
+  await page.goto("http://127.0.0.1:8421/embed/?seed=7");
+  await page.setContent(
+    `<style>body{margin:0;width:320px}</style><script>window.messages=[];addEventListener('message',e=>messages.push(e.data));</script>${code}`,
   );
-  await page.goto(article);
   await expect(page.frameLocator("iframe").locator(".kt-cell")).toHaveCount(30);
   await expect.poll(() => page.evaluate(() => window.messages.some((m) => m.type === "kotoba-load"))).toBe(true);
   const frame = page.frames().find((f) => f.url().startsWith(`${baseURL}/embed/`));
