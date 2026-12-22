@@ -1,6 +1,6 @@
 /**
- * HOW A KANA GUESS IS COLOURED, by the owner's rules for Gomoji in kana
- * (2026-09-25; the table is in docs/plans/other/WORD-04-kana.md):
+ * HOW A KANA GUESS IS COLOURED IN GOMOJI (decided 2026-09-25; the table is in
+ * docs/plans/other/WORD-04-kana.md):
  *
  *  - green: the same kana in this place;
  *  - green with an arrow: the same kana in this place but the wrong size (↓,

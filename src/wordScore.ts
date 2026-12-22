@@ -1,11 +1,9 @@
 import { markGuess } from "./marks.ts";
 
 /**
- * WHAT A GOMOJI WORD SCORES, won or lost. The owner, 2026-09-25: "lost words
- * would give you more than 0 for getting some GREEN and some yellow. like time
- * gives you some points, number of guesses, number of green, sooner the better
- * green, yellows, number of yellows, etc." and "0 points is only possible for
- * never hitting even one letter".
+ * WHAT A GOMOJI WORD SCORES, won or lost. A lost round still earns points for
+ * letters found in the right place or elsewhere in the word. The score is zero
+ * only when no letter was found.
  *
  * Every letter of the word is worth something the first time it is found, and
  * more the sooner: a guess's WEIGHT is the rows that were still to come when
