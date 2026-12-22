@@ -3,7 +3,7 @@
   "entries": {
     ".": {
       "minified": 48011,
-      "gzip": 15203
+      "gzip": 15202
     },
     "./children-filter": {
       "minified": 11045,
