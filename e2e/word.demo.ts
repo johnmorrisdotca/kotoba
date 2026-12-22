@@ -27,8 +27,10 @@ async function tap(page: Page, selector: string | Locator) {
 
 /** A page setting, chosen in the header's Menu: opened if it is shut, and closed again so the next tap lands where it is aimed. */
 async function tapInMenu(page: Page, selector: string | Locator) {
-  const opener = page.locator("kazoku-menu.fam-menu button.opener");
+  const opener = page.locator('kazoku-menu.fam-menu button.opener[aria-controls="panel"]');
   if ((await opener.getAttribute("aria-expanded")) !== "true") await tap(page, opener);
+  if (typeof selector === "string" && selector.startsWith("kazoku-language-picker"))
+    await tap(page, "kazoku-language-picker .opener");
   await tap(page, selector);
   await page.keyboard.press("Escape");
 }
