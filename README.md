@@ -641,6 +641,30 @@ the lists):
 | かな | 4 | 900 | 2000 | 38756 |
 | かな | 5 | 900 | 2000 | 35258 |
 
+### Search by kind or topic
+
+`TAGS` gives the names and search words in English, Japanese, French and
+German. `searchIdioms` and `searchSayings` match these as well as the written
+form, reading and English gloss. Try `四字熟語` on the compounds or
+`perseverance sayings` on the proverbs.
+
+```ts
+import { catalogueFacets, readSayings, searchSayings } from "@johnmorrisdotca/kotoba";
+import { JA_PROVERBS } from "@johnmorrisdotca/kotoba/proverbs-ja";
+
+const proverbs = readSayings(JA_PROVERBS);
+const matches = searchSayings(proverbs, "perseverance sayings", { tag: "proverb" });
+console.log(matches.map((row) => row.saying));
+console.log(catalogueFacets(matches).tags.perseverance);
+```
+
+Use `searchWords(rows, "food words")` with `readShiritoriWords`,
+`readMeaningWords` from `/meanings-en`, or `readPopWords`. Each reader takes
+the list you import. Rows carry sorted `tags`, including broader tags such as
+`nature` for an `animal`. Pass one or more tag ids in the optional `tag`
+filter to match any of those ids alongside the text. `catalogueFacets(rows).tags`
+counts tags across the rows you pass in. The game loaders still use their own
+guess and answer pools.
 
 ## The rules
 

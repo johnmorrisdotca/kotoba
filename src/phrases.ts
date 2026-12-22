@@ -113,7 +113,11 @@ export function readIdioms(packed: PackedIdioms): TaggedKotobaRow<Idiom>[] {
  * console.log(searchIdioms(readIdioms(JA_IDIOMS), "油").length);
  * ```
  */
-export function searchIdioms<Row extends Idiom>(idioms: readonly Row[], text: string, options: TagSearchOptions = {}): Row[] {
+export function searchIdioms<Row extends Idiom>(
+  idioms: readonly Row[],
+  text: string,
+  options: TagSearchOptions = {},
+): Row[] {
   return searchTagged(
     idioms,
     text,
@@ -214,7 +218,11 @@ export function readSayings(packed: PackedSayings): TaggedKotobaRow<Saying>[] {
  * console.log(searchSayings(readSayings(JA_YOJIJUKUGO), "two birds")[0]?.saying);
  * ```
  */
-export function searchSayings<Row extends Saying>(sayings: readonly Row[], text: string, options: TagSearchOptions = {}): Row[] {
+export function searchSayings<Row extends Saying>(
+  sayings: readonly Row[],
+  text: string,
+  options: TagSearchOptions = {},
+): Row[] {
   return searchTagged(
     sayings,
     text,
@@ -271,4 +279,3 @@ export function readShiritoriWords(packed: {
   }
   return words;
 }
-

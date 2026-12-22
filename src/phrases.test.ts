@@ -79,8 +79,8 @@ describe("the shiritori words", () => {
   it("reads complete packed rows and handles both LF and CRLF endings", () => {
     const rows = "いぬ\t犬\tdog\r\n\r\nねこ\t猫\nさくら\t桜\tcherry tree\n";
     expect(readShiritoriWords({ release: "test", rows })).toEqual([
-      { reading: "いぬ", word: "犬", meaning: "dog" },
-      { reading: "さくら", word: "桜", meaning: "cherry tree" },
+      { reading: "いぬ", word: "犬", meaning: "dog", tags: ["noun", "word"] },
+      { reading: "さくら", word: "桜", meaning: "cherry tree", tags: ["nature", "noun", "word"] },
     ]);
     expect(readShiritoriWords({ release: "test", rows: "" })).toEqual([]);
   });

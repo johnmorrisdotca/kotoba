@@ -62,7 +62,7 @@ export function readPopWords(packed: string | undefined, categories: readonly st
  * console.log(searchWords(readShiritoriWords(JA_SHIRITORI), "food words")[0]?.word);
  * ```
  */
-export function searchWords<Row extends { readonly word: string } & Partial<CatalogueWord>>(
+export function searchWords<Row extends Pick<CatalogueWord, "word"> & Partial<CatalogueWord>>(
   words: readonly Row[],
   text: string,
   options: TagSearchOptions = {},

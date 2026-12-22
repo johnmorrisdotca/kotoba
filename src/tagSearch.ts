@@ -44,6 +44,9 @@ export function searchTagged<Row extends SearchableRow>(
 ): Row[] {
   const filter = typeof options.tag === "string" ? [options.tag] : options.tag;
   const needle = text.trim().toLowerCase();
+  if (needle === "") {
+    return filter === undefined ? [...rows] : rows.filter((row) => row.tags?.some((id) => filter.includes(id)));
+  }
   const tagNeedle = tagText(needle);
   const matchingIds = new Set(tagTerms.filter(({ terms }) => terms.has(tagNeedle)).map(({ id }) => id));
   const exact: Row[] = [];
@@ -52,8 +55,7 @@ export function searchTagged<Row extends SearchableRow>(
   for (const row of rows) {
     if (filter !== undefined && !row.tags?.some((id) => filter.includes(id))) continue;
     const heads = names(row).map((name) => name.toLowerCase());
-    if (needle === "") partial.push(row);
-    else if (heads.includes(needle)) exact.push(row);
+    if (heads.includes(needle)) exact.push(row);
     else if ([...heads, ...details(row)].join("\n").toLowerCase().includes(needle)) partial.push(row);
     else if (row.tags?.some((id) => matchingIds.has(id))) byTag.push(row);
   }

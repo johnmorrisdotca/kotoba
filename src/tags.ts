@@ -72,7 +72,12 @@ export const TAGS: readonly KotobaTag[] = [
     reading: "きまったいいかた",
     fr: "Expression figée",
     de: "Fester Ausdruck",
-    search: { en: ["expressions", "set phrase"], ja: ["決まり文句", "きまりもんく"], fr: ["expressions figées"], de: ["feste Ausdrücke"] },
+    search: {
+      en: ["expressions", "set phrase"],
+      ja: ["決まり文句", "きまりもんく"],
+      fr: ["expressions figées"],
+      de: ["feste Ausdrücke"],
+    },
   },
   {
     id: "proverb",
@@ -81,7 +86,12 @@ export const TAGS: readonly KotobaTag[] = [
     reading: "ことわざ",
     fr: "Proverbe",
     de: "Sprichwort",
-    search: { en: ["proverbs", "sayings"], ja: ["諺"], fr: ["proverbes", "dictons"], de: ["Sprichwörter", "Sprichwoerter"] },
+    search: {
+      en: ["proverbs", "sayings"],
+      ja: ["諺"],
+      fr: ["proverbes", "dictons"],
+      de: ["Sprichwörter", "Sprichwoerter"],
+    },
   },
   {
     id: "four-character-compound",
@@ -90,7 +100,12 @@ export const TAGS: readonly KotobaTag[] = [
     reading: "よじじゅくご",
     fr: "Expression à quatre caractères",
     de: "Vierzeichenwort",
-    search: { en: ["four-character compounds", "yojijukugo"], ja: ["ヨジジュクゴ"], fr: ["expressions à quatre caractères"], de: ["Vierzeichenwörter"] },
+    search: {
+      en: ["four-character compounds", "yojijukugo"],
+      ja: ["ヨジジュクゴ"],
+      fr: ["expressions à quatre caractères"],
+      de: ["Vierzeichenwörter"],
+    },
   },
   {
     id: "person",
@@ -99,7 +114,12 @@ export const TAGS: readonly KotobaTag[] = [
     reading: "ひと",
     fr: "Personne",
     de: "Person",
-    search: { en: ["people", "people words"], ja: ["人物", "じんぶつ"], fr: ["personnes", "gens"], de: ["Personen", "Menschen"] },
+    search: {
+      en: ["people", "people words"],
+      ja: ["人物", "じんぶつ"],
+      fr: ["personnes", "gens"],
+      de: ["Personen", "Menschen"],
+    },
   },
   {
     id: "place",
@@ -108,7 +128,12 @@ export const TAGS: readonly KotobaTag[] = [
     reading: "ばしょ",
     fr: "Lieu",
     de: "Ort",
-    search: { en: ["places", "place words"], ja: ["土地", "とち"], fr: ["lieux", "endroits"], de: ["Orte", "Ortsnamen"] },
+    search: {
+      en: ["places", "place words"],
+      ja: ["土地", "とち"],
+      fr: ["lieux", "endroits"],
+      de: ["Orte", "Ortsnamen"],
+    },
   },
   {
     id: "animal",
@@ -127,7 +152,12 @@ export const TAGS: readonly KotobaTag[] = [
     reading: "たべもの",
     fr: "Aliment",
     de: "Lebensmittel",
-    search: { en: ["foods", "food words", "food and drink"], ja: ["料理", "りょうり"], fr: ["aliments", "nourriture"], de: ["Essen", "Speisen"] },
+    search: {
+      en: ["foods", "food words", "food and drink"],
+      ja: ["料理", "りょうり"],
+      fr: ["aliments", "nourriture"],
+      de: ["Essen", "Speisen"],
+    },
   },
   {
     id: "nature",
@@ -136,7 +166,12 @@ export const TAGS: readonly KotobaTag[] = [
     reading: "しぜん",
     fr: "Nature",
     de: "Natur",
-    search: { en: ["natural world", "nature words"], ja: ["自然界", "しぜんかい"], fr: ["monde naturel"], de: ["Naturwelt"] },
+    search: {
+      en: ["natural world", "nature words"],
+      ja: ["自然界", "しぜんかい"],
+      fr: ["monde naturel"],
+      de: ["Naturwelt"],
+    },
   },
   {
     id: "work",
@@ -154,7 +189,12 @@ export const TAGS: readonly KotobaTag[] = [
     reading: "ゆうじょう",
     fr: "Amitié",
     de: "Freundschaft",
-    search: { en: ["friends", "friendship sayings"], ja: ["友達", "ともだち"], fr: ["amis", "amitiés"], de: ["Freunde", "Freundschaften"] },
+    search: {
+      en: ["friends", "friendship sayings"],
+      ja: ["友達", "ともだち"],
+      fr: ["amis", "amitiés"],
+      de: ["Freunde", "Freundschaften"],
+    },
   },
   {
     id: "caution",
@@ -163,7 +203,12 @@ export const TAGS: readonly KotobaTag[] = [
     reading: "ようじん",
     fr: "Prudence",
     de: "Vorsicht",
-    search: { en: ["warnings", "cautionary sayings"], ja: ["注意", "ちゅうい"], fr: ["mises en garde"], de: ["Warnungen", "Vorsichtssprüche"] },
+    search: {
+      en: ["warnings", "cautionary sayings"],
+      ja: ["注意", "ちゅうい"],
+      fr: ["mises en garde"],
+      de: ["Warnungen", "Vorsichtssprüche"],
+    },
   },
   {
     id: "perseverance",
@@ -172,7 +217,12 @@ export const TAGS: readonly KotobaTag[] = [
     reading: "ねばりづよさ",
     fr: "Persévérance",
     de: "Ausdauer",
-    search: { en: ["persistence", "perseverance sayings"], ja: ["あきらめない", "辛抱", "しんぼう"], fr: ["ténacité"], de: ["Beharrlichkeit", "Durchhaltevermögen"] },
+    search: {
+      en: ["persistence", "perseverance sayings"],
+      ja: ["あきらめない", "辛抱", "しんぼう"],
+      fr: ["ténacité"],
+      de: ["Beharrlichkeit", "Durchhaltevermögen"],
+    },
   },
   {
     id: "humour",

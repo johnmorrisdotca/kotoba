@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Search phrases, shiritori nouns, English definitions and pop-culture answers by kind or topic with English, Japanese, French and German tags. / 慣用句やことわざ、四字熟語、しりとりの名詞、英単語の意味、ポップカルチャーの答えを、英語・日本語・フランス語・ドイツ語のタグで種類や話題から探せます。
+
 ### Changed
 
 - Standardized the development checks on the shared Biome config, Vitest coverage floors, Playwright screenshots and axe, and pnpm's dependency install safeguards. / 開発時の検査を、共通の Biome 設定、Vitest のカバレッジ下限、Playwright の基準画像と axe、pnpm の依存関係のインストール制限に統一しました。
