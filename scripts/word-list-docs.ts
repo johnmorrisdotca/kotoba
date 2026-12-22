@@ -26,7 +26,7 @@ const entries: Record<string, string> = {
 // once in each pack, including when refreshing a checked-in pack offline.
 function withCollectionKind(source: string, entry: string): string {
   const kind = entry === "proverbs-ja" ? "proverb" : entry === "yojijukugo-ja" ? "four-character-compound" : null;
-  if (kind === null || /^  kind:/m.test(source)) return source;
+  if (kind === null || /^ {2}kind:/m.test(source)) return source;
   return source.replace(
     /^(export const (?:JA_PROVERBS|JA_YOJIJUKUGO): PackedSayings = \{\n)/m,
     `$1  kind: "${kind}",\n`,

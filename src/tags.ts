@@ -44,7 +44,7 @@ export const TAGS: readonly KotobaTag[] = [
     reading: "ことば",
     fr: "Mot",
     de: "Wort",
-    search: { en: ["words"], ja: ["語", "ご"], fr: ["mots"], de: ["Wörter", "Woerter"] },
+    search: { en: ["words"], ja: ["語"], fr: ["mots"], de: ["Wörter", "Woerter"] },
   },
   {
     id: "noun",

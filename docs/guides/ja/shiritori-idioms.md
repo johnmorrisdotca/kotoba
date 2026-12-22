@@ -83,6 +83,20 @@ console.log(shiritoriChoices(words,["さくら"]).some((one)=>one.word==="ラム
 
 独自の行の`kind`、`kanji`、`elementary`、`common`は、このパッケージやJMdictの判断ではなく、サイト側の判断によるものです。リストは子ども向けのゲームにも使われるため、次の節に挙げる項目を入れていません。子ども向けでないサイトなら、そうした句をこの方法で足すこともできますが、足すかどうかはサイト側の判断です。一から自分で書いた行は、自分のものです。リストから取って言い換えた行はJMdictをもとにしたままなので、次の節のライセンスのもとにあり、画面への出典表示も必要です。
 
+## 種類や話題で探す
+
+`TAGS` はタグの名前と検索用の言葉の一覧です。`catalogueFacets` は、渡した行のタグを数えます。
+
+```ts
+import { catalogueFacets, readSayings, searchSayings } from "@johnmorrisdotca/kotoba";
+import { JA_PROVERBS } from "@johnmorrisdotca/kotoba/proverbs-ja";
+
+const proverbs = readSayings(JA_PROVERBS);
+const matches = searchSayings(proverbs, "perseverance sayings", { tag: "proverb" });
+console.log(matches.map((row) => row.saying));
+console.log(catalogueFacets(matches).tags.perseverance);
+```
+
 ## 言葉の出どころ
 
 どのリストもJMdictから作り、`elementary`はKANJIDIC2から作っています。どちらも電子辞書研究開発グループの所有で、CC BY-SA 4.0と同グループの条件のもとで使っています。これらの言葉を表示するページでは、その画面に出典を示す必要があります。文例は[NOTICE.md](https://github.com/johnmorrisdotca/kotoba/blob/main/NOTICE.md)（英語）にあります。JMdictが卑語、成人向け、配慮が必要、または蔑称と示している項目や、訳が性や性産業に触れている項目は入れていません。これらのリストは子ども向けのゲームにも使われるからです。

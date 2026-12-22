@@ -648,15 +648,7 @@ German. `searchIdioms` and `searchSayings` match these as well as the written
 form, reading and English gloss. Try `四字熟語` on the compounds or
 `perseverance sayings` on the proverbs.
 
-```ts
-import { catalogueFacets, readSayings, searchSayings } from "@johnmorrisdotca/kotoba";
-import { JA_PROVERBS } from "@johnmorrisdotca/kotoba/proverbs-ja";
-
-const proverbs = readSayings(JA_PROVERBS);
-const matches = searchSayings(proverbs, "perseverance sayings", { tag: "proverb" });
-console.log(matches.map((row) => row.saying));
-console.log(catalogueFacets(matches).tags.perseverance);
-```
+[The shiritori and idioms guide](docs/guides/shiritori-idioms.md#search-by-kind-or-topic) has an example.
 
 Use `searchWords(rows, "food words")` with `readShiritoriWords`,
 `readMeaningWords` from `/meanings-en`, or `readPopWords`. Each reader takes

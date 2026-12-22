@@ -65,6 +65,9 @@ export function searchTagged<Row extends SearchableRow>(
 /**
  * Counts each tag once per row, including parents. Pass search results to count a filtered set.
  *
+ * @param rows The catalogue rows to count, such as all sayings or one search's results.
+ * @returns `tags`, the number of rows that hold each tag ID; a tag no row holds has no key.
+ *
  * @example
  * ```ts
  * import { catalogueFacets, readSayings } from "@johnmorrisdotca/kotoba";

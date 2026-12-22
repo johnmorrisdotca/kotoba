@@ -83,6 +83,20 @@ The idioms are held by their written form, so a row of your own replaces the lis
 
 On a row you write, `kind`, `kanji`, `elementary` and `common` are your own statement, not this package's or JMdict's. The lists leave out what the last section names because they turn up in children's games; a site that is not for children may add such a phrase this way, and that choice is the site's. A row you write yourself is yours. A row you take from the list and reword is still made from JMdict, so it stays under the licence below and keeps its credit on the screen.
 
+## Search by kind or topic
+
+`TAGS` gives the tag names and search words. `catalogueFacets` counts the tags on the rows you pass in.
+
+```ts
+import { catalogueFacets, readSayings, searchSayings } from "@johnmorrisdotca/kotoba";
+import { JA_PROVERBS } from "@johnmorrisdotca/kotoba/proverbs-ja";
+
+const proverbs = readSayings(JA_PROVERBS);
+const matches = searchSayings(proverbs, "perseverance sayings", { tag: "proverb" });
+console.log(matches.map((row) => row.saying));
+console.log(catalogueFacets(matches).tags.perseverance);
+```
+
 ## Where the words come from
 
 Every list is made from JMdict, and `elementary` from KANJIDIC2, the property of the Electronic Dictionary Research and Development Group, under CC BY-SA 4.0 and the Group's conditions. A page that shows these words must say so on that screen; [NOTICE.md](https://github.com/johnmorrisdotca/kotoba/blob/main/NOTICE.md) has wording to use. Anything JMdict marks vulgar, X-rated, sensitive or derogatory, and anything whose gloss names sex or the sex trade, is left out, because these lists turn up in children's games.
