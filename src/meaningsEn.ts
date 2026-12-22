@@ -1,4 +1,7 @@
+import type { CatalogueWord } from "./catalogueWords.ts";
 import type { WordListName } from "./load.ts";
+import { englishTopics } from "./tagAssignments.ts";
+import { tagsWithParents } from "./tags.ts";
 
 /**
  * WHAT AN ENGLISH WORD MEANS, from Open English WordNet (CC BY 4.0, derived from Princeton WordNet). Kotoba's board takes a
@@ -48,6 +51,27 @@ export function readMeanings(packed: PackedMeanings): Map<string, string> {
     if (word && line) meanings.set(word, line);
   }
   return meanings;
+}
+
+/**
+ * Reads one length of the English meanings as searchable word rows with catalogue tags.
+ *
+ * @param packed - An English meanings pack, from one of the length-specific entries.
+ * @returns Words in the order of the pack, with their glosses and tags.
+ * @example
+ * ```ts
+ * import { readMeaningWords } from "@johnmorrisdotca/kotoba/meanings-en";
+ * import { EN_MEANINGS_5 } from "@johnmorrisdotca/kotoba/meanings-en-5";
+ *
+ * console.log(readMeaningWords(EN_MEANINGS_5).find((row) => row.word === "pizza"));
+ * ```
+ */
+export function readMeaningWords(packed: PackedMeanings): CatalogueWord[] {
+  return Array.from(readMeanings(packed), ([word, meaning]) => ({
+    word,
+    meaning,
+    tags: tagsWithParents("word", ...englishTopics(word, meaning)),
+  }));
 }
 
 const pieces: Record<number, () => Promise<PackedMeanings>> = {

@@ -184,3 +184,28 @@ export const TAGS: readonly KotobaTag[] = [
     search: { en: ["humor", "comedy"], ja: ["おかしさ"], fr: ["comique"], de: ["Komik"] },
   },
 ];
+
+/**
+ * A catalogue row with its sorted, unique tag ids, including parent tags.
+ *
+ * @example
+ * ```ts
+ * import type { TaggedKotobaRow } from "@johnmorrisdotca/kotoba";
+ *
+ * const row: TaggedKotobaRow<{ word: string }> = { word: "pizza", tags: ["food", "word"] };
+ * console.log(row.tags);
+ * ```
+ */
+export type TaggedKotobaRow<Row> = Row & { readonly tags: readonly string[] };
+
+const parents = new Map(TAGS.map(({ id, parent }) => [id, parent]));
+
+export function tagsWithParents(...ids: readonly string[]): readonly string[] {
+  const tags = new Set<string>();
+  for (const id of ids) {
+    for (let next: string | undefined = id; next !== undefined && !tags.has(next); next = parents.get(next)) {
+      tags.add(next);
+    }
+  }
+  return [...tags].sort();
+}

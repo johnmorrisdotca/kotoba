@@ -21,8 +21,20 @@ const entries: Record<string, string> = {
   "proverbs-ja.data.ts": "proverbs-ja",
   "yojijukugo-ja.data.ts": "yojijukugo-ja",
 };
+
+// The two saying lists have the same row shape. Store their collection kind
+// once in each pack, including when refreshing a checked-in pack offline.
+function withCollectionKind(source: string, entry: string): string {
+  const kind = entry === "proverbs-ja" ? "proverb" : entry === "yojijukugo-ja" ? "four-character-compound" : null;
+  if (kind === null || /^  kind:/m.test(source)) return source;
+  return source.replace(
+    /^(export const (?:JA_PROVERBS|JA_YOJIJUKUGO): PackedSayings = \{\n)/m,
+    `$1  kind: "${kind}",\n`,
+  );
+}
+
 export function withWordExamples(source: string, entry: string) {
-  let text = source;
+  let text = withCollectionKind(source, entry);
   const edits = [];
   for (const match of text.matchAll(/^export const (\w+)/gm)) {
     const start = match.index;
