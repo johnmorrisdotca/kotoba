@@ -54,7 +54,12 @@
     "wordle-clone",
     "wordle-engine",
     "wordlist",
-    "zero-dependencies"
+    "zero-dependencies",
+    "言葉",
+    "単語",
+    "しりとり",
+    "四字熟語",
+    "ことわざ"
   ],
   "homepage": "https://johnmorrisdotca.github.io/kotoba/",
   "repository": {
