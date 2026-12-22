@@ -171,7 +171,9 @@ describe("the README's lists", () => {
 
 describe("the README on a round", () => {
   it("the table names functions the package exports", () => {
-    const named = table("## A round", guide("rules-and-rounds")).flatMap((row) => [...row[0].matchAll(/`(\w+)\(/g)].map((match) => match[1]));
+    const named = table("## A round", guide("rules-and-rounds")).flatMap((row) =>
+      [...row[0].matchAll(/`(\w+)\(/g)].map((match) => match[1]),
+    );
     expect(named).toEqual([
       "startWordGame",
       "typeWordGame",
@@ -211,7 +213,9 @@ describe("the README on the board", () => {
   });
 
   it("the defaults the options table gives are the board's", () => {
-    const rows = Object.fromEntries(table("## Play it on a page", guide("board-reference")).map((row) => [row[0].replaceAll("`", ""), row]));
+    const rows = Object.fromEntries(
+      table("## Play it on a page", guide("board-reference")).map((row) => [row[0].replaceAll("`", ""), row]),
+    );
     expect(rows.rows[2]).toBe(String(WORD_GAME_ROWS));
     expect(rows.words[2]).toBe("`en`");
     expect(rows.size[2]).toBe("5, or 4 for `ja`");
@@ -228,7 +232,10 @@ describe("the README's command line", () => {
 
   it("shows what a check, a mark and the word of a day say", async () => {
     const cli = guide("command-line-reference");
-    const shown = cli.slice(cli.indexOf("$ kotoba check crane"), cli.indexOf("```", cli.indexOf("$ kotoba check crane")));
+    const shown = cli.slice(
+      cli.indexOf("$ kotoba check crane"),
+      cli.indexOf("```", cli.indexOf("$ kotoba check crane")),
+    );
     const check = (await runCli(["check", "crane"])).out;
     const mark = (await runCli(["mark", "crane", "react"])).out;
     const daily = (await runCli(["daily", "--words", "en", "--size", "5", "--date", "2026-10-01"])).out;

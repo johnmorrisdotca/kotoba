@@ -872,7 +872,7 @@ A packed kana list read into its words, `size` kana each.
 ### const `VERSION`
 
 ```ts
-VERSION: "1.14.0"
+VERSION: "1.15.0"
 ```
 
 The package's version.

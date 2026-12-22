@@ -20,7 +20,7 @@ const work = join(root, ".readme-examples");
 rmSync(work, { recursive: true, force: true });
 mkdirSync(work, { recursive: true });
 
-const blocks = [];
+const blocks: { file: string; name: string; source: string; line: number; typescript: boolean; run: boolean; expected: string }[] = [];
 for (const source of sources) {
   for (const part of parts(readFileSync(join(root, source), "utf8").replace(/\r\n/g, "\n"))) {
     if (part.type !== "code") continue;

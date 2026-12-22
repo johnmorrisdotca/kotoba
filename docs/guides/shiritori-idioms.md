@@ -72,7 +72,7 @@ import {JA_SHIRITORI} from "@johnmorrisdotca/kotoba/shiritori-ja";
 const byPhrase=new Map(readIdioms(JA_IDIOMS).map((one)=>[one.idiom,one]));
 const proud=byPhrase.get("鼻が高い");
 if(proud)byPhrase.set(proud.idiom,{...proud,meaning:"proud of someone",meanings:["proud of someone"]});
-byPhrase.set("胸を張る",{idiom:"胸を張る",reading:"むねをはる",meaning:"to hold one's head high",meanings:["to hold one's head high"],kind:"expression",kanji:["胸","張"],elementary:true,common:false});
+byPhrase.set("胸を張る",{idiom:"胸を張る",reading:"むねをはる",meaning:"to hold one's head high",meanings:["to hold one's head high"],kind:"expression",kanji:["胸","張"],elementary:true,common:false,tags:[]});
 const idioms=[...byPhrase.values()];
 console.log(searchIdioms(idioms,"head high")[0]?.idiom);
 const words=[...readShiritoriWords(JA_SHIRITORI),{reading:"らむね",word:"ラムネ",meaning:"a fizzy lemon drink"}];
