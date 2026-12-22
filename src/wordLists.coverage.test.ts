@@ -13,7 +13,7 @@ const answersFor = (size: number, easy: boolean, lang: WordListLanguage): readon
 };
 
 /**
- * THE WORD LISTS ARE WORDS OF THEIR LANGUAGE. John, 2026-09-26, on a French
+ * THE WORD LISTS ARE WORDS OF THEIR LANGUAGE. The owner, 2026-09-26, on a French
  * puzzle whose hidden word was RUDD: "Why is the French Word RUDD accepted???
  * what is wrong with our dictionary!?" — and "other languages might have this
  * same problem, which is not acceptable." The French and German lists were a
@@ -139,7 +139,7 @@ const EVERYDAY: Record<"fr" | "de", readonly string[]> = {
 };
 
 /**
- * GOMOJI 6 (John, 2026-09-26: "Introduce Gomoji 6… I hope we have enough
+ * GOMOJI 6 (the owner, 2026-09-26: "Introduce Gomoji 6… I hope we have enough
  * words for 10 years if possible"). Six letters bring words four and five
  * never met, so each list was read for vulgarity, slurs, drugs and insults
  * and the ones found were added to its script's lists: these may be guessed
