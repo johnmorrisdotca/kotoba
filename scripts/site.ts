@@ -1,7 +1,7 @@
 // Builds the static demo for GitHub Pages into ./site: the table's page and the API reference, each put together
 // from the family's shared header and footer (scripts/family-template.mjs, which every package shares unchanged)
 // and this package's own body, the two stylesheets, and the compiled library.
-import { appendFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { build } from "esbuild";
 
 import { apiBody } from "./api.ts";
@@ -80,15 +80,13 @@ for (const file of [
 appendFileSync("site/family.css", readFileSync("demo/contrast.css"));
 cpSync("NOTICE.md", "site/NOTICE.md");
 cpSync("dist", "site/dist", { recursive: true });
-// What the demo's meanings need of Jisho: its words entry and the pieces of its dictionary a lookup by reading fetches (r…), in Jisho's
-// default safe mode. Not the index of written forms (f…), which the demo never asks, not the files that hold what safe mode leaves out
-// (x…, extra-manifest, common-extra), which only unfiltered mode fetches, and not the other tables.
+// What the demo's meanings need of Jisho: its code, whose words entry is made of several modules, and the pieces of its dictionary a
+// lookup by reading fetches (manifest and r…), in Jisho's default safe mode. Every other table stays out: the demo never asks for one.
 const jisho = "node_modules/@johnmorrisdotca/jisho/dist";
-cpSync(`${jisho}/words.js`, "site/jisho/words.js");
-cpSync(`${jisho}/words-filter.js`, "site/jisho/words-filter.js");
+for (const file of readdirSync(jisho)) if (file.endsWith(".js")) cpSync(`${jisho}/${file}`, `site/jisho/${file}`);
 cpSync(`${jisho}/data/words`, "site/jisho/data/words", {
   recursive: true,
-  filter: (file) => !/\.d\.ts$|(^|[\\/])(common|common-extra|extra-manifest|f\d+|x[rf]\d+)\.data\.js$/.test(file),
+  filter: (file) => /(^|[\\/])(words|manifest\.data\.js|r\d+\.data\.js)$/.test(file),
 });
 
 // The page is demo/index.html; each <!-- family:key --> in it is replaced by the text below.
