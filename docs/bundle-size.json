@@ -2,8 +2,8 @@
   "measured": "esbuild 0.28.2, bundled, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
-      "minified": 48011,
-      "gzip": 15203
+      "minified": 55704,
+      "gzip": 18211
     },
     "./children-filter": {
       "minified": 11045,
@@ -50,12 +50,12 @@
       "gzip": 106387
     },
     "./proverbs-ja": {
-      "minified": 194690,
-      "gzip": 51826
+      "minified": 194705,
+      "gzip": 51837
     },
     "./yojijukugo-ja": {
-      "minified": 261018,
-      "gzip": 81627
+      "minified": 261049,
+      "gzip": 81649
     },
     "./cli": {
       "minified": 937920,
@@ -74,8 +74,8 @@
       "gzip": 193723
     },
     "./meanings-en": {
-      "minified": 989649,
-      "gzip": 364742
+      "minified": 995602,
+      "gzip": 367067
     },
     "./load": {
       "minified": 895875,
