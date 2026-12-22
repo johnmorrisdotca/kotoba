@@ -5,6 +5,9 @@
 <p align="center"><strong>Word lists and word-game rules for JavaScript and TypeScript.</strong><br>
 English, French, German and Japanese (kana) dictionaries for five-letter and other word games, each list its own import so a page loads only what it plays; with guess marking, scoring, kana marks, romaji input and keyboard rows; a word of the day; a ready-made word game for any page; and a command line. No dependencies.</p>
 
+<p align="center"><strong>JavaScript と TypeScript で使える、単語リストと単語ゲームのルール。</strong><br>
+5文字などの単語ゲームのための、英語、フランス語、ドイツ語、日本語（かな）の辞書です。リストは別々に読み込めるので、ページは遊ぶ分だけを読みます。推測の判定、得点、かなの判定、ローマ字入力、キーボードの行、今日の単語、どのページにも置ける単語ゲーム、コマンドラインがあります。依存パッケージはありません。</p>
+
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/kotoba/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/kotoba/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/kotoba"><img alt="npm" src="https://img.shields.io/npm/v/@johnmorrisdotca/kotoba?color=2f5d4a"></a>
@@ -24,19 +27,19 @@ English, French, German and Japanese (kana) dictionaries for five-letter and oth
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/kotoba/main/docs/images/hero-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kotoba/main/docs/images/hero-desk-light.webp" alt="The demo on a desk, in English: the page's header with its language and theme switches, Docs link and cloth swatches, the words and length to choose, a grid of five-letter guesses marked green where the letter is right, orange where it is elsewhere and grey where it is not in the word, and the keyboard coloured by what the guesses showed." width="720">
 </picture>
-<br><em>The demo on a desk, four guesses into a five-letter English word.</em>
+<br><em>The demo on a desk, four guesses into a five-letter English word.</em><br><em>パソコンのデモ。英語の5文字で4回推測したところです。</em>
 </td>
 <td align="center" valign="top">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/kotoba/main/docs/images/hero-phone-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kotoba/main/docs/images/hero-phone-light.webp" alt="The demo on a phone, in Japanese kana: three four-kana guesses marked, each mark carrying a shape as well as a colour, and the keyboard with its small-kana and voicing keys under them, then the Colour guide button, labelled in Japanese, at the foot of the board." width="220">
 </picture>
-<br><em>On a phone, in kana, in the device's light or dark.</em>
+<br><em>On a phone, in kana, in the device's light or dark.</em><br><em>スマートフォンのかな版。端末の明暗の設定に従います。</em>
 </td>
 </tr>
 </table>
 
-## In 30 seconds
+## In 30 seconds / 30秒で始める
 
 ```sh
 npm install @johnmorrisdotca/kotoba
@@ -56,6 +59,8 @@ markGuess("crane", "react");        // ["near", "near", "hit", "miss", "near"]
 
 Or put the whole game on a page:
 
+ゲーム全体をページに置くこともできます。
+
 ```ts no-run
 import { mountKotoba } from "@johnmorrisdotca/kotoba/play";
 
@@ -64,48 +69,37 @@ mountKotoba(document.getElementById("game")!, { words: "en", size: 5, daily: tru
 
 Or from a terminal, with nothing to install:
 
+何もインストールせず、ターミナルから使うこともできます。
+
 ```sh
 npx @johnmorrisdotca/kotoba check crane
 ```
 
-## Who it is for
+## Who it is for / こんな方に
 
 - **Word-game makers**: a five-letter game in English, French, German or
   Japanese, with lists already cleaned of names, brands, slurs and subtitle
   noise, the marking rule every such game shares, a word of the day, and a
   ready-made board if you want one.
+  <br>**単語ゲームを作る方：**英語、フランス語、ドイツ語、日本語の5文字ゲームを作れます。固有名詞、商標名、差別語、字幕のノイズを除いた単語リスト、この種のゲームに共通の判定ルール、今日の単語、必要なら完成済みの盤面があります。
 - **Anyone needing a sound list of common words** by length, with an easy tier
   inside the answers inside the words that may be guessed.
+  <br>長さ別の**よく使う単語のしっかりしたリストが必要な方。**やさしい単語は答えの中に、答えは推測に使える単語の中に含まれます。
 - **Teachers and people who like to check**: the command line looks a word up,
   lists a list, marks a guess and gives the word of the day.
+  <br>**先生や、自分で確かめたい方。**コマンドラインで単語を調べ、リストを一覧し、推測を判定し、今日の単語を表示できます。
 
-## Features
+## Features / 特長
 
-- **Four dictionaries, cleaned.** English, French, German and Japanese kana,
-  each a real dictionary's words with names, brands, slurs and subtitle noise
-  left out, in an easy tier inside the answers inside the words that may be
-  guessed.
-- **Separate list imports**, so a page loads only the language it plays.
-  Each kana length has its own import.
-- **Guess marking** that counts a letter only as often as the word holds it, and
-  kana marks where a voiced or small kana counts as its family.
-- **Scoring** for a solved or lost game: letters placed, rows to spare, speed.
-- **A round as plain data** (`game.ts`): typing, erasing, sending a guess,
-  romaji into kana, the size and mark of a kana, and the score.
-- **A word of the day** (`dailyWord`), the same for everybody, every word once
-  per shuffle.
-- **Shiritori**, the Japanese word chain: what a word starts and ends on, house
-  rules, a judge for each word, and a list of 6,390 everyday nouns to play from.
-- **Japanese idioms, proverbs and four-character compounds**: 2,011 set phrases, 931 proverbs and 1,837 compounds from JMdict with their readings and English meanings, nothing vulgar, derogatory or about sex.
-- **A board you can put on a page** (`/play`), with the keyboards of English,
-  French (AZERTY), German (QWERTZ, with ä ö ü) and kana typed in romaji; marks that never rely on colour alone; and CSS variables to theme it.
-- **A command line**: look a word up, list a list, mark a guess, give the word
-  of the day.
-- **English, Japanese, French and German words** for the game and the command line.
+Four cleaned dictionaries, guess marking, scoring, a word of the day, shiritori, a board for a page and a command line. Every point is in [features](docs/guides/features.md).
 
-### What's in it
+整理した4つの辞書、推測の判定、得点、今日の単語、しりとり、ページに置く盤面、コマンドラインがあります。すべての項目は[特長](docs/guides/features.md)にあります。
+
+### What's in it / 内容
 
 Each picture is the board the package draws (`mountKotoba`), taken from [the demo](https://johnmorrisdotca.github.io/kotoba/) with `pnpm screenshots:readme`, in light and dark. The hidden word is fixed by a seed, so the same pictures come again.
+
+各画像はパッケージが描く盤面（`mountKotoba`）で、`pnpm screenshots:readme` により[デモ](https://johnmorrisdotca.github.io/kotoba/)から明るい配色と暗い配色で撮っています。隠す単語はシードで固定しているので、同じ画像を作れます。
 
 <table>
 <tr>
@@ -114,21 +108,21 @@ Each picture is the board the package draws (`mountKotoba`), taken from [the dem
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/kotoba/main/docs/images/english-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kotoba/main/docs/images/english-desk-light.webp" alt="An English board of five-letter guesses: four rows marked green, orange and grey, each mark with its own shape in the corner of the cell, and the QWERTY keyboard below coloured by what the guesses showed, with a Colour guide button under it." width="400">
 </picture>
-<br><em><strong>English.</strong> Four, five or six letters, on a QWERTY keyboard.</em>
+<br><em><strong>English.</strong> Four, five or six letters, on a QWERTY keyboard.</em><br><em><strong>英語。</strong>4、5、6文字。QWERTY キーボードです。</em>
 </td>
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/kotoba/main/docs/images/french-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kotoba/main/docs/images/french-desk-light.webp" alt="A French board of five-letter guesses with three rows marked, and the AZERTY keyboard under it, its rows starting a, z, e, r, t, y." width="400">
 </picture>
-<br><em><strong>French.</strong> Four, five or six letters, on an AZERTY keyboard.</em>
+<br><em><strong>French.</strong> Four, five or six letters, on an AZERTY keyboard.</em><br><em><strong>フランス語。</strong>4、5、6文字。AZERTY キーボードです。</em>
 </td>
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/kotoba/main/docs/images/german-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kotoba/main/docs/images/german-desk-light.webp" alt="A German board of five-letter guesses with three rows marked, and the QWERTZ keyboard under it, with ä, ö and ü keys of their own." width="400">
 </picture>
-<br><em><strong>German.</strong> Four, five or six letters, on a QWERTZ keyboard with ä ö ü.</em>
+<br><em><strong>German.</strong> Four, five or six letters, on a QWERTZ keyboard with ä ö ü.</em><br><em><strong>ドイツ語。</strong>4、5、6文字。ä ö ü のある QWERTZ キーボードです。</em>
 </td>
 </tr>
 <tr>
@@ -137,21 +131,21 @@ Each picture is the board the package draws (`mountKotoba`), taken from [the dem
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/kotoba/main/docs/images/kana-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kotoba/main/docs/images/kana-desk-light.webp" alt="A Japanese board of four-kana guesses, three rows marked, with a small circle, half circle or dot in each cell's corner for the mark, and a Latin keyboard that types romaji with keys for small kana and for the voicing marks." width="400">
 </picture>
-<br><em><strong>Kana.</strong> Three, four or five kana, typed in romaji.</em>
+<br><em><strong>Kana.</strong> Three, four or five kana, typed in romaji.</em><br><em><strong>かな。</strong>3、4、5文字をローマ字で打ちます。</em>
 </td>
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/kotoba/main/docs/images/six-letters-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kotoba/main/docs/images/six-letters-desk-light.webp" alt="An English board of six-letter guesses, three rows marked; the grid is one cell wider than the five-letter board and the keyboard is unchanged." width="400">
 </picture>
-<br><em><strong>Six letters.</strong> The grid follows the length.</em>
+<br><em><strong>Six letters.</strong> The grid follows the length.</em><br><em><strong>6文字。</strong>マスは長さに合わせます。</em>
 </td>
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/kotoba/main/docs/images/four-letters-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kotoba/main/docs/images/four-letters-desk-light.webp" alt="An English board of four-letter guesses, two rows marked, narrower than the five-letter board." width="400">
 </picture>
-<br><em><strong>Four letters.</strong> The shortest English, French and German lists.</em>
+<br><em><strong>Four letters.</strong> The shortest English, French and German lists.</em><br><em><strong>4文字。</strong>英語、フランス語、ドイツ語で最も短いリストです。</em>
 </td>
 </tr>
 <tr>
@@ -160,21 +154,21 @@ Each picture is the board the package draws (`mountKotoba`), taken from [the dem
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/kotoba/main/docs/images/round-lost-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kotoba/main/docs/images/round-lost-desk-light.webp" alt="A finished English round that was lost: six rows of guesses marked, and over the keyboard's place a card that says the round is over and shows the hidden word JUDGE as five large green tiles, with a kind line and the points under it. The Colour guide button sits below." width="400">
 </picture>
-<br><em><strong>The end of a round.</strong> The word, large, where the keyboard was.</em>
+<br><em><strong>The end of a round.</strong> The word, large, where the keyboard was.</em><br><em><strong>回の終わり。</strong>キーボードの場所に単語を大きく表示します。</em>
 </td>
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/kotoba/main/docs/images/colour-guide-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kotoba/main/docs/images/colour-guide-desk-light.webp" alt="The colour guide dialog: it says what the colours and arrows mean, with a green, an orange and a grey tile each explained, a line saying a guess can be tapped to see what its word means, the keyboard's four key colours, the small shape each mark carries, and a Got it button." width="400">
 </picture>
-<br><em><strong>Colour guide.</strong> Every colour and mark explained, one press under the keyboard.</em>
+<br><em><strong>Colour guide.</strong> Every colour and mark explained, one press under the keyboard.</em><br><em><strong>色の説明。</strong>キーボードの下を一度押すと、すべての色と印を説明します。</em>
 </td>
 </tr>
 </table>
 
-## Use it in your project
+## Use it in your project / プロジェクトで使う
 
-### Install under another name
+### Install under another name / 別の名前でインストールする
 
 ```sh
 npm install word-list@npm:@johnmorrisdotca/kotoba
@@ -185,7 +179,7 @@ import { markGuess } from "word-list";
 console.log(markGuess("crane", "react"));
 ```
 
-### Install
+### Install / インストール
 
 ```sh
 npm install @johnmorrisdotca/kotoba
@@ -201,6 +195,8 @@ yarn add @johnmorrisdotca/kotoba
 
 A page with no bundler takes the board from a CDN, as an ES module. Name the major version, so that a release that changes what you use is one you choose:
 
+バンドラーを使わないページでは、CDN から盤面を ES モジュールとして読み込みます。メジャーバージョンを指定すると、使っている部分が変わるリリースは自分で選んで取り込めます。
+
 ```html
 <script type="module">
   import { mountKotoba } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/kotoba@1/dist/play.js";
@@ -214,7 +210,9 @@ Kotoba has two halves: the rules and lists, which are plain functions over plain
 data and work anywhere, and a board, `mountKotoba`, which draws a game into one
 element of a page. The recipes below are the board; the first is the rules alone.
 
-### 1. The rules and lists alone
+Kotoba は2つの部分からなります。どこでも動く、普通のデータを扱う普通の関数である**ルールと単語リスト**と、ページの要素1つにゲームを描く盤面 `mountKotoba` です。次の例は盤面の使い方で、最初の例はルールだけを使います。
+
+### 1. The rules and lists alone / 1. ルールと単語リストだけを使う
 
 ```ts
 import { dailyWord, markGuess, readWordLists, startWordGame, submitWordGame, typeWordGame } from "@johnmorrisdotca/kotoba";
@@ -232,7 +230,7 @@ sent.refused;                                         // null: a word of the lis
 round.guesses;                                        // ["react"]
 ```
 
-### 2. A game on a plain page
+### 2. A game on a plain page / 2. 普通のページのゲーム
 
 ```html
 <div id="game"></div>
@@ -247,7 +245,9 @@ round.guesses;                                        // ["react"]
 No bundler is needed: the board and the lists are ES modules that import nothing
 outside the package, and each list is fetched only when it is played.
 
-### 3. React
+バンドラーは要りません。盤面とリストは、パッケージの外を読み込まない ES モジュールで、各リストは遊ぶときだけ取得します。
+
+### 3. React / 3. React
 
 ```tsx
 import { mountKotoba } from "@johnmorrisdotca/kotoba/play";
@@ -263,7 +263,7 @@ export function WordGame({ words = "en" }: { words?: "en" | "fr" | "de" | "ja" }
 }
 ```
 
-### 4. Vue
+### 4. Vue / 4. Vue
 
 ```vue
 <script setup lang="ts">
@@ -279,14 +279,28 @@ onBeforeUnmount(() => play?.destroy());
 <template><div ref="holder" /></template>
 ```
 
-### 5. Svelte and Angular
+### 5. Svelte and Angular / 5. Svelte と Angular
 
 The same two calls anywhere there is an element and a place to clean up:
 `mountKotoba(element, options)` when the component is shown, and `play.destroy()`
 when it goes (`onMount` and its returned function in Svelte; `ngAfterViewInit`
 and `ngOnDestroy` in Angular).
 
-### 6. A word list in a script or on a server
+要素があり、後片付けができる所なら、同じ2つの呼び出しで使えます。コンポーネントを表示するときに `mountKotoba(element, options)`、外すときに `play.destroy()` を呼びます（Svelte では `onMount` とその戻り値の関数、Angular では `ngAfterViewInit` と `ngOnDestroy`）。
+
+For Svelte, import the registration in the browser; the custom element keeps the same attributes.
+
+Svelte では、ブラウザーで登録用のモジュールを読み込みます。カスタム要素の属性は同じです。
+
+```svelte
+<script>
+  import { onMount } from "svelte";
+  onMount(() => { void import("@johnmorrisdotca/kotoba/element/define"); });
+</script>
+<kotoba-game words="en" letters="5" size="small"></kotoba-game>
+```
+
+### 6. A word list in a script or on a server / 6. スクリプトやサーバーの単語リスト
 
 ```ts
 import { loadWordList } from "@johnmorrisdotca/kotoba/load";
@@ -298,44 +312,25 @@ const kana = await loadWordList("ja", 4);   // { easy, answers, allowed, release
 and German load one module per language. Japanese loads one module per kana
 length. The command line uses the same loader.
 
-### 7. A tag, Vite, webpack and an iframe
+`loadWordList` は指定した言語の1つの長さを返します。英語、フランス語、ドイツ語は言語ごとに1モジュール、日本語はかなの長さごとに1モジュールを読みます。コマンドラインも同じローダーを使います。
+
+### 7. A tag, Vite, webpack and an iframe / 7. タグ、Vite、webpack、iframe
 
 `<kotoba-game>` is the board as a tag, for a page, a bundler or a framework: `import "@johnmorrisdotca/kotoba/element/define"` once, then `<kotoba-game words="en" letters="5" daily="today"></kotoba-game>`. A page that cannot run script frames the embed page in an `<iframe>`; its address names the same choices as the tag's attributes. Each way (jsDelivr, unpkg, Vite, webpack, React with a server render, Vue, Svelte, Angular, TypeScript, Node) is a file in [`examples/`](examples) that `pnpm test:usage` runs against the package as npm packs it, and the guides hold word for word: [plain HTML and CDNs](docs/guides/html-and-cdn.md), [embed in an iframe](docs/guides/embed-in-an-iframe.md), [Vite and webpack](docs/guides/bundlers.md), [React, Vue, Svelte and Angular](docs/guides/frameworks.md), [TypeScript and Node](docs/guides/typescript-and-node.md).
 
-### What a developer gets
+`<kotoba-game>` は盤面をタグにしたもので、ページ、バンドラー、フレームワークで使えます。`import "@johnmorrisdotca/kotoba/element/define"` を一度実行し、`<kotoba-game words="en" letters="5" daily="today"></kotoba-game>` と書きます。スクリプトを実行できないページは、埋め込みページを `<iframe>` で表示します。アドレスでタグの属性と同じ指定ができます。各方法（jsDelivr、unpkg、Vite、webpack、サーバー描画する React、Vue、Svelte、Angular、TypeScript、Node）は [`examples/`](examples) のファイルで、`pnpm test:usage` が npm のパッケージに対して実行し、ガイドにも一字一句同じ内容があります：[HTML と CDN](docs/guides/html-and-cdn.md)、[iframe への埋め込み](docs/guides/embed-in-an-iframe.md)、[Vite と webpack](docs/guides/bundlers.md)、[React、Vue、Svelte、Angular](docs/guides/frameworks.md)、[TypeScript と Node](docs/guides/typescript-and-node.md)。
 
-- The marking, the scores, the keyboard rows, kana marks and romaji input as
-  plain functions, tested.
-- A round of a word game as plain data, so it can be kept in any framework's
-  state, replayed from its guesses or played by a program.
-- A board with the keyboard of each language, the colour guide for the marks and
-  accessible labels, themed by CSS variables.
-- Lists that are machine output from real dictionaries, each its own file.
-- A word of the day with no state and no clock to keep.
-
-The cookbook, with the output of each example, is under [Examples](#examples).
-
-### Embed builder
-
-The demo's "Put it in your page" writes the code for the game you choose, with the game beside it. [Build a word game](https://johnmorrisdotca.github.io/kotoba/builder.html), preview it and copy element, iframe, module, React 19, Vue, Svelte, Angular, HTML or URL code. Choices stay in the URL; the embed reads no browser storage. `<kotoba-game words="en" letters="5" daily="2026-10-09" size="medium">` plays the existing UTC daily word. `letters` selects word length; `size` always selects the display width (small 320px, medium 480px, large 640px). See [the embed guide](docs/embeds.md).
-
-For Svelte, import the registration in the browser; the custom element keeps the same attributes.
-
-```svelte
-<script>
-  import { onMount } from "svelte";
-  onMount(() => { void import("@johnmorrisdotca/kotoba/element/define"); });
-</script>
-<kotoba-game words="en" letters="5" size="small"></kotoba-game>
-```
-
-## Examples
+## Examples / 使用例
 
 `pnpm test:readme` checks TypeScript examples against the built package and runs standalone TypeScript and JavaScript examples. It compares output marked with `// →` against what the code prints. The standalone examples use the package's own word lists and run offline.
 
-### A page with nothing else
+`pnpm test:readme` は、ビルドしたパッケージに対して TypeScript の例の型を確かめ、単独で動く TypeScript と JavaScript の例を実行します。`// →` の印がある出力は、実際の表示と比べます。単独の例はパッケージの単語リストを使い、オフラインで動きます。
+
+### A page with nothing else / ほかに何もないページ
 
 Save this as a file and open it. The board, the keyboard of the language and the colour guide for the marks are drawn into the one element; each list is fetched when it is played.
+
+ファイルに保存して開きます。盤面、言語のキーボード、判定の色の説明を1つの要素に描き、各リストは遊ぶときに取得します。
 
 ```html
 <!doctype html>
@@ -351,9 +346,11 @@ Save this as a file and open it. The board, the keyboard of the language and the
 </script>
 ```
 
-### Mark a guess
+### Mark a guess / 推測を判定する
 
 `markGuess(guess, hidden)` marks each letter `hit` (right place), `near` (in the word elsewhere) or `miss`. If the guess has two copies of a letter and the hidden word has one, only one copy earns a `hit` or `near`.
+
+`markGuess(guess, hidden)` は各文字を `hit`（正しい位置）、`near`（単語の別の位置にある）、`miss` に分けます。推測に同じ文字が2つあり、隠した単語に1つしかないときは、片方だけが `hit` か `near` になります。
 
 ```ts
 import { markGuess } from "@johnmorrisdotca/kotoba";
@@ -363,9 +360,11 @@ console.log(markGuess("speed", "abide"));  // → [ 'miss', 'miss', 'near', 'mis
 console.log(markGuess("abide", "speed"));  // → [ 'miss', 'miss', 'miss', 'near', 'near' ]
 ```
 
-### Read a list, and ask whether a word is in it
+### Read a list, and ask whether a word is in it / リストを読み、単語があるか調べる
 
 Each language is an entry point of its own, so a page loads only the list it plays. `readWordLists(data, size)` reads one length: `allowed` is every word that may be guessed, `answers` the words that may be hidden, `easy` the everyday ones among them.
+
+言語ごとに別のエントリーポイントがあるので、ページは遊ぶリストだけを読みます。`readWordLists(data, size)` は1つの長さを読みます。`allowed` は推測できるすべての単語、`answers` は隠される単語、`easy` はその中の日常の単語です。
 
 ```ts
 import { readWordLists } from "@johnmorrisdotca/kotoba";
@@ -376,22 +375,11 @@ console.log(five.allowed.has("monde"), five.allowed.has("zzzzz"));   // → true
 console.log(five.easy.length, five.answers.length, five.allowed.size);  // → 658 1317 4489
 ```
 
-### Load a list by name
-
-`loadWordList(language, size)` reads one list by its name, for a script or a server that takes the language from a user. It returns `null` for a size there is no list of.
-
-```ts
-import { loadWordList, WORD_LIST_SIZES } from "@johnmorrisdotca/kotoba/load";
-
-console.log(WORD_LIST_SIZES.ja);                       // → [ 3, 4, 5 ]
-const german = await loadWordList("de", 6);
-console.log(german?.answers.length);                   // → 1701
-console.log(await loadWordList("en", 9));              // → null
-```
-
-### The word of the day
+### The word of the day / 今日の単語
 
 The same word for everybody on the same day, with no state and no clock kept. A day is a calendar date in UTC unless a time zone is named, and the `salt` names the list:
+
+同じ日には全員に同じ単語を出し、状態も時計も持ちません。タイムゾーンを指定しなければ、日は UTC の暦の日付で、`salt` はリストを表します。
 
 ```ts
 import { dailyWord, dayKey } from "@johnmorrisdotca/kotoba";
@@ -405,9 +393,11 @@ console.log(dayKey(instant, "Asia/Tokyo"), dayKey(instant));           // → 20
 console.log(dailyWord(five.answers, instant, { zone: "Asia/Tokyo", salt }) === dailyWord(five.answers, "2026-10-02", { salt }));  // → true
 ```
 
-### Play a round as data
+### Play a round as data / 1回のゲームをデータとして遊ぶ
 
 A round is plain data, and every function takes one and returns the next, so it fits any framework's state, can be replayed from its guesses, or played by a program. Here a program plays a round to a win and reads the score:
+
+1回のゲームは普通のデータで、どの関数も1つを受け取って次を返します。どのフレームワークの状態にも合い、推測から再現でき、プログラムで遊べます。次はプログラムが勝つまで遊び、得点を読む例です。
 
 ```ts
 import { guessMarks, keyMarks, startWordGame, submitWordGame, typeWordGame } from "@johnmorrisdotca/kotoba";
@@ -427,168 +417,11 @@ console.log(round.status, round.score?.total);             // → won 665
 console.log(keyMarks(round).get("r"));                     // → hit
 ```
 
-### A word that is not in the list is refused
-
-`submitWordGame` accepts the exact hidden word and checks every other guess against the list. A refused guess keeps the typed letters or kana and leaves the row available.
-
-```ts
-import { startWordGame, submitWordGame, typeWordGame } from "@johnmorrisdotca/kotoba";
-import { loadWordList } from "@johnmorrisdotca/kotoba/load";
-
-const words = (await loadWordList("en", 5))!;
-let round = startWordGame("en", 5, "crane");
-for (const key of "zzzzz") round = typeWordGame(round, key);
-const sent = submitWordGame(round, words);
-console.log(sent.refused, sent.game.guesses.length);        // → not-a-word 0
-```
-
-### Kana: typing and marking
-
-Kana are typed in romaji, which `readRomaji` turns into kana as it can, and `finishRomaji` settles at Enter (a last `n` becomes ん). A kana guess is marked like a letter guess, with one more mark: `kin`, a kana of the same row of the kana table, and a flag when the size or the voicing is wrong:
-
-```ts
-import { finishRomaji, markKanaGuess, readRomaji } from "@johnmorrisdotca/kotoba";
-
-console.log(readRomaji("kyoutosh"));           // → { kana: [ 'き', 'ょ', 'う', 'と' ], rest: 'sh' }
-console.log(finishRomaji("sakuran"));          // → [ 'さ', 'く', 'ら', 'ん' ]
-console.log(markKanaGuess([..."ざくら"], [..."さかな"]).map((place) => `${place.mark}${place.wrongMark ? " (voicing)" : ""}`));
-// → [ 'hit (voicing)', 'kin', 'miss' ]
-```
-
-### Shiritori: judge a word chain
-
-`playShiritori` judges a word against the readings so far; `shiritoriChoices` lists what may follow, from any words with a `reading`. The rules that vary from table to table are options: see the [shiritori and idioms guide](https://johnmorrisdotca.github.io/kotoba/docs/guides/shiritori-idioms.html).
-
-```ts
-import { playShiritori, readShiritoriWords, shiritoriChoices } from "@johnmorrisdotca/kotoba";
-import { JA_SHIRITORI } from "@johnmorrisdotca/kotoba/shiritori-ja";
-
-console.log(playShiritori(["さくら"], "らくだ")); // { ok: true, loses: false, next: "た" }
-console.log(playShiritori(["さくら"], "いぬ")); // { ok: false, why: "wrong-start" }
-console.log(playShiritori(["さくら"], "らいおん")); // { ok: true, loses: true, next: null }
-console.log(shiritoriChoices(readShiritoriWords(JA_SHIRITORI), ["さくら"]).length > 10); // true
-```
-
-### Japanese idioms: read and search
-
-```ts
-import { readIdioms, searchIdioms } from "@johnmorrisdotca/kotoba";
-import { JA_IDIOMS } from "@johnmorrisdotca/kotoba/idioms-ja";
-
-const idioms = readIdioms(JA_IDIOMS);
-const [found] = searchIdioms(idioms, "油を売");
-console.log(found.idiom, found.reading, found.kind); // → 油を売る あぶらをうる idiom
-```
-
-### Japanese proverbs and four-character compounds: read and search
-
-```ts
-import { readSayings, searchSayings } from "@johnmorrisdotca/kotoba";
-import { JA_YOJIJUKUGO } from "@johnmorrisdotca/kotoba/yojijukugo-ja";
-
-const [found] = searchSayings(readSayings(JA_YOJIJUKUGO), "two birds");
-console.log(found.saying, found.reading); // → 一挙両得 いっきょりょうとく
-```
-
-`JA_PROVERBS`, from `@johnmorrisdotca/kotoba/proverbs-ja`, is read the same way.
-
-### A hidden word and guesses in a link
-
-A puzzle written down as text, and read back with the language's alphabet checked: `null` is anything that is not that many letters of it.
-
-```ts
-import { decodeGuesses, decodeHidden, encodeHidden } from "@johnmorrisdotca/kotoba";
-
-console.log(encodeHidden("crane"));                  // → CRANE
-console.log(decodeHidden("CRANE", 5));               // → crane
-console.log(decodeHidden("CRAN1", 5));               // → null
-console.log(decodeGuesses("slatereact", 5));         // → [ 'slate', 'react' ]
-```
-
-### Draw your own keyboard
-
-`KEYBOARD_ROWS` holds the rows of the physical keyboard of each language, and `keyMarks` the best mark each letter has earned, for colouring it:
-
-```ts
-import { KEYBOARD_ROWS } from "@johnmorrisdotca/kotoba";
-
-console.log(KEYBOARD_ROWS.fr.join(" / "));          // → azertyuiop / qsdfghjklm / wxcvbn
-console.log(KEYBOARD_ROWS.de.join(" / "));          // → qwertzuiopü / asdfghjklöä / yxcvbnm
-```
-
-### Use the command line
-
-Look a word up, mark a guess, list a list, or ask for the word of the day:
-
-```sh
-npx @johnmorrisdotca/kotoba check ひらがな
-```
-
-```text
-ひらがな  かな, 4 kana
-  may be guessed: yes
-  may be the hidden word: no
-  an easy word: no
-```
-
-```sh
-npx @johnmorrisdotca/kotoba list --words fr --size 4 --tier easy --json
-```
-
-```text
-{
-  "format": 1,
-  "generator": "kotoba 1.11.0",
-  "words": "fr",
-  "size": 4,
-  "tier": "easy",
-  "count": 306,
-  "list": [
-    "abbe",
-    "abri",
-    …
-```
-
-The listing is trimmed with `…`. `--json` is a versioned format, for a script to read.
-
-### The command line from code
-
-`runCli` is the command line as a function of its arguments: it gives back what to print and the exit code, so a test or a server can use it without a child process:
-
-```ts
-import { runCli } from "@johnmorrisdotca/kotoba/cli";
-
-const marked = await runCli(["mark", "crane", "react"]);
-console.log(marked.code);                            // → 0
-console.log(marked.out.trimEnd());
-// → c r a n e
-// → ◐ ◐ ● ○ ◐
-// → ● right place, ◐ elsewhere in the word, ○ not in the word
-console.log((await runCli(["check", "qqqqq"])).code);   // → 1
-```
-
-### The board in a page that is already there
-
-The board keeps its own state and gives it back as plain data; a page can start another round, change the game's own words at once, and read the round as it ends:
-
-```ts no-run
-import { mountKotoba } from "@johnmorrisdotca/kotoba/play";
-
-const play = mountKotoba(document.getElementById("game")!, {
-  words: "ja",
-  size: 4,
-  locale: "ja",
-  onFinish: (round) => console.log(round.status, round.score?.total),
-});
-await play.ready;
-await play.newGame({ words: "fr", size: 5, easy: true });   // another list, easy words only
-play.setLocale("en");                                      // the game's own words, at once
-play.destroy();                                            // off the page, and the keyboard let go
-```
-
-### A look of your own
+### A look of your own / 独自の見た目
 
 Every colour is a CSS variable on `.kt-root`, so a stylesheet or the `theme` option can sit the board on the page's own background:
+
+色はすべて `.kt-root` の CSS 変数なので、スタイルシートや `theme` オプションで、ページの背景に盤面をなじませることができます。
 
 ```ts no-run
 import { mountKotoba } from "@johnmorrisdotca/kotoba/play";
@@ -598,394 +431,132 @@ mountKotoba(document.getElementById("game")!, {
 });
 ```
 
-## The lists
+### Guides / ガイド
 
-Each language has its own entry point, so a page fetches only the language it
-plays. English, French and German each bundle four, five and six letters.
-Japanese uses separate files for three, four and five kana. In
-each, the easy answers are inside the answers, which are inside every word that
-may be guessed.
-
-| Entry point | Export | What it holds |
-| --- | --- | --- |
-| `@johnmorrisdotca/kotoba/words-en` | `EN_WORDS` | English, by length: easy answers, answers, and every word that may be guessed |
-| `@johnmorrisdotca/kotoba/words-fr` | `FR_WORDS` | French, the same shape |
-| `@johnmorrisdotca/kotoba/words-de` | `DE_WORDS` | German, the same shape, with Ä, Ö and Ü |
-| `@johnmorrisdotca/kotoba/pop-answers` | `POP_ANSWERS`, `POP_CATEGORIES` | Pop-culture answers, each with its category as a clue |
-| `@johnmorrisdotca/kotoba/pop-guesses` | `POP_GUESSES` | Dictionary guesses at three and seven letters for the pop list |
-| `@johnmorrisdotca/kotoba/kana-3`, `/kana-4`, `/kana-5` | `JA_WORDS_3`, `JA_WORDS_4`, `JA_WORDS_5` | Japanese words of three, four and five kana, packed; read with `unpack` |
-| `@johnmorrisdotca/kotoba/idioms-ja` | `JA_IDIOMS` | 2,011 Japanese set phrases: written form, reading, English meanings, and whose judgement put each there; read with `readIdioms` |
-| `@johnmorrisdotca/kotoba/shiritori-ja` | `JA_SHIRITORI` | 6,390 everyday Japanese nouns, one a reading, commonest first, for a word chain; read with `readShiritoriWords` |
-| `@johnmorrisdotca/kotoba/meanings-en` | `englishMeaning`, `readMeanings` | What an English word means, one short line, from Open English WordNet: `englishMeaning(word, words)` fetches the file for the word's length |
-| `@johnmorrisdotca/kotoba/meanings-en-4`, `/meanings-en-5`, `/meanings-en-6` | `EN_MEANINGS_4`, `EN_MEANINGS_5`, `EN_MEANINGS_6` | 2,617, 5,369 and 8,854 words, each with a short definition. Read with `readMeanings`. |
-| `@johnmorrisdotca/kotoba/proverbs-ja`, `/yojijukugo-ja` | `JA_PROVERBS`, `JA_YOJIJUKUGO` | 931 proverbs and 1,837 four-character compounds, each with its reading and English meanings; read with `readSayings` |
-| `@johnmorrisdotca/kotoba/children-filter` | `checkText`, `isClean` | A check for names children type ([guide](docs/guides/children-filter.md)) |
-
-`readWordLists(data, size)` reads one length of an alphabet list; `unpack(packed,
-size)` reads a kana list; `loadWordList(language, size)` (`/load`) does either by
-name. How many words each holds, as `kotoba lists` prints it (and a test holds to
-the lists):
-
-| List | Size | Easy | Answers | Allowed |
-| --- | --- | --- | --- | --- |
-| English | 4 | 788 | 1470 | 3179 |
-| English | 5 | 883 | 2041 | 6435 |
-| English | 6 | 1047 | 2978 | 10763 |
-| Français | 4 | 306 | 612 | 1731 |
-| Français | 5 | 658 | 1317 | 4489 |
-| Français | 6 | 903 | 1808 | 8773 |
-| Deutsch | 4 | 339 | 677 | 1976 |
-| Deutsch | 5 | 569 | 1138 | 5032 |
-| Deutsch | 6 | 850 | 1701 | 10608 |
-| かな | 3 | 900 | 2000 | 16340 |
-| かな | 4 | 900 | 2000 | 38756 |
-| かな | 5 | 900 | 2000 | 35258 |
-
-### Search by kind or topic
-
-`TAGS` gives the names and search words in English, Japanese, French and
-German. `searchIdioms` and `searchSayings` match these as well as the written
-form, reading and English gloss. Try `四字熟語` on the compounds or
-`perseverance sayings` on the proverbs.
-
-[The shiritori and idioms guide](docs/guides/shiritori-idioms.md#search-by-kind-or-topic) has an example.
-
-Use `searchWords(rows, "food words")` with `readShiritoriWords`,
-`readMeaningWords` from `/meanings-en`, or `readPopWords`. Each reader takes
-the list you import. Rows carry sorted `tags`, including broader tags such as
-`nature` for an `animal`. Pass one or more tag ids in the optional `tag`
-filter to match any of those ids alongside the text. `catalogueFacets(rows).tags`
-counts tags across the rows you pass in. The game loaders still use their own
-guess and answer pools.
-
-## The rules
-
-| Export | What it does |
+| Guide / ガイド | What it covers / 内容 |
 | --- | --- |
-| `markGuess(guess, hidden)` | Each letter `hit`, `near` or `miss`, counting a letter only as often as the word holds it |
-| `encodeHidden`, `decodeHidden`, `decodeGuesses`, `ALPHABETS` | A hidden word and guesses written down and read back, checked against the language's alphabet |
-| `readWordLists`, `unpack`, `KANA_SIZES` | Reading the lists |
-| `WORD_SCORE` and the scoring functions | Points for a solved game: letters placed, rows to spare, speed |
-| Keyboard rows | The on-screen keyboard's rows for each language |
-| `markKanaGuess`, `kanaBase`, `kanaFamily`, `kanaTone`, `kanaFound`, `toggleSize`, `cycleMark`, … | Marking a kana guess, where a kana's voiced and small forms count as its family |
-| `readRomaji`, `finishRomaji` | Typing kana with a Latin keyboard |
-| Kana scoring | Points for a solved kana game |
-
-## A round
-
-`startWordGame(language, size, hidden)` makes a round; every other function takes a
-round and returns a new one, leaving the one it was given alone. Kana are typed in
-romaji, which `readRomaji` turns into kana as it can.
-
-| Function | What it does |
-| --- | --- |
-| `startWordGame(language, size, hidden, rows?)` | A new round: nothing guessed, nothing typed; six guesses unless said |
-| `typeWordGame(round, key, now?)` | One key typed; the first key starts the clock |
-| `eraseWordGame(round)` | The last thing typed taken back: romaji not yet a kana first |
-| `changeWordGame(round, "size" \| "mark")` | The last kana made small or large, or given its next mark |
-| `submitWordGame(round, words, now?)` | The guess sent in: the round after it, and `refused` (`"too-short"` or `"not-a-word"`) if it was not taken |
-| `guessMarks(round, guess)`, `keyMarks(round)` | How each place of a guess did, and the best mark each letter has earned |
-| `wordGameKeys(language)` | The characters a round takes as keys |
-
-A round ends when the guess is the hidden word (`status: "won"`) or the guesses
-run out (`"lost"`), and is then scored.
-
-## A word a day
-
-```ts
-import { dailyWord, dayKey } from "@johnmorrisdotca/kotoba";
-import { loadWordList } from "@johnmorrisdotca/kotoba/load";
-
-const five = (await loadWordList("en", 5))!;
-
-dailyWord(five.answers, "2026-10-01", { salt: "en-5-answers" });   // "flier"
-dailyWord(five.answers, new Date(), { zone: "Asia/Tokyo", salt: "en-5-answers" });   // today's word at Tokyo's midnight
-dayKey(new Date("2026-10-01T23:30:00Z"), "Asia/Tokyo");            // "2026-10-02"
-```
-
-The words are dealt like a shuffled pack the length of the list: every word comes
-up once per shuffle, in an order a hash of the `salt`, the length
-and the cycle decides, so the day alone picks the word and no state or clock is
-kept. The `salt` names the list: the command line and the board use
-`<language>-<size>-<easy|answers>`, so all three agree. A day is a calendar date,
-in UTC unless a time zone is named.
-
-**What the word depends on.** The list. The day maps to a place in a pack made
-from the list's length and order, so a list that gains or loses a word, or is
-made again in another order, deals another pack and the day maps to another word.
-The English, French and German lists do not change within a version. The kana
-lists are made again from JMdict's newest release every month, so a daily kana
-word changes with them: pin the version, or keep your own copy, for a word that
-stays put.
-
-## Play it on a page
-
-`mountKotoba(element, options)` draws a board of guesses, the keyboard of the
-language under it and the colour guide for the marks into one element, and plays by touch
-or by the device's keyboard. It is the rules above with a face on them. Setting up
-(which language, how long, easy words) is yours: call `play.newGame({ … })`.
-
-```ts no-check
-const play = mountKotoba(element, { words: "ja", size: 4, locale: "ja", onFinish: (round) => save(round.score) });
-await play.ready;        // the list is fetched, and the round dealt
-play.game;               // the round, as plain data, or null while a list loads
-await play.newGame({ words: "fr", size: 5, easy: true });
-play.setLocale("en");    // the game's own words, at once
-play.destroy();          // off the page, and the keyboard let go
-```
-
-| Option | What it is | Unless said |
-| --- | --- | --- |
-| `words` | the list: `en`, `fr`, `de` or `ja` | `en` |
-| `size` | letters, or kana, in the word | 5, or 4 for `ja` |
-| `easy` | hide only one of the easy answers | `false` |
-| `rows` | how many guesses the round gives | 6 |
-| `seed` | the same seed picks the same word from the same list | one is drawn |
-| `daily` | the word of the day: `true` for today in UTC, or a day `YYYY-MM-DD` | |
-| `hidden` | the word to find, whatever the lists say | |
-| `locale` | the language of the game's own words: `en` or `ja` | `en` |
-| `strings` | words of your own, over the locale's: any name of `KOTOBA_STRINGS` | |
-| `theme` | CSS variables set on the game | |
-| `keyboard` | take the device's keyboard as the keys on the screen | `true` |
-| `keyboardTarget` | optional focused host for keyboard input; otherwise the document | |
-| `onFinish` | called once when a round ends, with the round | |
-| `onChange` | called after every change, and with null while a list loads | |
-| `load` | where a list comes from | `loadWordList` |
-| `now` | the time in milliseconds, for the clock a score reads | `Date.now` |
-| `meanings` | what a word means, from your own source: `(word, words) => Promise<string \| null>` | none, and nothing about meanings is drawn |
-
-The board is plain elements with `kt-` classes and one `<style id="kotoba-play-style">`
-it adds to the page, so its colours and size are CSS variables. A mark is never
-told by colour alone: each carries a shape (● right place, ◐ elsewhere, ≈ the same
-row of the kana table, ○ not in the word) and an arrow when a kana's size (↓) or
-mark (↑) is wrong, and every place has an accessible label that says the same.
-The keys never take the focus, so the device's keyboard still types and Enter
-still sends.
-
-### What a word means
-
-The lists say which words are words, and nothing more. A host that has a dictionary gives the game a `meanings` function (`mountKotoba(element, { words: "en", meanings: async (word, words) => … })`), and the game draws the line it returns in the status line when a guess is tapped, hovered or focused, and under the tiles once the round is over; a `null`, an empty line or a rejection draws nothing. `englishMeaning` from `@johnmorrisdotca/kotoba/meanings-en` is the English one, from Open English WordNet (CC BY 4.0, see [NOTICE.md](./NOTICE.md), which a page showing them must carry), and `meanings: englishMeaning` is all it takes; French, German and kana answer `null`. The demo uses its own French and German tables and looks up kana in Jisho. [What a word means](docs/MEANINGS.md) describes the sources and when they load.
-
-## The command line
-
-```sh
-npm install -g @johnmorrisdotca/kotoba    # then `kotoba`, or use npx with nothing installed
-```
-
-```text
-Usage: kotoba <command> [options]
-
-Word lists and the rules of word games: English, French, German and Japanese kana.
-
-  kotoba check crane                    is it a word, and may it be the hidden one?
-  kotoba check さくら                   the same for a word in kana
-  kotoba list --words fr --size 5       the words of a list, one to a line
-  kotoba list --size 5 --tier easy      only the easy answers
-  kotoba mark crane react               mark a guess against the hidden word
-  kotoba daily --words en --size 5      the word of the day, the same for everybody
-  kotoba lists                          every list, and how many words it holds
-
-Options:
-      --words <en|fr|de|ja>    the list: English, French, German or Japanese kana (en unless said)
-      --size <n>               letters or kana in a word: 4 to 6, or 3 to 5 for ja (5, or 4 for ja, unless said)
-      --tier <easy|answers|allowed>
-                               list, daily: which words: the easy answers, every answer, or every word
-                               that may be guessed (answers unless said; daily takes easy or answers)
-      --date <YYYY-MM-DD>      daily: the day (today, in UTC, unless said)
-      --zone <zone>            daily: today by an IANA time zone's midnight
-  -j, --json                   print JSON (format 1)
-      --lang <en|ja|fr|de>     English, Japanese, French or German (default: your system's)
-  -h, --help                   this help
-  -v, --version                the version
-
-check reads the list from the word itself (kana make it ja) and the size from its length.
-Exit codes: 0 done, 1 what was asked for is not so or could not be done (a word that is not in
-the list), 2 the command was wrong.
-```
-
-```text
-$ kotoba check crane
-crane  English, 5 letters
-  may be guessed: yes
-  may be the hidden word: yes
-  an easy word: no
-$ kotoba mark crane react
-c r a n e
-◐ ◐ ● ○ ◐
-● right place, ◐ elsewhere in the word, ○ not in the word
-$ kotoba daily --words en --size 5 --date 2026-10-01
-2026-10-01  flier
-```
-
-The language follows `--lang`, then `LC_ALL`, `LC_MESSAGES` and `LANG`, then the
-system's. The command line is run as a child process on Linux, macOS and Windows
-in CI. From code it is one function, `runCli` (`@johnmorrisdotca/kotoba/cli`),
-which takes the arguments and gives back what to print and the exit code. The
-Pop list is a library list only: the command line has the four dictionaries.
-
-## The words of a game
-
-The words a board and the command line say are English and Japanese:
-`KOTOBA_STRINGS.en` and `KOTOBA_STRINGS.ja`, one table, so the two are kept side
-by side. `kotobaSay` fills in the braces (`{n}`, `{word}`), and `kotobaLanguage`
-reads a tag such as `ja_JP.UTF-8`. Any other language is a table of your own with
-the same names, passed as `strings`.
+| [Word lists / 単語リスト](docs/guides/word-list-reference.md) | Every list, how many words it holds, and search by kind or topic.<br>すべてのリストと語数、種類や話題での検索です。 |
+| [Rules, rounds and the word of the day / ルールと今日の単語](docs/guides/rules-and-rounds.md) | The functions for marking, a round and a daily word.<br>判定、1回のゲーム、今日の単語の関数です。 |
+| [The board on a page / ページの盤面](docs/guides/board-reference.md) | Options, marks, word meanings, the game's own words and the embed builder.<br>オプション、判定の印、単語の意味、ゲームの言葉、埋め込みビルダーです。 |
+| [The command line / コマンドライン](docs/guides/command-line-reference.md) | The help, what it prints and how to call it from code.<br>ヘルプ、表示の例、コードからの呼び出し方です。 |
+| [API summary / API の概要](docs/guides/api-summary.md) | Each entry point and the calls to learn first.<br>各エントリーポイントと、最初に覚える呼び出しです。 |
+| [Theming / 見た目の設定](docs/guides/theming-reference.md) | The board's CSS variables and their values.<br>盤面の CSS 変数と値です。 |
+| [More examples / その他の使用例](docs/guides/more-examples.md) | Refused words, kana, shiritori, idioms, links, keyboards and the board in a page.<br>受け付けない単語、かな、しりとり、慣用句、リンク、キーボード、ページの盤面の例です。 |
 
 ## API
 
-The [documentation](https://johnmorrisdotca.github.io/kotoba/docs/) provides paired guides, local search and checked examples. The [API index](https://johnmorrisdotca.github.io/kotoba/api.html) keeps the export anchors.
+Each entry point and the calls to learn first are in the [API summary](docs/guides/api-summary.md). The [API reference](https://johnmorrisdotca.github.io/kotoba/api.html) lists every export, and is also kept in the repository as [`docs/api.md`](https://github.com/johnmorrisdotca/kotoba/blob/main/docs/api.md).
 
-The [API reference](https://johnmorrisdotca.github.io/kotoba/api.html) (also kept in the repository as [`docs/api.md`](https://github.com/johnmorrisdotca/kotoba/blob/main/docs/api.md)) lists every export of every entry point, each word list included, with its signature and its doc comment. It is made from the source by `pnpm docs:api`, and a test fails when it falls behind the code.
+各エントリーポイントと最初に覚える呼び出しは [API の概要](docs/guides/api-summary.md)にあります。[API リファレンス](https://johnmorrisdotca.github.io/kotoba/api.html)にはすべてのエクスポートが載り、リポジトリの [`docs/api.md`](https://github.com/johnmorrisdotca/kotoba/blob/main/docs/api.md) にもあります。
 
-| Entry point | What it holds |
-| --- | --- |
-| `@johnmorrisdotca/kotoba` | The rules: marking, scoring, keyboard rows, kana marks, romaji, the round (`game`), the word of the day, the words, and readers for the lists. `VERSION` |
-| `@johnmorrisdotca/kotoba/play` | `mountKotoba`, `KOTOBA_PLAY_CSS`, `KOTOBA_PLAY_VARIABLES` |
-| `@johnmorrisdotca/kotoba/element` | `KotobaGame`, `defineGame`, host options and coverage keys |
-| `@johnmorrisdotca/kotoba/element/define` | Registers the default tag; reexports the element entry |
-| `@johnmorrisdotca/kotoba/load` | `loadWordList`, `WORD_LIST_NAMES`, `WORD_LIST_SIZES` |
-| `@johnmorrisdotca/kotoba/cli` | `runCli`, `cliLanguage` |
-| The lists | see [The lists](#the-lists) |
+## Theming / 見た目の設定
 
-### The calls to learn first
+Every colour of the board is a CSS variable. The names, what each sets and their values are in the [theming guide](docs/guides/theming-reference.md).
 
-| Call | What it does |
-| --- | --- |
-| `markGuess(guess, hidden)` | The marks of a guess: `hit`, `near` or `miss`, a letter counted as often as the word holds it |
-| `readWordLists(data, size)`, `loadWordList(language, size)` | One list, read from an entry point's data or loaded by its name |
-| `startWordGame(language, size, hidden)` and `typeWordGame`, `submitWordGame`, `eraseWordGame` | A round of a game as plain data, and the moves on it |
-| `dailyWord(answers, day, { salt })` | The word of a day, the same for everybody |
-| `wordScore`, `kanaScore` | Points for a finished round |
-| `playShiritori(played, reading, rules)`, `shiritoriChoices(pool, played, rules)` | A word chain: judge a word, and list what may follow |
-| `readIdioms(JA_IDIOMS)`, `searchIdioms(idioms, text)` | The Japanese idioms as plain rows, and a search over them |
-| `readSayings(JA_PROVERBS)`, `searchSayings(sayings, text)` | The proverbs or four-character compounds as plain rows, and a search over them |
-| `mountKotoba(element, options)` | The board, on a page |
-| `runCli(args)` | The command line as a function |
+盤面の色はすべて CSS 変数です。名前、設定する所、値は[見た目の設定のガイド](docs/guides/theming-reference.md)にあります。
 
-## Theming
+## Limits / 制限
 
-Every colour of the board is a CSS variable on `.kt-root`. Set them in your
-stylesheet, on the game's element or any ancestor, or pass them as `theme`, which
-sets them on the game itself.
-
-| Variable | What it sets | Value |
+| Limit / 制限 | Value / 値 | Constant / 定数 |
 | --- | --- | --- |
-| `--kt-board` | The board behind the guesses and the keys | `#2f5d4a` |
-| `--kt-ink` | Text on the board | `#f3efe4` |
-| `--kt-cell` | A cell, and a key | `#fbf8ee` |
-| `--kt-cell-ink` | The letter on a cell or a key | `#1b1b1b` |
-| `--kt-hit` | A letter in its place | `#2f7a4f` |
-| `--kt-near` | A letter elsewhere in the word | `#d9822b` |
-| `--kt-kin` | A kana of the same row of the kana table | `#d9b83b` |
-| `--kt-miss` | A letter not in the word | `#5a5f5a` |
-| `--kt-typed` | The edge of a cell being typed in | `#e0b43b` |
-| `--kt-radius` | The board's corners | `14px` |
-| `--kt-cell-size` | The side a cell grows to | `60px` |
+| Lengths of English, French and German words<br>英語、フランス語、ドイツ語の単語の長さ | 4, 5 or 6 letters<br>4、5、6文字 | `WORD_LIST_SIZES` |
+| Lengths of Japanese words<br>日本語の単語の長さ | 3, 4 or 5 kana<br>3、4、5かな | `KANA_SIZES` |
+| Guesses in a round<br>1回の推測の数 | 6 unless `rows` says<br>`rows` の指定がなければ6 | `WORD_GAME_ROWS` |
+| Days a daily word is dealt<br>今日の単語を配る日 | every calendar day from 0000-01-01 to 9999-12-31<br>0000-01-01 から 9999-12-31 までのすべての暦日 |  |
+| The word of a day and the list<br>日の単語とリスト | one pack the length of the list; a changed list is another pack<br>リストの長さの並びが1つ。リストが変われば並びも変わります |  |
+| The kana lists<br>かなのリスト | made again from JMdict every month<br>毎月 JMdict から作り直します |  |
 
-The board looks the same in light and in dark: it carries its own background.
-To sit on a page's own background, set `--kt-board` to `transparent` and `--kt-ink`
-to the page's text colour:
-
-```js no-check
-mountKotoba(element, { theme: { "--kt-board": "transparent", "--kt-ink": "#222", "--kt-hit": "#1a7f37" } });
-```
-
-## Limits
-
-| Limit | Value | Constant |
-| --- | --- | --- |
-| Lengths of English, French and German words | 4, 5 or 6 letters | `WORD_LIST_SIZES` |
-| Lengths of Japanese words | 3, 4 or 5 kana | `KANA_SIZES` |
-| Guesses in a round | 6 unless `rows` says | `WORD_GAME_ROWS` |
-| Days a daily word is dealt | every calendar day from 0000-01-01 to 9999-12-31 | |
-| The word of a day and the list | one pack the length of the list; a changed list is another pack | |
-| The kana lists | made again from JMdict every month | |
-
-## Accessibility
+## Accessibility / アクセシビリティ
 
 A mark is never told by colour alone (each cell carries a shape: ● right place, ◐ elsewhere, ○ not in the word), a screen reader hears every row and cell and the status line, the device's own keyboard types and the keys on the screen never take the focus, every key is at least 48 pixels high, and the board has no animation. The Japanese words have not been read by a native reader, and the colour defaults have not been measured against a contrast standard. Each point, and what is known to fall short, is in [Accessibility](docs/ACCESSIBILITY.md).
 
+判定は色だけでは伝えません（各マスに形があります：● 正しい位置、◐ 別の位置、○ 単語にない）。画面読み上げはすべての行とマス、状況の行を読みます。端末のキーボードで打て、画面のキーはフォーカスを取らず、どのキーも高さ48ピクセル以上で、盤面にアニメーションはありません。日本語の言葉は母語話者の確認を受けておらず、初期の色はコントラストの基準で測っていません。各項目と、足りないと分かっている点は[アクセシビリティ](docs/ACCESSIBILITY.md)にあります。
 
-## Browser and runtime support
 
-The lists, marking, round rules, daily words and command line use ES2022
-and dynamic `import()` for the lists. The board needs a
-DOM and is tested in Chromium and in WebKit, Safari's engine, at phone size with
-touch and on a desktop. The package declares Node 22 and later (`engines`), and CI
-runs it on Node 22 and 24 and, for the packed package and the command line, on
-Linux, macOS and Windows. A time zone other than UTC for a day uses
-`Intl.DateTimeFormat`.
+## Browser and runtime support / 対応ブラウザーと実行環境
 
-## Languages
+Current browsers and Node 22 or later. The details are in [browser and runtime support](docs/guides/browser-support.md).
 
-Two things here have a language, and they are chosen apart. **The words** are
-English, French, German and Japanese kana: the `words` option, or `--words`.
-**The game's own words** (its prompts, the keys and the colour guide for the marks, and
-the command line's) are English, Japanese, French or German: `locale` (or the tag's
-`lang`), or `--lang`. A French game can be played with Japanese prompts, and a kana
-game with French ones.
+最新のブラウザーと Node 22 以降で動きます。詳しくは[対応ブラウザーと実行環境](docs/guides/browser-support.md)をご覧ください。
 
-**Japanese: included; not yet reviewed by a native reader. Corrections
-welcome.** Every Japanese string is listed beside its English in
-[docs/strings-ja.md](./docs/strings-ja.md), and there is an
-[issue template](https://github.com/johnmorrisdotca/kotoba/issues/new?template=fix-a-translation.md)
-for fixing one. **French and German: included; not yet reviewed by a native reader
-either**, listed the same way in [docs/strings-fr.md](./docs/strings-fr.md) and
-[docs/strings-de.md](./docs/strings-de.md). A new language for the words is another matter: it needs a real
-dictionary of that language whose licence lets its words be shipped, and a
-[suggestion](https://github.com/johnmorrisdotca/kotoba/issues/new?template=suggest-a-word-list.md)
-is the place to start.
+## Languages / 言語
 
-## Roadmap
+The words are English, French, German and Japanese kana. **Japanese: included; not yet reviewed by a native reader. Corrections welcome.** French and German have not been reviewed either. See [languages](docs/guides/languages.md).
+
+単語は英語、フランス語、ドイツ語、日本語のかなです。**日本語は収録済みですが、母語話者の確認はまだです。直しの提案を歓迎します。**フランス語とドイツ語も未確認です。[言語](docs/guides/languages.md)をご覧ください。
+
+## Roadmap / 今後の予定
 
 - The game modes of Gomoji (head start, twins, four at once, backwards, the
   dodger) as rules here, beside the marking
+  <br>Gomoji の遊び方（ヘッドスタート、双子、同時に4つ、逆向き、逃げる単語）を、判定と並ぶルールとして追加します
 - More languages, each from a real dictionary of that language
+  <br>言語を増やします。それぞれその言語の実際の辞書から作ります
 - A React hook for the board
+  <br>盤面の React フック
 - The Pop list on the command line
+  <br>コマンドラインでのポップのリスト
 
-## Architecture
+## Architecture / 構成
 
 The [architecture guide](docs/guides/architecture.md) explains the parts, with the source tree file by file.
 
-## The name
+[構成ガイド](docs/guides/architecture.md)で、各部分とソースの構成をファイルごとに説明しています。
+
+<a name="the-name"></a>
+
+## The name / 名前について
 
 *Kotoba* is 言葉 (ことば), "words" in Japanese.
 
-## Where the words come from, and where it is used
+*Kotoba* は日本語の「言葉（ことば）」です。
+
+## Where the words come from, and where it is used / 単語の出どころと使われている場所
 
 The code is MIT. The lists are data under their sources' terms, set out in full in
 [NOTICE.md](./NOTICE.md) (shipped in the package) and at the top of each list file:
 
+コードは MIT ライセンスです。単語リストは出どころの条件に従うデータで、[NOTICE.md](./NOTICE.md)（パッケージに同梱）と各リストのファイルの先頭に全文があります。
+
 - **English**: SCOWL 2020.12.07 (http://wordlist.aspell.net/), with selected
   guesses from the 2026.02.25 speller release, under their permissive notices.
+  <br>**英語：**SCOWL 2020.12.07（http://wordlist.aspell.net/）と、2026.02.25 の speller 版から選んだ推測語。緩やかな条件の表示に従います。
 - **French**: Lexique 3.83, ranked by hermitdave's FrequencyWords, checked
   against Wiktionary: CC BY-SA 4.0.
+  <br>**フランス語：**Lexique 3.83 を hermitdave の FrequencyWords で順位付けし、Wiktionary と照合しています。CC BY-SA 4.0 です。
 - **German**: LanguageTool's german-pos-dict, ranked the same way, checked
   against Wiktionary: CC BY-SA 4.0.
+  <br>**ドイツ語：**LanguageTool の german-pos-dict を同じように順位付けし、Wiktionary と照合しています。CC BY-SA 4.0 です。
 - **Japanese**: JMdict, the property of the Electronic Dictionary Research and
   Development Group: CC BY-SA 4.0 and the Group's conditions. Refreshed from
   JMdict's newest release every month (`.github/workflows/jmdict-refresh.yml`).
+  <br>**日本語：**Electronic Dictionary Research and Development Group が権利を持つ JMdict です。CC BY-SA 4.0 と同グループの条件に従います。毎月 JMdict の最新版から更新します（`.github/workflows/jmdict-refresh.yml`）。
 - **English meanings**: Open English WordNet (CC BY 4.0, the Open English WordNet team), derived from Princeton WordNet 3.1:
   the WordNet licence's notice and disclaimer are in [NOTICE.md](./NOTICE.md) and in each data file; Princeton's name is not
   used to promote this package.
+  <br>**英語の意味：**Princeton WordNet 3.1 に基づく Open English WordNet（CC BY 4.0、Open English WordNet チーム）です。WordNet ライセンスの表示と免責は [NOTICE.md](./NOTICE.md) と各データファイルにあります。Princeton の名前をこのパッケージの宣伝には使いません。
 - **Japanese idioms, proverbs, compounds and shiritori words**: JMdict too, with the `elementary` flag
   from KANJIDIC2, the same Group's: CC BY-SA 4.0 and the Group's conditions, on
   the same monthly refresh. A page showing these words must say so on that screen;
   [NOTICE.md](./NOTICE.md) has wording to use.
+  <br>**日本語の慣用句、ことわざ、四字熟語、しりとりの単語：**これらも JMdict で、同グループの KANJIDIC2 の `elementary` の印を使います。CC BY-SA 4.0 と同グループの条件に従い、毎月更新します。これらの単語を表示するページは、その画面に表示が必要です。文例は [NOTICE.md](./NOTICE.md) にあります。
 
 A word is a word only if a real dictionary of the language says so; a frequency
 count only ranks. The lists are made by the scripts in `scripts/`, never by hand.
 A project that uses a French, German or Japanese list passes on its share-alike
 terms for that list: see [NOTICE.md](./NOTICE.md).
 
-### Used by
+単語として扱うのは、その言語の実際の辞書が単語としているものだけで、頻度は順位付けにだけ使います。リストは `scripts/` のスクリプトで作り、手では作りません。フランス語、ドイツ語、日本語のリストを使うプロジェクトは、そのリストの share-alike の条件を引き継ぎます。[NOTICE.md](./NOTICE.md) をご覧ください。
+
+### Used by / 利用例
 
 Kotoba holds the dictionaries of Gomoji, the five-letter word puzzle of
 [itsutsu.com](https://itsutsu.com), in English, French, German, pop culture and
 kana. Using it somewhere? [Tell us](https://github.com/johnmorrisdotca/kotoba/issues/new?template=add-my-project.md).
 
-### The family
+Kotoba は [itsutsu.com](https://itsutsu.com) の5文字の単語パズル Gomoji の、英語、フランス語、ドイツ語、ポップカルチャー、かなの辞書です。どこかで使っていれば、[教えてください](https://github.com/johnmorrisdotca/kotoba/issues/new?template=add-my-project.md)。
+
+### The family / ファミリー
 
 <!-- family:start (made by scripts/family-readme.mjs from scripts/family-template.mjs; change those, not this) -->
 Kotoba is one of forty-two packages, each made for the same site, each at
@@ -1067,7 +638,7 @@ Kotoba is one of forty-two packages, each made for the same site, each at
 **This package is Kotoba.** The demos of all forty-two share one header and footer, so each links the rest.
 <!-- family:end -->
 
-## Development
+## Development / 開発
 
 Use official Node.js 22 or 24 and pnpm 10.34.10. Biome checks lint and formatting. Vitest uses V8 coverage floors for lines, branches, functions and statements. CI runs Playwright with axe accessibility checks and screenshot baselines from its Linux browser image.
 
@@ -1088,22 +659,34 @@ pnpm screenshots:readme  # retake the README's pictures into docs/images (builds
 
 The lists are machine output: change a script in `scripts/` and run it again, never edit a list by hand. The pictures are taken on the maintainer's Mac and are retaken only when the look changes; they are in `docs/images` and are not in the package that npm installs.
 
-## Contributing
+リストは機械で作ります。`scripts/` のスクリプトを直して実行し、リストは手で編集しないでください。画像は管理者の Mac で撮り、見た目が変わったときだけ撮り直します。`docs/images` にあり、npm でインストールするパッケージには含みません。
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md). In short: run `pnpm check` before you push (see [Development](#development)).
+## Contributing / 参加する
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md). In short: run `pnpm check` before you push (see [Development](#development--開発)).
+
+[CONTRIBUTING.md](./CONTRIBUTING.md) をご覧ください。要点：push の前に `pnpm check` を実行してください（[開発](#development--開発)をご覧ください）。
 
 The lists are machine output: change a script in `scripts/` and run it again,
 never edit a list by hand. Please follow the [code of conduct](./CODE_OF_CONDUCT.md).
 
-## Changes
+リストは機械で作ります。`scripts/` のスクリプトを直して実行し、リストは手で編集しないでください。[行動規範](./CODE_OF_CONDUCT.md)を守ってください。
+
+## Changes / 変更履歴
 
 See [CHANGELOG.md](./CHANGELOG.md).
 
+[CHANGELOG.md](./CHANGELOG.md) をご覧ください。
+
 Since 1.5.1 the demo reads meanings from Jisho 2.0.0 in safe mode.
 
-## Licence
+1.5.1 からデモは、Jisho 2.0.0 の意味をセーフモードで読みます。
+
+## Licence / ライセンス
 
 The code is [MIT](./LICENSE) © John Morris. The word lists are other people's work,
 under their own terms: SCOWL's permissive notice for English, and Creative Commons
 Attribution-ShareAlike 4.0 for French, German and Japanese. [NOTICE.md](./NOTICE.md)
 says which list is which and what that asks of a project that uses it.
+
+コードは [MIT](./LICENSE) ライセンス、© John Morris です。単語リストは他の人たちの著作物で、それぞれの条件に従います。英語は SCOWL の緩やかな表示条件、フランス語、ドイツ語、日本語は Creative Commons 表示-継承 4.0 です。どのリストがどれで、使うプロジェクトに何が求められるかは [NOTICE.md](./NOTICE.md) にあります。
