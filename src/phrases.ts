@@ -3,6 +3,9 @@
  * an entry point of its own (`/idioms-ja`, `/shiritori-ja`, `/proverbs-ja`, `/yojijukugo-ja`), so a page fetches only
  * what it uses.
  */
+import { glossTopics } from "./tagAssignments.ts";
+import { searchTagged, type TagSearchOptions } from "./tagSearch.ts";
+import { type TaggedKotobaRow, tagsWithParents } from "./tags.ts";
 
 /**
  * Whose judgement put a phrase on the list: `"idiom"` is JMdict's own, an entry it marks idiomatic; `"expression"` is
@@ -46,6 +49,8 @@ export type Idiom = {
   readonly elementary: boolean;
   /** JMdict marks it as common. */
   readonly common: boolean;
+  /** Catalogue tags, when read from a packed list. */
+  readonly tags?: readonly string[];
 };
 
 /**
@@ -79,7 +84,7 @@ export type PackedIdioms = {
  * console.log(readIdioms(JA_IDIOMS).length);
  * ```
  */
-export function readIdioms(packed: PackedIdioms): Idiom[] {
+export function readIdioms(packed: PackedIdioms): TaggedKotobaRow<Idiom>[] {
   return packed.idioms.map(([idiom, reading, meanings, marked, elementary, common]) => ({
     idiom,
     reading,
@@ -89,15 +94,17 @@ export function readIdioms(packed: PackedIdioms): Idiom[] {
     kanji: [...new Set([...idiom].filter((character) => /\p{Script=Han}/u.test(character)))],
     elementary: elementary === 1,
     common: common === 1,
+    tags: tagsWithParents(marked === 1 ? "idiom" : "expression", ...glossTopics(meanings)),
   }));
 }
 
 /**
- * The phrases that hold a piece of text in their written form, their reading or any of their meanings, ignoring case.
+ * Searches idioms by written form, reading, English meanings or catalogue tags.
  *
  * @param idioms - The phrases to search, from `readIdioms`.
  * @param text - What was typed; blank text matches every phrase.
- * @returns The phrases that match, in the order given.
+ * @param options - Optionally narrow the search by tag id.
+ * @returns Exact written forms and readings first, then other text matches, then tag matches.
  * @example
  * ```ts
  * import { readIdioms, searchIdioms } from "@johnmorrisdotca/kotoba";
@@ -106,11 +113,17 @@ export function readIdioms(packed: PackedIdioms): Idiom[] {
  * console.log(searchIdioms(readIdioms(JA_IDIOMS), "油").length);
  * ```
  */
-export function searchIdioms(idioms: readonly Idiom[], text: string): Idiom[] {
-  const needle = text.trim().toLowerCase();
-  if (needle === "") return [...idioms];
-  return idioms.filter((one) =>
-    `${one.idiom}\n${one.reading}\n${one.meanings.join("\n")}`.toLowerCase().includes(needle),
+export function searchIdioms<Row extends Idiom>(
+  idioms: readonly Row[],
+  text: string,
+  options: TagSearchOptions = {},
+): Row[] {
+  return searchTagged(
+    idioms,
+    text,
+    options,
+    (one) => [one.idiom, one.reading],
+    (one) => one.meanings,
   );
 }
 
@@ -140,6 +153,8 @@ export type Saying = {
   readonly elementary: boolean;
   /** JMdict marks it as common. */
   readonly common: boolean;
+  /** Catalogue tags, when read from a packed list. */
+  readonly tags?: readonly string[];
 };
 
 /**
@@ -156,6 +171,8 @@ export type Saying = {
 export type PackedSayings = {
   /** The JMdict release it was made from. */
   readonly release: string;
+  /** The collection kind. Older or mixed host lists may omit it. */
+  readonly kind?: "proverb" | "four-character-compound";
   /** Written form, reading, meanings, then elementary and common. */
   readonly sayings: readonly (readonly [string, string, readonly string[], number, number])[];
 };
@@ -173,7 +190,7 @@ export type PackedSayings = {
  * console.log(readSayings(JA_PROVERBS).length);
  * ```
  */
-export function readSayings(packed: PackedSayings): Saying[] {
+export function readSayings(packed: PackedSayings): TaggedKotobaRow<Saying>[] {
   return packed.sayings.map(([saying, reading, meanings, elementary, common]) => ({
     saying,
     reading,
@@ -182,15 +199,17 @@ export function readSayings(packed: PackedSayings): Saying[] {
     kanji: [...new Set([...saying].filter((character) => /\p{Script=Han}/u.test(character)))],
     elementary: elementary === 1,
     common: common === 1,
+    tags: tagsWithParents(packed.kind ?? "expression", ...glossTopics(meanings)),
   }));
 }
 
 /**
- * The proverbs or compounds that hold a piece of text in their written form, their reading or any of their meanings, ignoring case.
+ * Searches proverbs and four-character compounds by written form, reading, English meanings or catalogue tags.
  *
  * @param sayings - The entries to search, from `readSayings`.
  * @param text - What was typed; blank text matches every entry.
- * @returns The entries that match, in the order given.
+ * @param options - Optionally narrow the search by tag id.
+ * @returns Exact written forms and readings first, then other text matches, then tag matches.
  * @example
  * ```ts
  * import { readSayings, searchSayings } from "@johnmorrisdotca/kotoba";
@@ -199,11 +218,17 @@ export function readSayings(packed: PackedSayings): Saying[] {
  * console.log(searchSayings(readSayings(JA_YOJIJUKUGO), "two birds")[0]?.saying);
  * ```
  */
-export function searchSayings(sayings: readonly Saying[], text: string): Saying[] {
-  const needle = text.trim().toLowerCase();
-  if (needle === "") return [...sayings];
-  return sayings.filter((one) =>
-    `${one.saying}\n${one.reading}\n${one.meanings.join("\n")}`.toLowerCase().includes(needle),
+export function searchSayings<Row extends Saying>(
+  sayings: readonly Row[],
+  text: string,
+  options: TagSearchOptions = {},
+): Row[] {
+  return searchTagged(
+    sayings,
+    text,
+    options,
+    (one) => [one.saying, one.reading],
+    (one) => one.meanings,
   );
 }
 
@@ -225,6 +250,8 @@ export type ShiritoriWord = {
   readonly word: string;
   /** Its first plain English gloss. */
   readonly meaning: string;
+  /** Catalogue tags, when read from a packed list. */
+  readonly tags?: readonly string[];
 };
 
 /**
@@ -240,11 +267,15 @@ export type ShiritoriWord = {
  * console.log(shiritoriChoices(readShiritoriWords(JA_SHIRITORI), ["さくら"])[0]);
  * ```
  */
-export function readShiritoriWords(packed: { readonly release: string; readonly rows: string }): ShiritoriWord[] {
-  const words: ShiritoriWord[] = [];
+export function readShiritoriWords(packed: {
+  readonly release: string;
+  readonly rows: string;
+}): TaggedKotobaRow<ShiritoriWord>[] {
+  const words: TaggedKotobaRow<ShiritoriWord>[] = [];
   for (const row of packed.rows.split("\n")) {
     const [reading, word, meaning] = row.split("\t").map((field) => field.trim());
-    if (reading && word && meaning) words.push({ reading, word, meaning });
+    if (reading && word && meaning)
+      words.push({ reading, word, meaning, tags: tagsWithParents("noun", ...glossTopics([meaning])) });
   }
   return words;
 }

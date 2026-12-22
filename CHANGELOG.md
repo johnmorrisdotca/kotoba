@@ -6,8 +6,15 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.15.0] - 2026-12-22
+
+### Added
+
+- Search phrases, shiritori nouns, English definitions and pop-culture answers by kind or topic with English, Japanese, French and German tags. / 慣用句やことわざ、四字熟語、しりとりの名詞、英単語の意味、ポップカルチャーの答えを、英語・日本語・フランス語・ドイツ語のタグで種類や話題から探せます。
+
 ### Changed
 
+- The README is in English and Japanese, and its long reference is in guides. / README を英語と日本語にし、長いリファレンスはガイドに移しました。
 - Standardized the development checks on the shared Biome config, Vitest coverage floors, Playwright screenshots and axe, and pnpm's dependency install safeguards. / 開発時の検査を、共通の Biome 設定、Vitest のカバレッジ下限、Playwright の基準画像と axe、pnpm の依存関係のインストール制限に統一しました。
 - Kotoba’s development scripts and tests are now type-checked TypeScript. / Kotoba の開発用スクリプトとテストを TypeScript に移行し、型チェックの対象にしました。
 

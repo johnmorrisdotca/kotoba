@@ -23,6 +23,7 @@ src/
 ├── index.ts         the main entry: the marking rules, scoring, keyboards, kana helpers, a round, the word of the day, the words and a reader for the lists
 ├── childrenFilter.ts  checking a name a child types: barred words in seven languages, typing tricks, personal details
 ├── childrenWords.ts   the barred words by language, shared with the script that cleans the lists
+├── catalogueWords.ts  reading pop-culture answers and searching enriched word rows
 ├── cli.ts           the command line, as a function of its arguments
 ├── daily.ts         a word a day: days as dates, and a pack of the list dealt by day
 ├── game.ts          a round of a word game, as plain data: typing, guesses, marks and the score
@@ -31,13 +32,16 @@ src/
 ├── load.ts          loading a list by its language and size, each as a module of its own
 ├── meaningsEn.ts    what an English word means: one short line, each length of word in a file of its own
 ├── marks.ts         marking a guess: the rule every five-letter word game shares
-├── phrases.ts       reading the Japanese idiom and shiritori lists once they are loaded, and searching the idioms
+├── phrases.ts       reading the Japanese phrase and shiritori lists, and searching the phrases
 ├── play.ts          the board you can put on a page, and its stylesheet
 ├── playGuide.ts     the colour guide: its button and the dialog that explains every colour and arrow
 ├── playResult.ts    the card that shows the answer when a round is over
 ├── strings.ts       every word Kotoba says, in English and Japanese, and the table of all four languages
 ├── strings-de.data.ts  every word Kotoba says, in German
 ├── strings-fr.data.ts  every word Kotoba says, in French
+├── tagAssignments.ts  catalogue topics supported by dictionary glosses or clues
+├── tagSearch.ts     matching catalogue text and tags, and counting tags
+├── tags.ts          catalogue labels, search spellings and parent tags
 ├── version.ts       the package's version
 ├── wordScore.ts     what a word scores, won or lost
 ├── kana/  the Japanese side of the games

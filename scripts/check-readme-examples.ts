@@ -14,22 +14,26 @@ import { parts } from "./readme-lint.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-const readme = readFileSync(join(root, "README.md"), "utf8").replace(/\r\n/g, "\n");
+// The README, and the guides that hold the examples moved out of it.
+const sources = ["README.md", ...["word-list-reference", "rules-and-rounds", "board-reference", "command-line-reference", "more-examples"].map((name) => `docs/guides/${name}.md`)];
 const work = join(root, ".readme-examples");
 rmSync(work, { recursive: true, force: true });
 mkdirSync(work, { recursive: true });
 
-const blocks = [];
-for (const part of parts(readme)) {
-  if (part.type !== "code") continue;
-  const [language, ...flags] = part.info.split(/\s+/);
-  if (!["ts", "js", "mjs"].includes(language) || flags.includes("no-check")) continue;
-  const typescript = language === "ts";
-  // A block is a module, so that its `await`s and its names are its own, and each file has the same imports as the block says.
-  const file = join(work, `line-${part.line}.${typescript ? "ts" : "mjs"}`);
-  writeFileSync(file, `${part.body}\nexport {};\n`);
-  const expected = [...part.body.matchAll(/\/\/ → (.*)$/gm)].map((match) => match[1]).join("\n");
-  blocks.push({ file, line: part.line, typescript, run: !flags.includes("no-run"), expected });
+const blocks: { file: string; name: string; source: string; line: number; typescript: boolean; run: boolean; expected: string }[] = [];
+for (const source of sources) {
+  for (const part of parts(readFileSync(join(root, source), "utf8").replace(/\r\n/g, "\n"))) {
+    if (part.type !== "code") continue;
+    const [language, ...flags] = part.info.split(/\s+/);
+    if (!["ts", "js", "mjs"].includes(language) || flags.includes("no-check")) continue;
+    const typescript = language === "ts";
+    // A block is a module, so that its `await`s and its names are its own, and each file has the same imports as the block says.
+    const name = `${source.replace(/^.*\/|\.md$/g, "")}-${part.line}`;
+    const file = join(work, `${name}.${typescript ? "ts" : "mjs"}`);
+    writeFileSync(file, `${part.body}\nexport {};\n`);
+    const expected = [...part.body.matchAll(/\/\/ → (.*)$/gm)].map((match) => match[1]).join("\n");
+    blocks.push({ file, name, source, line: part.line, typescript, run: !flags.includes("no-run"), expected });
+  }
 }
 if (!blocks.length) {
   console.error("README.md has no ts or js block to run");
@@ -49,7 +53,11 @@ if (typed.length) {
   const checked = spawnSync(process.execPath, [join(root, "node_modules", "typescript", "bin", "tsc"), "-p", join(work, "tsconfig.json")], { cwd: root, encoding: "utf8" });
   if (checked.status !== 0) {
     failed += 1;
-    const lineOf = (text: string) => text.replace(/\.readme-examples\/line-(\d+)\.ts\((\d+),(\d+)\)/g, (_, block, row, column) => `README.md:${Number(block) + Number(row)}:${column} (block at line ${block})`);
+    const lineOf = (text: string) =>
+      text.replace(/\.readme-examples\/([\w-]+)\.ts\((\d+),(\d+)\)/g, (all, name, row, column) => {
+        const block = blocks.find((one) => one.name === name);
+        return block ? `${block.source}:${block.line + Number(row)}:${column} (block at line ${block.line})` : all;
+      });
     console.error(`FAIL type check of the README's TypeScript blocks:\n${lineOf(checked.stdout + checked.stderr)}`);
   } else console.log(`ok   ${typed.length} TypeScript block${typed.length === 1 ? "" : "s"} type-check`);
 }
@@ -65,11 +73,11 @@ for (const block of blocks) {
   if (ran.status !== 0) {
     failed += 1;
     const error = ran.stderr || ran.stdout || ran.error?.message || "";
-    console.error(`FAIL README.md line ${block.line}: the block did not run\n${error.trim().split("\n").slice(0, 12).join("\n")}`);
+    console.error(`FAIL ${block.source} line ${block.line}: the block did not run\n${error.trim().split("\n").slice(0, 12).join("\n")}`);
   } else if (block.expected && output !== block.expected) {
     failed += 1;
-    console.error(`FAIL README.md line ${block.line}: output differs\nExpected:\n${block.expected}\nActual:\n${output}`);
-  } else console.log(`ok   README.md line ${block.line} ran${output ? `: ${output.split("\n").slice(0, 4).join(" | ").slice(0, 110)}` : ""}`);
+    console.error(`FAIL ${block.source} line ${block.line}: output differs\nExpected:\n${block.expected}\nActual:\n${output}`);
+  } else console.log(`ok   ${block.source} line ${block.line} ran${output ? `: ${output.split("\n").slice(0, 4).join(" | ").slice(0, 110)}` : ""}`);
 }
 rmSync(work, { recursive: true, force: true });
 if (failed) {

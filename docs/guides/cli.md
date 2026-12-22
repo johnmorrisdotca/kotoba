@@ -17,4 +17,4 @@ console.log(result.code,result.out.trim(),result.err);
 
 ## A trusted hidden word
 
-Pure game state contains the hidden word. The native element and its events are meant for a trusted local host. For a competitive server, keep the answer and authoritative state on the server, validate submitted words there and send only the marks the client needs. Browser elapsed time alone is a host claim. Daily fairness depends on the pinned ordered list, not merely the package name. See [the command line](../../README.md#the-command-line) and [marking](marking.md).
+Pure game state contains the hidden word. The native element and its events are meant for a trusted local host. For a competitive server, keep the answer and authoritative state on the server, validate submitted words there and send only the marks the client needs. Browser elapsed time alone is a host claim. Daily fairness depends on the pinned ordered list, not merely the package name. See [the command line](command-line-reference.md) and [marking](marking.md).

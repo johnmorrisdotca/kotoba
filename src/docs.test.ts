@@ -25,6 +25,7 @@ const {
 } = kotoba;
 
 const readme = readFileSync("README.md", "utf8");
+const guide = (name: string) => readFileSync(`docs/guides/${name}.md`, "utf8");
 const pkg: {
   version: string;
   main: string;
@@ -39,7 +40,8 @@ const pkg: {
   license: string;
   description: string;
 } = JSON.parse(readFileSync("package.json", "utf8"));
-const cell = (text: string) => text.replace(/\\\|/g, "|").trim();
+// A cell in two languages is "English<br>日本語": the English half is what is checked.
+const cell = (text: string) => text.replace(/\\\|/g, "|").split("<br>")[0]!.trim();
 
 /** The rows of the table under a heading: each row's cells. */
 function table(heading: string, doc = readme) {
@@ -104,6 +106,8 @@ describe("the README on the rules alone", () => {
 
   it("the daily lines come to what they say", async () => {
     const five = await english(5);
+    const daily = guide("rules-and-rounds");
+    const says = (line: string) => expect(daily, line).toContain(line);
     says('dailyWord(five.answers, "2026-10-01", { salt: "en-5-answers" });   // "flier"');
     says('dayKey(new Date("2026-10-01T23:30:00Z"), "Asia/Tokyo");            // "2026-10-02"');
     expect(dayKey(new Date("2026-10-01T23:30:00Z"), "Asia/Tokyo")).toBe("2026-10-02");
@@ -129,7 +133,7 @@ describe("the README on the rules alone", () => {
 
 describe("the README's lists", () => {
   it("the table of how many each list holds is what `kotoba lists` prints, and the easy answers are inside the answers inside the words that may be guessed", async () => {
-    const rows = table("the lists):");
+    const rows = table("the lists):", guide("word-list-reference"));
     expect(rows.length).toBe(WORD_LIST_NAMES.reduce((sum, name) => sum + WORD_LIST_SIZES[name].length, 0));
     const names = { en: "English", fr: "Français", de: "Deutsch", ja: "かな" };
     let at = 0;
@@ -158,7 +162,7 @@ describe("the README's lists", () => {
   });
 
   it("every entry point in the README's table of lists is an export of the package, and a file the package ships", () => {
-    for (const row of table("## The lists")) {
+    for (const row of table("## The lists", guide("word-list-reference"))) {
       for (const entry of [...row[0].matchAll(/`@johnmorrisdotca\/kotoba\/([\w-]+)`|`\/([\w-]+)`/g)])
         expect(Object.keys(pkg.exports), row[0]).toContain(`./${entry[1] ?? entry[2]}`);
     }
@@ -167,7 +171,9 @@ describe("the README's lists", () => {
 
 describe("the README on a round", () => {
   it("the table names functions the package exports", () => {
-    const named = table("## A round").flatMap((row) => [...row[0].matchAll(/`(\w+)\(/g)].map((match) => match[1]));
+    const named = table("## A round", guide("rules-and-rounds")).flatMap((row) =>
+      [...row[0].matchAll(/`(\w+)\(/g)].map((match) => match[1]),
+    );
     expect(named).toEqual([
       "startWordGame",
       "typeWordGame",
@@ -194,12 +200,12 @@ describe("the README on the board", () => {
       source.indexOf("\n};", source.indexOf("export type KotobaPlayOptions = {")),
     );
     const declared = [...type.matchAll(/^ {2}(\w+)\??:/gm)].map((match) => match[1]);
-    const documented = table("## Play it on a page").map((row) => row[0].replaceAll("`", ""));
+    const documented = table("## Play it on a page", guide("board-reference")).map((row) => row[0].replaceAll("`", ""));
     expect(documented).toEqual(declared);
   });
 
   it("the theming table is the stylesheet's variables with their values, and the stylesheet uses every one", () => {
-    const rows = table("## Theming");
+    const rows = table("## Theming", guide("theming-reference"));
     expect(rows.map((row) => [row[0].replaceAll("`", ""), row[2].replaceAll("`", "")])).toEqual(
       Object.entries(KOTOBA_PLAY_VARIABLES),
     );
@@ -207,7 +213,9 @@ describe("the README on the board", () => {
   });
 
   it("the defaults the options table gives are the board's", () => {
-    const rows = Object.fromEntries(table("## Play it on a page").map((row) => [row[0].replaceAll("`", ""), row]));
+    const rows = Object.fromEntries(
+      table("## Play it on a page", guide("board-reference")).map((row) => [row[0].replaceAll("`", ""), row]),
+    );
     expect(rows.rows[2]).toBe(String(WORD_GAME_ROWS));
     expect(rows.words[2]).toBe("`en`");
     expect(rows.size[2]).toBe("5, or 4 for `ja`");
@@ -217,14 +225,16 @@ describe("the README on the board", () => {
 
 describe("the README's command line", () => {
   it("shows the help the package prints, word for word", () => {
-    const from = readme.indexOf("```text\nUsage: kotoba") + 8;
-    expect(readme.slice(from, readme.indexOf("```", from))).toBe(KOTOBA_STRINGS.en.cliUsage);
+    const cli = guide("command-line-reference");
+    const from = cli.indexOf("```text\nUsage: kotoba") + 8;
+    expect(cli.slice(from, cli.indexOf("```", from))).toBe(KOTOBA_STRINGS.en.cliUsage);
   });
 
   it("shows what a check, a mark and the word of a day say", async () => {
-    const shown = readme.slice(
-      readme.indexOf("$ kotoba check crane"),
-      readme.indexOf("```", readme.indexOf("$ kotoba check crane")),
+    const cli = guide("command-line-reference");
+    const shown = cli.slice(
+      cli.indexOf("$ kotoba check crane"),
+      cli.indexOf("```", cli.indexOf("$ kotoba check crane")),
     );
     const check = (await runCli(["check", "crane"])).out;
     const mark = (await runCli(["mark", "crane", "react"])).out;

@@ -72,7 +72,7 @@ import {JA_SHIRITORI} from "@johnmorrisdotca/kotoba/shiritori-ja";
 const byPhrase=new Map(readIdioms(JA_IDIOMS).map((one)=>[one.idiom,one]));
 const proud=byPhrase.get("鼻が高い");
 if(proud)byPhrase.set(proud.idiom,{...proud,meaning:"proud of someone",meanings:["proud of someone"]});
-byPhrase.set("胸を張る",{idiom:"胸を張る",reading:"むねをはる",meaning:"to hold one's head high",meanings:["to hold one's head high"],kind:"expression",kanji:["胸","張"],elementary:true,common:false});
+byPhrase.set("胸を張る",{idiom:"胸を張る",reading:"むねをはる",meaning:"to hold one's head high",meanings:["to hold one's head high"],kind:"expression",kanji:["胸","張"],elementary:true,common:false,tags:[]});
 const idioms=[...byPhrase.values()];
 console.log(searchIdioms(idioms,"head high")[0]?.idiom);
 const words=[...readShiritoriWords(JA_SHIRITORI),{reading:"らむね",word:"ラムネ",meaning:"a fizzy lemon drink"}];
@@ -82,6 +82,20 @@ console.log(shiritoriChoices(words,["さくら"]).some((one)=>one.word==="ラム
 慣用句は表記をキーにして持っているので、独自の行は、リストにある同じ句の行と置き換わり、リストにない句なら新しく加わります。あとの版でリストにその句が入っても、独自の行が残り、二重にはなりません。句を外すには`byPhrase.delete("…")`と書きます。しりとりの言葉は、リストにもう一つのリストをつなぐだけです。`searchIdioms`も`shiritoriChoices`もどんな行でも受け取るので、それ以外のコードは変わりません。
 
 独自の行の`kind`、`kanji`、`elementary`、`common`は、このパッケージやJMdictの判断ではなく、サイト側の判断によるものです。リストは子ども向けのゲームにも使われるため、次の節に挙げる項目を入れていません。子ども向けでないサイトなら、そうした句をこの方法で足すこともできますが、足すかどうかはサイト側の判断です。一から自分で書いた行は、自分のものです。リストから取って言い換えた行はJMdictをもとにしたままなので、次の節のライセンスのもとにあり、画面への出典表示も必要です。
+
+## 種類や話題で探す
+
+`TAGS` はタグの名前と検索用の言葉の一覧です。`catalogueFacets` は、渡した行のタグを数えます。
+
+```ts
+import { catalogueFacets, readSayings, searchSayings } from "@johnmorrisdotca/kotoba";
+import { JA_PROVERBS } from "@johnmorrisdotca/kotoba/proverbs-ja";
+
+const proverbs = readSayings(JA_PROVERBS);
+const matches = searchSayings(proverbs, "perseverance sayings", { tag: "proverb" });
+console.log(matches.map((row) => row.saying));
+console.log(catalogueFacets(matches).tags.perseverance);
+```
 
 ## 言葉の出どころ
 

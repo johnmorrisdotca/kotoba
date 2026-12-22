@@ -467,10 +467,14 @@ test("the proverbs and the four-character compounds are lists of their own, kept
   await expect(page).toHaveURL(/phrases=proverbs/);
   await page.getByTestId("idiom-search").fill("monkey");
   await expect(page.getByTestId("idiom-list")).toContainText("猿も木から落ちる");
+  await page.getByTestId("idiom-search").fill("perseverance sayings");
+  await expect(page.getByTestId("idiom-list")).toContainText("石の上にも三年");
   await tap(page, page.getByTestId("kind-compounds"));
   await expect(page).toHaveURL(/phrases=compounds/);
   await page.getByTestId("idiom-search").fill("two birds");
   await expect(page.getByTestId("idiom-list")).toContainText("一石二鳥");
+  await page.getByTestId("idiom-search").fill("四字熟語");
+  await expect(page.getByTestId("idiom-list").locator("li")).toHaveCount(6);
   await tap(page, page.getByTestId("kind-idioms"));
   await expect(page).not.toHaveURL(/phrases=/);
   await expect(page.getByTestId("kind-idioms")).toHaveAttribute("aria-pressed", "true");

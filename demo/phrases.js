@@ -137,11 +137,13 @@ export function mountPhrases({ t }) {
   }
 
   async function loadIdiomsOnce() {
-    if (lists[kind] !== undefined) return;
-    const packed = await KINDS[kind].fetch();
-    lists[kind] = KINDS[kind].read(packed);
+    const selected = kind;
+    if (lists[selected] !== undefined) return;
+    const { fetch, read } = KINDS[selected];
+    const packed = await fetch();
+    lists[selected] = read(packed);
     release = packed.release;
-    shown[kind] = pick(lists[kind].filter((one) => one.elementary));
+    shown[selected] = pick(lists[selected].filter((one) => one.elementary));
   }
 
   function say(event) {

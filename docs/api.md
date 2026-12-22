@@ -1,10 +1,10 @@
 # API reference
 
-Every export of every entry point of `@johnmorrisdotca/kotoba`, with its signature and its doc comment. This file is made from the source by `pnpm docs:api`, and a test fails when it falls behind: 23 entry points, 134 exports.
+Every export of every entry point of `@johnmorrisdotca/kotoba`, with its signature and its doc comment. This file is made from the source by `pnpm docs:api`, and a test fails when it falls behind: 23 entry points, 143 exports.
 
 ## `@johnmorrisdotca/kotoba`
 
-[`ALPHABETS`](#main-ALPHABETS) · [`changeWordGame`](#main-changeWordGame) · [`cycleMark`](#main-cycleMark) · [`dailyIndex`](#main-dailyIndex) · [`DailyOptions`](#main-DailyOptions) · [`dailyWord`](#main-dailyWord) · [`dayKey`](#main-dayKey) · [`DayKey`](#main-DayKey) · [`dayNumber`](#main-dayNumber) · [`decodeGuesses`](#main-decodeGuesses) · [`decodeHidden`](#main-decodeHidden) · [`encodeHidden`](#main-encodeHidden) · [`eraseWordGame`](#main-eraseWordGame) · [`finishRomaji`](#main-finishRomaji) · [`foundBonus`](#main-foundBonus) · [`GomojiLanguage`](#main-GomojiLanguage) · [`guessMarks`](#main-guessMarks) · [`Idiom`](#main-Idiom) · [`IdiomKind`](#main-IdiomKind) · [`isDayKey`](#main-isDayKey) · [`isKanaGame`](#main-isKanaGame) · [`isSmall`](#main-isSmall) · [`KANA_COLUMN`](#main-KANA_COLUMN) · [`KANA_SIZES`](#main-KANA_SIZES) · [`kanaBase`](#main-kanaBase) · [`kanaFamily`](#main-kanaFamily) · [`kanaFound`](#main-kanaFound) · [`KanaMark`](#main-KanaMark) · [`KanaMarked`](#main-KanaMarked) · [`kanaScore`](#main-kanaScore) · [`KanaScore`](#main-KanaScore) · [`kanaTone`](#main-kanaTone) · [`KanaWords`](#main-KanaWords) · [`KEYBOARD_ROWS`](#main-KEYBOARD_ROWS) · [`keyMarks`](#main-keyMarks) · [`KOTOBA_STRINGS`](#main-KOTOBA_STRINGS) · [`kotobaLanguage`](#main-kotobaLanguage) · [`kotobaSay`](#main-kotobaSay) · [`KotobaStrings`](#main-KotobaStrings) · [`Language`](#main-Language) · [`LetterMark`](#main-LetterMark) · [`LONG_BAR`](#main-LONG_BAR) · [`markGuess`](#main-markGuess) · [`markKanaGuess`](#main-markKanaGuess) · [`normalizeShiritoriReading`](#main-normalizeShiritoriReading) · [`Packed`](#main-Packed) · [`PackedIdioms`](#main-PackedIdioms) · [`PackedSayings`](#main-PackedSayings) · [`PlaceMark`](#main-PlaceMark) · [`playShiritori`](#main-playShiritori) · [`readIdioms`](#main-readIdioms) · [`readRomaji`](#main-readRomaji) · [`readSayings`](#main-readSayings) · [`readShiritoriWords`](#main-readShiritoriWords) · [`readWordLists`](#main-readWordLists) · [`Saying`](#main-Saying) · [`searchIdioms`](#main-searchIdioms) · [`searchSayings`](#main-searchSayings) · [`shiritoriChoices`](#main-shiritoriChoices) · [`shiritoriDistractorScore`](#main-shiritoriDistractorScore) · [`shiritoriHeadKey`](#main-shiritoriHeadKey) · [`ShiritoriPlay`](#main-ShiritoriPlay) · [`shiritoriReadingContinues`](#main-shiritoriReadingContinues) · [`shiritoriReadingIsPlayable`](#main-shiritoriReadingIsPlayable) · [`ShiritoriRefusal`](#main-ShiritoriRefusal) · [`ShiritoriRules`](#main-ShiritoriRules) · [`shiritoriTailKey`](#main-shiritoriTailKey) · [`ShiritoriWord`](#main-ShiritoriWord) · [`startWordGame`](#main-startWordGame) · [`submitWordGame`](#main-submitWordGame) · [`toggleSize`](#main-toggleSize) · [`typeWordGame`](#main-typeWordGame) · [`unpack`](#main-unpack) · [`VERSION`](#main-VERSION) · [`WORD_GAME_ROWS`](#main-WORD_GAME_ROWS) · [`WORD_SCORE`](#main-WORD_SCORE) · [`WordData`](#main-WordData) · [`WordGame`](#main-WordGame) · [`wordGameKeys`](#main-wordGameKeys) · [`WordGameLanguage`](#main-WordGameLanguage) · [`WordGameRefusal`](#main-WordGameRefusal) · [`WordGameStatus`](#main-WordGameStatus) · [`WordGameSubmit`](#main-WordGameSubmit) · [`WordGameWords`](#main-WordGameWords) · [`WordListLanguage`](#main-WordListLanguage) · [`WordLists`](#main-WordLists) · [`wordScore`](#main-wordScore) · [`WordScore`](#main-WordScore)
+[`ALPHABETS`](#main-ALPHABETS) · [`catalogueFacets`](#main-catalogueFacets) · [`CatalogueWord`](#main-CatalogueWord) · [`changeWordGame`](#main-changeWordGame) · [`cycleMark`](#main-cycleMark) · [`dailyIndex`](#main-dailyIndex) · [`DailyOptions`](#main-DailyOptions) · [`dailyWord`](#main-dailyWord) · [`dayKey`](#main-dayKey) · [`DayKey`](#main-DayKey) · [`dayNumber`](#main-dayNumber) · [`decodeGuesses`](#main-decodeGuesses) · [`decodeHidden`](#main-decodeHidden) · [`encodeHidden`](#main-encodeHidden) · [`eraseWordGame`](#main-eraseWordGame) · [`finishRomaji`](#main-finishRomaji) · [`foundBonus`](#main-foundBonus) · [`GomojiLanguage`](#main-GomojiLanguage) · [`guessMarks`](#main-guessMarks) · [`Idiom`](#main-Idiom) · [`IdiomKind`](#main-IdiomKind) · [`isDayKey`](#main-isDayKey) · [`isKanaGame`](#main-isKanaGame) · [`isSmall`](#main-isSmall) · [`KANA_COLUMN`](#main-KANA_COLUMN) · [`KANA_SIZES`](#main-KANA_SIZES) · [`kanaBase`](#main-kanaBase) · [`kanaFamily`](#main-kanaFamily) · [`kanaFound`](#main-kanaFound) · [`KanaMark`](#main-KanaMark) · [`KanaMarked`](#main-KanaMarked) · [`kanaScore`](#main-kanaScore) · [`KanaScore`](#main-KanaScore) · [`kanaTone`](#main-kanaTone) · [`KanaWords`](#main-KanaWords) · [`KEYBOARD_ROWS`](#main-KEYBOARD_ROWS) · [`keyMarks`](#main-keyMarks) · [`KOTOBA_STRINGS`](#main-KOTOBA_STRINGS) · [`kotobaLanguage`](#main-kotobaLanguage) · [`kotobaSay`](#main-kotobaSay) · [`KotobaStrings`](#main-KotobaStrings) · [`KotobaTag`](#main-KotobaTag) · [`Language`](#main-Language) · [`LetterMark`](#main-LetterMark) · [`LONG_BAR`](#main-LONG_BAR) · [`markGuess`](#main-markGuess) · [`markKanaGuess`](#main-markKanaGuess) · [`normalizeShiritoriReading`](#main-normalizeShiritoriReading) · [`Packed`](#main-Packed) · [`PackedIdioms`](#main-PackedIdioms) · [`PackedSayings`](#main-PackedSayings) · [`PlaceMark`](#main-PlaceMark) · [`playShiritori`](#main-playShiritori) · [`readIdioms`](#main-readIdioms) · [`readPopWords`](#main-readPopWords) · [`readRomaji`](#main-readRomaji) · [`readSayings`](#main-readSayings) · [`readShiritoriWords`](#main-readShiritoriWords) · [`readWordLists`](#main-readWordLists) · [`Saying`](#main-Saying) · [`searchIdioms`](#main-searchIdioms) · [`searchSayings`](#main-searchSayings) · [`searchWords`](#main-searchWords) · [`shiritoriChoices`](#main-shiritoriChoices) · [`shiritoriDistractorScore`](#main-shiritoriDistractorScore) · [`shiritoriHeadKey`](#main-shiritoriHeadKey) · [`ShiritoriPlay`](#main-ShiritoriPlay) · [`shiritoriReadingContinues`](#main-shiritoriReadingContinues) · [`shiritoriReadingIsPlayable`](#main-shiritoriReadingIsPlayable) · [`ShiritoriRefusal`](#main-ShiritoriRefusal) · [`ShiritoriRules`](#main-ShiritoriRules) · [`shiritoriTailKey`](#main-shiritoriTailKey) · [`ShiritoriWord`](#main-ShiritoriWord) · [`startWordGame`](#main-startWordGame) · [`submitWordGame`](#main-submitWordGame) · [`TaggedKotobaRow`](#main-TaggedKotobaRow) · [`TAGS`](#main-TAGS) · [`TagSearchOptions`](#main-TagSearchOptions) · [`toggleSize`](#main-toggleSize) · [`typeWordGame`](#main-typeWordGame) · [`unpack`](#main-unpack) · [`VERSION`](#main-VERSION) · [`WORD_GAME_ROWS`](#main-WORD_GAME_ROWS) · [`WORD_SCORE`](#main-WORD_SCORE) · [`WordData`](#main-WordData) · [`WordGame`](#main-WordGame) · [`wordGameKeys`](#main-wordGameKeys) · [`WordGameLanguage`](#main-WordGameLanguage) · [`WordGameRefusal`](#main-WordGameRefusal) · [`WordGameStatus`](#main-WordGameStatus) · [`WordGameSubmit`](#main-WordGameSubmit) · [`WordGameWords`](#main-WordGameWords) · [`WordListLanguage`](#main-WordListLanguage) · [`WordLists`](#main-WordLists) · [`wordScore`](#main-wordScore) · [`WordScore`](#main-WordScore)
 
 <a id="main-ALPHABETS"></a>
 
@@ -15,6 +15,26 @@ ALPHABETS: Readonly<Record<GomojiLanguage, string>>
 ```
 
 The letters each alphabet game's words are written in, as a character class.
+
+<a id="main-catalogueFacets"></a>
+
+### function `catalogueFacets`
+
+```ts
+catalogueFacets(rows: readonly SearchableRow[]): { tags: Readonly<Record<string, number>>; }
+```
+
+Counts each tag once per row, including parents. Pass search results to count a filtered set.
+
+<a id="main-CatalogueWord"></a>
+
+### type `CatalogueWord`
+
+```ts
+type CatalogueWord = { readonly word: string; readonly reading?: string; readonly meaning?: string; readonly category?: string; readonly tags: readonly string[]; };
+```
+
+One entry from an enriched word list. Shiritori rows also have an English gloss and a kana reading.
 
 <a id="main-changeWordGame"></a>
 
@@ -440,6 +460,16 @@ type KotobaStrings = { /** The lists, by their names for themselves. */ listEn: 
 
 The names of the strings. Each is one line or one block of text.
 
+<a id="main-KotobaTag"></a>
+
+### type `KotobaTag`
+
+```ts
+type KotobaTag = { /** The stable id used by catalogue rows and tag filters. */ readonly id: string; readonly en: string; readonly ja: string; readonly fr: string; readonly de: string; /** The Japanese name in hiragana. */ readonly reading: string; /** A broader tag also carried by every row with this tag. */ readonly parent?: string; /** Other search spellings and names, by language. */ readonly search: Readonly<Re…
+```
+
+A catalogue tag in English, Japanese, French and German.
+
 <a id="main-Language"></a>
 
 ### type `Language`
@@ -525,7 +555,7 @@ The idiom list as it is stored: one row a phrase, the three flags as 0 or 1.
 ### type `PackedSayings`
 
 ```ts
-type PackedSayings = { /** The JMdict release it was made from. */ readonly release: string; /** Written form, reading, meanings, then elementary and common. */ readonly sayings: readonly (readonly [string, string, readonly string[], number, number])[]; };
+type PackedSayings = { /** The JMdict release it was made from. */ readonly release: string; /** The collection kind. Older or mixed host lists may omit it. */ readonly kind?: "proverb" | "four-character-compound"; /** Written form, reading, meanings, then elementary and common. */ readonly sayings: readonly (readonly [string, string, readonly string[], number, number])[]; };
 ```
 
 The proverb and four-character compound lists as they are stored: one row an entry, the two flags as 0 or 1.
@@ -555,10 +585,20 @@ Judges one word against the readings played so far.
 ### function `readIdioms`
 
 ```ts
-readIdioms(packed: PackedIdioms): Idiom[]
+readIdioms(packed: PackedIdioms): TaggedKotobaRow<Idiom>[]
 ```
 
 Reads the stored idiom list into plain rows.
+
+<a id="main-readPopWords"></a>
+
+### function `readPopWords`
+
+```ts
+readPopWords(packed: string | undefined, categories: readonly string[]): CatalogueWord[]
+```
+
+Reads the pop-culture answer words of one length with their original clue and catalogue tags.
 
 <a id="main-readRomaji"></a>
 
@@ -575,7 +615,7 @@ What has been typed, as kana, and what is still being typed.
 ### function `readSayings`
 
 ```ts
-readSayings(packed: PackedSayings): Saying[]
+readSayings(packed: PackedSayings): TaggedKotobaRow<Saying>[]
 ```
 
 Reads a stored list of proverbs or four-character compounds into plain rows.
@@ -585,7 +625,7 @@ Reads a stored list of proverbs or four-character compounds into plain rows.
 ### function `readShiritoriWords`
 
 ```ts
-readShiritoriWords(packed: { readonly release: string; readonly rows: string; }): ShiritoriWord[]
+readShiritoriWords(packed: { readonly release: string; readonly rows: string; }): TaggedKotobaRow<ShiritoriWord>[]
 ```
 
 Reads the stored shiritori list into plain rows, commonest first.
@@ -615,20 +655,30 @@ One proverb or four-character compound.
 ### function `searchIdioms`
 
 ```ts
-searchIdioms(idioms: readonly Idiom[], text: string): Idiom[]
+searchIdioms<Row extends Idiom>(idioms: readonly Row[], text: string, options?: TagSearchOptions): Row[]
 ```
 
-The phrases that hold a piece of text in their written form, their reading or any of their meanings, ignoring case.
+Searches idioms by written form, reading, English meanings or catalogue tags.
 
 <a id="main-searchSayings"></a>
 
 ### function `searchSayings`
 
 ```ts
-searchSayings(sayings: readonly Saying[], text: string): Saying[]
+searchSayings<Row extends Saying>(sayings: readonly Row[], text: string, options?: TagSearchOptions): Row[]
 ```
 
-The proverbs or compounds that hold a piece of text in their written form, their reading or any of their meanings, ignoring case.
+Searches proverbs and four-character compounds by written form, reading, English meanings or catalogue tags.
+
+<a id="main-searchWords"></a>
+
+### function `searchWords`
+
+```ts
+searchWords<Row extends Pick<CatalogueWord, "word"> & Partial<CatalogueWord>>(words: readonly Row[], text: string, options?: TagSearchOptions): Row[]
+```
+
+Searches shiritori nouns, English meanings or pop-culture answers by word, reading, gloss, clue or catalogue tag.
 
 <a id="main-shiritoriChoices"></a>
 
@@ -728,7 +778,7 @@ The kana the next word must start on, or null when the word ends the chain: it e
 ### type `ShiritoriWord`
 
 ```ts
-type ShiritoriWord = { /** How it is read: what a chain is judged on. */ readonly reading: string; /** How it is written. */ readonly word: string; /** Its first plain English gloss. */ readonly meaning: string; };
+type ShiritoriWord = { /** How it is read: what a chain is judged on. */ readonly reading: string; /** How it is written. */ readonly word: string; /** Its first plain English gloss. */ readonly meaning: string; /** Catalogue tags, when read from a packed list. */ readonly tags?: readonly string[]; };
 ```
 
 One word of the shiritori list.
@@ -756,6 +806,36 @@ still waiting as romaji are finished first (`finishRomaji`). The exact
 hidden word is accepted even when it is outside the dictionary. For a
 refused guess, the round keeps what was typed and says why. An accepted
 guess ends the round when it finds the hidden word or uses the last row.
+
+<a id="main-TaggedKotobaRow"></a>
+
+### type `TaggedKotobaRow`
+
+```ts
+type TaggedKotobaRow<Row> = Row & { readonly tags: readonly string[] };
+```
+
+A catalogue row with its sorted, unique tag ids, including parent tags.
+
+<a id="main-TAGS"></a>
+
+### const `TAGS`
+
+```ts
+TAGS: readonly KotobaTag[]
+```
+
+The kinds and topics used by the phrase and enriched word catalogues.
+
+<a id="main-TagSearchOptions"></a>
+
+### type `TagSearchOptions`
+
+```ts
+type TagSearchOptions = { /** Keep rows carrying any of these ids. An empty list matches nothing. */ readonly tag?: string | readonly string[]; };
+```
+
+An optional filter to apply alongside catalogue search text.
 
 <a id="main-toggleSize"></a>
 
@@ -792,7 +872,7 @@ A packed kana list read into its words, `size` kana each.
 ### const `VERSION`
 
 ```ts
-VERSION: "1.14.0"
+VERSION: "1.15.0"
 ```
 
 The package's version.
@@ -1471,7 +1551,7 @@ the same licence.
 
 ## `@johnmorrisdotca/kotoba/meanings-en`
 
-[`englishMeaning`](#meanings-en-englishMeaning) · [`PackedMeanings`](#meanings-en-PackedMeanings) · [`readMeanings`](#meanings-en-readMeanings)
+[`englishMeaning`](#meanings-en-englishMeaning) · [`PackedMeanings`](#meanings-en-PackedMeanings) · [`readMeanings`](#meanings-en-readMeanings) · [`readMeaningWords`](#meanings-en-readMeaningWords)
 
 <a id="meanings-en-englishMeaning"></a>
 
@@ -1504,6 +1584,16 @@ readMeanings(packed: PackedMeanings): Map<string, string>
 ```
 
 Reads a stored list of meanings into a map from word to line.
+
+<a id="meanings-en-readMeaningWords"></a>
+
+### function `readMeaningWords`
+
+```ts
+readMeaningWords(packed: PackedMeanings): CatalogueWord[]
+```
+
+Reads one length of the English meanings as searchable word rows with catalogue tags.
 
 ## `@johnmorrisdotca/kotoba/load`
 

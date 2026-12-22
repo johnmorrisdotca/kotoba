@@ -72,7 +72,7 @@ import {JA_SHIRITORI} from "@johnmorrisdotca/kotoba/shiritori-ja";
 const byPhrase=new Map(readIdioms(JA_IDIOMS).map((one)=>[one.idiom,one]));
 const proud=byPhrase.get("鼻が高い");
 if(proud)byPhrase.set(proud.idiom,{...proud,meaning:"proud of someone",meanings:["proud of someone"]});
-byPhrase.set("胸を張る",{idiom:"胸を張る",reading:"むねをはる",meaning:"to hold one's head high",meanings:["to hold one's head high"],kind:"expression",kanji:["胸","張"],elementary:true,common:false});
+byPhrase.set("胸を張る",{idiom:"胸を張る",reading:"むねをはる",meaning:"to hold one's head high",meanings:["to hold one's head high"],kind:"expression",kanji:["胸","張"],elementary:true,common:false,tags:[]});
 const idioms=[...byPhrase.values()];
 console.log(searchIdioms(idioms,"head high")[0]?.idiom);
 const words=[...readShiritoriWords(JA_SHIRITORI),{reading:"らむね",word:"ラムネ",meaning:"a fizzy lemon drink"}];
@@ -82,6 +82,20 @@ console.log(shiritoriChoices(words,["さくら"]).some((one)=>one.word==="ラム
 The idioms are held by their written form, so a row of your own replaces the list's row for the same phrase, and adds a phrase the list does not have. If a later version of the list gains that phrase, yours still stands and nothing is doubled. To take a phrase out, `byPhrase.delete("…")`. The shiritori words are one list joined to another. `searchIdioms` and `shiritoriChoices` take any rows, so nothing else in your code changes.
 
 On a row you write, `kind`, `kanji`, `elementary` and `common` are your own statement, not this package's or JMdict's. The lists leave out what the last section names because they turn up in children's games; a site that is not for children may add such a phrase this way, and that choice is the site's. A row you write yourself is yours. A row you take from the list and reword is still made from JMdict, so it stays under the licence below and keeps its credit on the screen.
+
+## Search by kind or topic
+
+`TAGS` gives the tag names and search words. `catalogueFacets` counts the tags on the rows you pass in.
+
+```ts
+import { catalogueFacets, readSayings, searchSayings } from "@johnmorrisdotca/kotoba";
+import { JA_PROVERBS } from "@johnmorrisdotca/kotoba/proverbs-ja";
+
+const proverbs = readSayings(JA_PROVERBS);
+const matches = searchSayings(proverbs, "perseverance sayings", { tag: "proverb" });
+console.log(matches.map((row) => row.saying));
+console.log(catalogueFacets(matches).tags.perseverance);
+```
 
 ## Where the words come from
 
