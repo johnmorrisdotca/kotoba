@@ -32,7 +32,7 @@ play.destroy();          // off the page, and the keyboard let go
 | `seed` | the same seed picks the same word from the same list<br>同じシードは同じリストから同じ単語を選びます | one is drawn |
 | `daily` | the word of the day: `true` for today in UTC, or a day `YYYY-MM-DD`<br>今日の単語：`true` は UTC の今日、または `YYYY-MM-DD` の日 |  |
 | `hidden` | the word to find, whatever the lists say<br>リストにかかわらず当てる単語 |  |
-| `locale` | the language of the game's own words: `en` or `ja`<br>ゲームの言葉の言語：`en` か `ja` | `en` |
+| `locale` | the language of the game's own words: `en`, `ja`, `fr` or `de`<br>ゲームの言葉の言語：`en`、`ja`、`fr`、`de` | `en` |
 | `strings` | words of your own, over the locale's: any name of `KOTOBA_STRINGS`<br>言語の言葉を上書きする独自の言葉：`KOTOBA_STRINGS` のどの名前でも |  |
 | `theme` | CSS variables set on the game<br>ゲームに設定する CSS 変数 |  |
 | `keyboard` | take the device's keyboard as the keys on the screen<br>端末のキーボードを画面のキーとして使います | `true` |
@@ -67,7 +67,7 @@ by side. `kotobaSay` fills in the braces (`{n}`, `{word}`), and `kotobaLanguage`
 reads a tag such as `ja_JP.UTF-8`. Any other language is a table of your own with
 the same names, passed as `strings`.
 
-盤面とコマンドラインの言葉は英語と日本語で、`KOTOBA_STRINGS.en` と `KOTOBA_STRINGS.ja` の1つの表にまとめて並べています。`kotobaSay` は波かっこ（`{n}`、`{word}`）を埋め、`kotobaLanguage` は `ja_JP.UTF-8` のようなタグを読みます。ほかの言語は、同じ名前の独自の表を `strings` に渡します。
+盤面とコマンドラインの言葉は英語、日本語、フランス語、ドイツ語で、`KOTOBA_STRINGS` の1つの表にまとめています。`kotobaSay` は波かっこ（`{n}`、`{word}`）を埋め、`kotobaLanguage` は `ja_JP.UTF-8` のようなタグを読みます。ほかの言語は、同じ名前の独自の表を `strings` に渡します。
 
 ## For developers / 開発者向け
 

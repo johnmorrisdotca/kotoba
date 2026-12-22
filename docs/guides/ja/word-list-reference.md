@@ -28,25 +28,20 @@ description: "すべてのリストと語数、種類や話題での検索です
 
 | 言語 | 長さ | やさしい | 答え | 推測可 |
 | --- | --- | --- | --- | --- |
-| English | 4 | 788 | 1470 | 3179 |
-| English | 5 | 883 | 2041 | 6435 |
-| English | 6 | 1047 | 2978 | 10763 |
-| Français | 4 | 306 | 612 | 1731 |
-| Français | 5 | 658 | 1317 | 4489 |
-| Français | 6 | 903 | 1808 | 8773 |
-| Deutsch | 4 | 339 | 677 | 1976 |
-| Deutsch | 5 | 569 | 1138 | 5032 |
-| Deutsch | 6 | 850 | 1701 | 10608 |
+| 英語 | 4 | 788 | 1470 | 3179 |
+| 英語 | 5 | 883 | 2041 | 6435 |
+| 英語 | 6 | 1047 | 2978 | 10763 |
+| フランス語 | 4 | 306 | 612 | 1731 |
+| フランス語 | 5 | 658 | 1317 | 4489 |
+| フランス語 | 6 | 903 | 1808 | 8773 |
+| ドイツ語 | 4 | 339 | 677 | 1976 |
+| ドイツ語 | 5 | 569 | 1138 | 5032 |
+| ドイツ語 | 6 | 850 | 1701 | 10608 |
 | かな | 3 | 900 | 2000 | 16340 |
 | かな | 4 | 900 | 2000 | 38756 |
 | かな | 5 | 900 | 2000 | 35258 |
 
 ### 種類や話題で探す
-
-`TAGS` gives the names and search words in English, Japanese, French and
-German. `searchIdioms` and `searchSayings` match these as well as the written
-form, reading and English gloss. Try `四字熟語` on the compounds or
-`perseverance sayings` on the proverbs.
 
 `TAGS` には英語、日本語、フランス語、ドイツ語の名前と検索語があります。`searchIdioms` と `searchSayings` は、表記、読み、英語の意味に加えてこれらにも一致します。四字熟語で `四字熟語`、ことわざで `perseverance sayings` を試してください。
 

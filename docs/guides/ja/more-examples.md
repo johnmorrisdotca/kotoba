@@ -37,8 +37,6 @@ console.log(sent.refused, sent.game.guesses.length);        // → not-a-word 0
 
 ### かなの入力と判定
 
-Kana are typed in romaji, which `readRomaji` turns into kana as it can, and `finishRomaji` settles at Enter (a last `n` becomes ん). A kana guess is marked like a letter guess, with one more mark: `kin`, a kana of the same row of the kana table, and a flag when the size or the voicing is wrong:
-
 かなはローマ字で打ちます。`readRomaji` はできる所からかなに変え、`finishRomaji` は Enter で確定します（最後の `n` は「ん」になります）。かなの推測は文字と同じように判定し、判定が1つ多くあります。五十音の同じ行のかなを示す `kin` と、大小や濁点が違うときの印です。
 
 ```ts

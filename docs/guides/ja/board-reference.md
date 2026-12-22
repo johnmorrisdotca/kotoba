@@ -21,13 +21,13 @@ play.destroy();          // off the page, and the keyboard let go
 | オプション | 内容 | 指定しない場合 |
 | --- | --- | --- |
 | `words` | 単語リスト：`en`、`fr`、`de`、`ja` | `en` |
-| `size` | 単語の文字数やかなの数 | 5, or 4 for `ja` |
+| `size` | 単語の文字数やかなの数 | 5（`ja` は4） |
 | `easy` | やさしい答えだけを隠します | `false` |
 | `rows` | 推測の回数 | 6 |
-| `seed` | 同じシードは同じリストから同じ単語を選びます | one is drawn |
+| `seed` | 同じシードは同じリストから同じ単語を選びます | 1つを抽選します |
 | `daily` | 今日の単語：`true` は UTC の今日、または `YYYY-MM-DD` の日 |  |
 | `hidden` | リストにかかわらず当てる単語 |  |
-| `locale` | ゲームの言葉の言語：`en` か `ja` | `en` |
+| `locale` | ゲームの言葉の言語：`en`、`ja`、`fr`、`de` | `en` |
 | `strings` | 言語の言葉を上書きする独自の言葉：`KOTOBA_STRINGS` のどの名前でも |  |
 | `theme` | ゲームに設定する CSS 変数 |  |
 | `keyboard` | 端末のキーボードを画面のキーとして使います | `true` |
@@ -36,7 +36,7 @@ play.destroy();          // off the page, and the keyboard let go
 | `onChange` | 変化のたびに呼びます。リストの読み込み中は null です |  |
 | `load` | リストの読み込み元 | `loadWordList` |
 | `now` | 得点の時計に使うミリ秒の時刻 | `Date.now` |
-| `meanings` | 自分の情報源から単語の意味を返します：`(word, words) => Promise<string \| null>` | none, and nothing about meanings is drawn |
+| `meanings` | 自分の情報源から単語の意味を返します：`(word, words) => Promise<string \| null>` | なし。意味は何も表示しません |
 
 盤面は `kt-` のクラスを持つ普通の要素と、ページに足す1つの `<style id="kotoba-play-style">` なので、色と大きさは CSS 変数です。判定は色だけでは伝えません。それぞれに形（● 正しい位置、◐ 別の位置、≈ 五十音の同じ行、○ 単語にない）があり、かなの大小（↓）や濁点（↑）が違うときは矢印が付きます。どの位置にも同じ内容の読み上げ用ラベルがあります。画面のキーはフォーカスを取らないので、端末のキーボードでそのまま打て、Enter で送れます。
 
@@ -46,7 +46,7 @@ play.destroy();          // off the page, and the keyboard let go
 
 ## ゲームの言葉
 
-盤面とコマンドラインの言葉は英語と日本語で、`KOTOBA_STRINGS.en` と `KOTOBA_STRINGS.ja` の1つの表にまとめて並べています。`kotobaSay` は波かっこ（`{n}`、`{word}`）を埋め、`kotobaLanguage` は `ja_JP.UTF-8` のようなタグを読みます。ほかの言語は、同じ名前の独自の表を `strings` に渡します。
+盤面とコマンドラインの言葉は英語、日本語、フランス語、ドイツ語で、`KOTOBA_STRINGS` の1つの表にまとめています。`kotobaSay` は波かっこ（`{n}`、`{word}`）を埋め、`kotobaLanguage` は `ja_JP.UTF-8` のようなタグを読みます。ほかの言語は、同じ名前の独自の表を `strings` に渡します。
 
 ## 開発者向け
 
@@ -57,8 +57,6 @@ play.destroy();          // off the page, and the keyboard let go
 - 各言語のキーボード、判定の色の説明、読み上げ用のラベルがある盤面で、CSS 変数で見た目を変えられます。
 - 単語リストは実際の辞書から機械的に作り、それぞれ別のファイルです。
 - 状態も時計も持たない今日の単語です。
-
-The cookbook, with the output of each example, is under [Examples](../../../README.md#examples--使用例).
 
 出力付きの使い方の例は[使用例](../../../README.md#examples--使用例)にあります。
 

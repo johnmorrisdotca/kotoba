@@ -56,7 +56,7 @@ $ kotoba daily --words en --size 5 --date 2026-10-01
 2026-10-01  flier
 ```
 
-言語は `--lang`、`LC_ALL`、`LC_MESSAGES`、`LANG`、システムの順で決まります。コマンドラインは CI の Linux、macOS、Windows で子プロセスとして実行しています。コードからは `runCli`（`@johnmorrisdotca/kotoba/cli`）という1つの関数で、引数を受け取り、表示する内容と終了コードを返します。ポップのリストはライブラリ専用で、コマンドラインにあるのは4つの辞書です。
+言語は `--lang`、`LC_ALL`、`LC_MESSAGES`、`LANG`、システムの順で決まります。コマンドラインは CI の Linux、macOS、Windows で子プロセスとして実行しています。コードからは `runCli`（`@johnmorrisdotca/kotoba/cli`）という1つの関数で、引数を受け取り、表示する内容と終了コードを返します。ポップカルチャーのリストはライブラリ専用で、コマンドラインにあるのは4つの辞書です。
 
 ## コマンドラインの例
 

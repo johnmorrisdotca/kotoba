@@ -16,7 +16,7 @@ description: "各エントリーポイントと、最初に覚える呼び出し
 | `@johnmorrisdotca/kotoba` | ルール：判定、得点、キーボードの行、かなの判定、ローマ字、1回のゲーム（`game`）、今日の単語、言葉、リストの読み取り。`VERSION` |
 | `@johnmorrisdotca/kotoba/play` | `mountKotoba`, `KOTOBA_PLAY_CSS`, `KOTOBA_PLAY_VARIABLES` |
 | `@johnmorrisdotca/kotoba/element` | `KotobaGame`、`defineGame`、ホストの指定と対応するキー |
-| `@johnmorrisdotca/kotoba/element/define` | 初期のタグを登録し、要素のエントリーを再エクスポートします |
+| `@johnmorrisdotca/kotoba/element/define` | 既定のタグを登録し、要素のエントリーを再エクスポートします |
 | `@johnmorrisdotca/kotoba/load` | `loadWordList`, `WORD_LIST_NAMES`, `WORD_LIST_SIZES` |
 | `@johnmorrisdotca/kotoba/cli` | `runCli`, `cliLanguage` |
 | 単語リスト | [単語リスト](word-list-reference.md)をご覧ください |

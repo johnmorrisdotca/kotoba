@@ -20,7 +20,7 @@ The [API reference](https://johnmorrisdotca.github.io/kotoba/api.html) (also kep
 | `@johnmorrisdotca/kotoba` | The rules: marking, scoring, keyboard rows, kana marks, romaji, the round (`game`), the word of the day, the words, and readers for the lists. `VERSION`<br>ルール：判定、得点、キーボードの行、かなの判定、ローマ字、1回のゲーム（`game`）、今日の単語、言葉、リストの読み取り。`VERSION` |
 | `@johnmorrisdotca/kotoba/play` | `mountKotoba`, `KOTOBA_PLAY_CSS`, `KOTOBA_PLAY_VARIABLES` |
 | `@johnmorrisdotca/kotoba/element` | `KotobaGame`, `defineGame`, host options and coverage keys<br>`KotobaGame`、`defineGame`、ホストの指定と対応するキー |
-| `@johnmorrisdotca/kotoba/element/define` | Registers the default tag; reexports the element entry<br>初期のタグを登録し、要素のエントリーを再エクスポートします |
+| `@johnmorrisdotca/kotoba/element/define` | Registers the default tag; reexports the element entry<br>既定のタグを登録し、要素のエントリーを再エクスポートします |
 | `@johnmorrisdotca/kotoba/load` | `loadWordList`, `WORD_LIST_NAMES`, `WORD_LIST_SIZES` |
 | `@johnmorrisdotca/kotoba/cli` | `runCli`, `cliLanguage` |
 | The lists<br>単語リスト | see [The lists](word-list-reference.md)<br>[単語リスト](word-list-reference.md)をご覧ください |

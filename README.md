@@ -81,13 +81,13 @@ npx @johnmorrisdotca/kotoba check crane
   Japanese, with lists already cleaned of names, brands, slurs and subtitle
   noise, the marking rule every such game shares, a word of the day, and a
   ready-made board if you want one.
-  <br>**単語ゲームを作る方：**英語、フランス語、ドイツ語、日本語の5文字ゲームを作れます。固有名詞、商標名、差別語、字幕のノイズを除いた単語リスト、この種のゲームに共通の判定ルール、今日の単語、必要なら完成済みの盤面があります。
+  <br>**単語ゲームを作る方**：英語、フランス語、ドイツ語、日本語の5文字ゲームを作れます。固有名詞、商標名、差別語、字幕のノイズを除いた単語リスト、この種のゲームに共通の判定ルール、今日の単語、必要なら完成済みの盤面があります。
 - **Anyone needing a sound list of common words** by length, with an easy tier
   inside the answers inside the words that may be guessed.
-  <br>長さ別の**よく使う単語のしっかりしたリストが必要な方。**やさしい単語は答えの中に、答えは推測に使える単語の中に含まれます。
+  <br>長さ別の**よく使う単語のしっかりしたリストが必要な方**。やさしい単語は答えの中に、答えは推測に使える単語の中に含まれます。
 - **Teachers and people who like to check**: the command line looks a word up,
   lists a list, marks a guess and gives the word of the day.
-  <br>**先生や、自分で確かめたい方。**コマンドラインで単語を調べ、リストを一覧し、推測を判定し、今日の単語を表示できます。
+  <br>**先生や、自分で確かめたい方**。コマンドラインで単語を調べ、リストを一覧し、推測を判定し、今日の単語を表示できます。
 
 ## Features / 特長
 
@@ -463,7 +463,7 @@ Every colour of the board is a CSS variable. The names, what each sets and their
 | Lengths of Japanese words<br>日本語の単語の長さ | 3, 4 or 5 kana<br>3、4、5かな | `KANA_SIZES` |
 | Guesses in a round<br>1回の推測の数 | 6 unless `rows` says<br>`rows` の指定がなければ6 | `WORD_GAME_ROWS` |
 | Days a daily word is dealt<br>今日の単語を配る日 | every calendar day from 0000-01-01 to 9999-12-31<br>0000-01-01 から 9999-12-31 までのすべての暦日 |  |
-| The word of a day and the list<br>日の単語とリスト | one pack the length of the list; a changed list is another pack<br>リストの長さの並びが1つ。リストが変われば並びも変わります |  |
+| The word of a day and the list<br>その日の単語とリスト | one pack the length of the list; a changed list is another pack<br>リストの単語を1つずつ並べた順番が1組。リストが変われば別の組になります |  |
 | The kana lists<br>かなのリスト | made again from JMdict every month<br>毎月 JMdict から作り直します |  |
 
 ## Accessibility / アクセシビリティ
@@ -483,19 +483,19 @@ Current browsers and Node 22 or later. The details are in [browser and runtime s
 
 The words are English, French, German and Japanese kana. **Japanese: included; not yet reviewed by a native reader. Corrections welcome.** French and German have not been reviewed either. See [languages](docs/guides/languages.md).
 
-単語は英語、フランス語、ドイツ語、日本語のかなです。**日本語は収録済みですが、母語話者の確認はまだです。直しの提案を歓迎します。**フランス語とドイツ語も未確認です。[言語](docs/guides/languages.md)をご覧ください。
+単語は英語、フランス語、ドイツ語、日本語のかなです。**日本語は収録済みですが、母語話者の確認はまだです。直しの提案を歓迎します**。フランス語とドイツ語も未確認です。[言語](docs/guides/languages.md)をご覧ください。
 
 ## Roadmap / 今後の予定
 
 - The game modes of Gomoji (head start, twins, four at once, backwards, the
   dodger) as rules here, beside the marking
-  <br>Gomoji の遊び方（ヘッドスタート、双子、同時に4つ、逆向き、逃げる単語）を、判定と並ぶルールとして追加します
+  <br>Gomoji の遊び方（先手、双子、四つ子、逆さ、逃げ）を、判定と並ぶルールとして追加します
 - More languages, each from a real dictionary of that language
   <br>言語を増やします。それぞれその言語の実際の辞書から作ります
 - A React hook for the board
   <br>盤面の React フック
 - The Pop list on the command line
-  <br>コマンドラインでのポップのリスト
+  <br>コマンドラインでのポップカルチャーのリスト
 
 ## Architecture / 構成
 
@@ -520,26 +520,26 @@ The code is MIT. The lists are data under their sources' terms, set out in full 
 
 - **English**: SCOWL 2020.12.07 (http://wordlist.aspell.net/), with selected
   guesses from the 2026.02.25 speller release, under their permissive notices.
-  <br>**英語：**SCOWL 2020.12.07（http://wordlist.aspell.net/）と、2026.02.25 の speller 版から選んだ推測語。緩やかな条件の表示に従います。
+  <br>**英語**：SCOWL 2020.12.07（http://wordlist.aspell.net/）と、2026.02.25 の speller 版から選んだ推測語。緩やかな条件の表示に従います。
 - **French**: Lexique 3.83, ranked by hermitdave's FrequencyWords, checked
   against Wiktionary: CC BY-SA 4.0.
-  <br>**フランス語：**Lexique 3.83 を hermitdave の FrequencyWords で順位付けし、Wiktionary と照合しています。CC BY-SA 4.0 です。
+  <br>**フランス語**：Lexique 3.83 を hermitdave の FrequencyWords で順位付けし、Wiktionary と照合しています。CC BY-SA 4.0 です。
 - **German**: LanguageTool's german-pos-dict, ranked the same way, checked
   against Wiktionary: CC BY-SA 4.0.
-  <br>**ドイツ語：**LanguageTool の german-pos-dict を同じように順位付けし、Wiktionary と照合しています。CC BY-SA 4.0 です。
+  <br>**ドイツ語**：LanguageTool の german-pos-dict を同じように順位付けし、Wiktionary と照合しています。CC BY-SA 4.0 です。
 - **Japanese**: JMdict, the property of the Electronic Dictionary Research and
   Development Group: CC BY-SA 4.0 and the Group's conditions. Refreshed from
   JMdict's newest release every month (`.github/workflows/jmdict-refresh.yml`).
-  <br>**日本語：**Electronic Dictionary Research and Development Group が権利を持つ JMdict です。CC BY-SA 4.0 と同グループの条件に従います。毎月 JMdict の最新版から更新します（`.github/workflows/jmdict-refresh.yml`）。
+  <br>**日本語**：Electronic Dictionary Research and Development Group が権利を持つ JMdict です。CC BY-SA 4.0 と同グループの条件に従います。毎月 JMdict の最新版から更新します（`.github/workflows/jmdict-refresh.yml`）。
 - **English meanings**: Open English WordNet (CC BY 4.0, the Open English WordNet team), derived from Princeton WordNet 3.1:
   the WordNet licence's notice and disclaimer are in [NOTICE.md](./NOTICE.md) and in each data file; Princeton's name is not
   used to promote this package.
-  <br>**英語の意味：**Princeton WordNet 3.1 に基づく Open English WordNet（CC BY 4.0、Open English WordNet チーム）です。WordNet ライセンスの表示と免責は [NOTICE.md](./NOTICE.md) と各データファイルにあります。Princeton の名前をこのパッケージの宣伝には使いません。
+  <br>**英語の意味**：Princeton WordNet 3.1 に基づく Open English WordNet（CC BY 4.0、Open English WordNet チーム）です。WordNet ライセンスの表示と免責は [NOTICE.md](./NOTICE.md) と各データファイルにあります。Princeton の名前をこのパッケージの宣伝には使いません。
 - **Japanese idioms, proverbs, compounds and shiritori words**: JMdict too, with the `elementary` flag
   from KANJIDIC2, the same Group's: CC BY-SA 4.0 and the Group's conditions, on
   the same monthly refresh. A page showing these words must say so on that screen;
   [NOTICE.md](./NOTICE.md) has wording to use.
-  <br>**日本語の慣用句、ことわざ、四字熟語、しりとりの単語：**これらも JMdict で、同グループの KANJIDIC2 の `elementary` の印を使います。CC BY-SA 4.0 と同グループの条件に従い、毎月更新します。これらの単語を表示するページは、その画面に表示が必要です。文例は [NOTICE.md](./NOTICE.md) にあります。
+  <br>**日本語の慣用句、ことわざ、四字熟語、しりとりの単語**：これらも JMdict のもので、`elementary` の印は同グループの KANJIDIC2 によるものです。CC BY-SA 4.0 と同グループの条件に従い、毎月更新します。これらの単語を表示するページは、その画面に出典の表示が必要です。文例は [NOTICE.md](./NOTICE.md) にあります。
 
 A word is a word only if a real dictionary of the language says so; a frequency
 count only ranks. The lists are made by the scripts in `scripts/`, never by hand.
@@ -554,7 +554,7 @@ Kotoba holds the dictionaries of Gomoji, the five-letter word puzzle of
 [itsutsu.com](https://itsutsu.com), in English, French, German, pop culture and
 kana. Using it somewhere? [Tell us](https://github.com/johnmorrisdotca/kotoba/issues/new?template=add-my-project.md).
 
-Kotoba は [itsutsu.com](https://itsutsu.com) の5文字の単語パズル Gomoji の、英語、フランス語、ドイツ語、ポップカルチャー、かなの辞書です。どこかで使っていれば、[教えてください](https://github.com/johnmorrisdotca/kotoba/issues/new?template=add-my-project.md)。
+Kotoba には、[itsutsu.com](https://itsutsu.com) の5文字の単語パズル Gomoji で使う辞書（英語、フランス語、ドイツ語、ポップカルチャー、かな）が入っています。どこかで使っていれば、[教えてください](https://github.com/johnmorrisdotca/kotoba/issues/new?template=add-my-project.md)。
 
 ### The family / ファミリー
 
