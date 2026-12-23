@@ -79,17 +79,26 @@ const INDEX_TEXTS = {
     name: NAMES.ja,
     what: "単語リストと単語ゲーム",
     description:
-      "英語、フランス語、ドイツ語、日本語のかなで、隠れた単語を6回で当てます。Kotobaパッケージの整えた辞書を使い、判定、ローマ字入力、得点があります。表示は英語と日本語です。無料のオープンソースです。",
+      "英語、フランス語、ドイツ語、日本語（かな）から選んで、隠された単語を6回までに当てます。Kotobaパッケージの、不要な語を取り除いた辞書を使います。判定、ローマ字入力、得点の機能があります。英語と日本語で使える、無料のオープンソースです。",
   },
 };
 const BUILDER_TEXTS = {
   en: { name: NAMES.en, what: "build a word game embed", description: "Choose a word list and daily play, preview a word game and copy its embed code." },
-  ja: { name: NAMES.ja, what: "単語ゲームの埋め込みを作る", description: "単語リストと「今日の単語」にするかを選び、単語ゲームを試して、埋め込みコードをコピーできます。" },
+  ja: { name: NAMES.ja, what: "単語ゲームの埋め込みを作る", description: "単語の一覧と、「今日の単語」で遊ぶかどうかを選び、単語ゲームを試して、埋め込みコードをコピーできます。" },
 };
+const WORDNET = "https://wordnet.princeton.edu/license-and-commercial-use";
 const credits = pageCreditsHtml(
   {
-    en: "Word lists from SCOWL, Lexique, LanguageTool, and JMdict and KANJIDIC2 (EDRDG, CC BY-SA 4.0); meanings from Open English WordNet (CC BY 4.0), XMLittré and OdeNet (CC BY-SA) and JMdict. Each keeps its source's terms.",
-    ja: "単語リストはSCOWL、Lexique、LanguageTool、JMdictとKANJIDIC2（EDRDG、CC BY-SA 4.0）から、語義はOpen English WordNet（CC BY 4.0）、XMLittréとOdeNet（CC BY-SA）、JMdictからのものです。それぞれ出典の条件に従います。",
+    en: [
+      "Word lists: English from SCOWL; French and German from Lexique and LanguageTool, ranked by hermitdave's FrequencyWords and checked against Wiktionary (CC BY-SA 4.0); Japanese from JMdict and KANJIDIC2 (EDRDG, CC BY-SA 4.0). Meanings from Open English WordNet (the Open English WordNet team, CC BY 4.0), derived from Princeton WordNet 3.1 (Copyright 2011 Princeton University; ",
+      { text: WORDNET, href: WORDNET },
+      "), and from XMLittré and OdeNet (CC BY-SA) and JMdict. Each keeps its source's terms.",
+    ],
+    ja: [
+      "単語リストの出典は、英語がSCOWL、フランス語とドイツ語がLexiqueとLanguageTool（hermitdaveのFrequencyWordsで順位を付け、Wiktionaryで確認、CC BY-SA 4.0）、日本語がJMdictとKANJIDIC2（EDRDG、CC BY-SA 4.0）です。意味はOpen English WordNet（Open English WordNetチーム、CC BY 4.0。Princeton WordNet 3.1をもとにしたもの。Copyright 2011 Princeton University、",
+      { text: WORDNET, href: WORDNET },
+      "）、XMLittréとOdeNet（CC BY-SA）、JMdictから取っています。それぞれ出典の条件に従います。",
+    ],
   },
   { href: NOTICE },
 );
@@ -232,8 +241,8 @@ writeFileSync(
     "<!--frame:credits-->",
     pageCreditsHtml(
       {
-        en: "Words: SCOWL, Lexique, LanguageTool, JMdict. Meanings: WordNet (CC BY 4.0), XMLittré, OdeNet (CC BY-SA), JMdict.",
-        ja: "単語：SCOWL、Lexique、LanguageTool、JMdict。語義：WordNet（CC BY 4.0）、XMLittré、OdeNet（CC BY-SA）、JMdict。",
+        en: "Words: SCOWL, Lexique, LanguageTool, JMdict (EDRDG, CC BY-SA 4.0). Meanings: Open English WordNet (CC BY 4.0), XMLittré, OdeNet (CC BY-SA), JMdict.",
+        ja: "単語：SCOWL、Lexique、LanguageTool、JMdict（EDRDG、CC BY-SA 4.0）。意味：Open English WordNet（CC BY 4.0）、XMLittré、OdeNet（CC BY-SA）、JMdict。",
       },
       { embed: true, href: NOTICE },
     ),

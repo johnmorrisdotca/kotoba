@@ -14,7 +14,7 @@ const $ = (id) => document.getElementById(id);
 const PAGE = {
   en: {
     pitch:
-      "Guess the hidden word in six tries, in English, French, German or Japanese kana. Each guess is marked: right place, elsewhere in the word, or not in it. The lists, the marking and the score are the Kotoba package's.",
+      "Guess a hidden word in six tries: a word game with its own dictionaries.",
     name: "Kotoba is 言葉, “words”.",
     nameLink: "About the name",
     pageDocs: "Docs",
@@ -92,7 +92,7 @@ const PAGE = {
   },
   ja: {
     pitch:
-      "隠された単語を6回までに当てます。英語、フランス語、ドイツ語、日本語（かな）から選べます。毎回、場所が合っているか、単語のほかの場所にあるか、含まれないかが示されます。単語リスト、判定、得点は Kotoba パッケージのものです。",
+      "隠された単語を6回までに当てる、独自の辞書を使った単語ゲームです。",
     name: "「Kotoba」は「言葉」です。",
     nameLink: "名前について（英語）",
     pageDocs: "ドキュメント",
