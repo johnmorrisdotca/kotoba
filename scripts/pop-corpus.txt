@@ -8,8 +8,8 @@
 # categories is kept under the FIRST, so the order of the sections is the order
 # of preference. Names are used as plain words, as a quiz would print them.
 #
-# Kept to what a child may meet (the owner, 2026-09-24: for members under thirteen,
-# always the stricter rule): nothing from a series rated for adults or older
+# The corpus follows one strict rule because children under thirteen play. It takes
+# nothing from a series rated for adults or older
 # teens (R, M, TV-14, TV-MA), no gambling, no alcohol, no word a playground
 # would snigger at or read as a slur, and nothing violent for its own sake.
 # Quality over count; it grows a category at a time.

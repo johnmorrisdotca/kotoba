@@ -13,11 +13,9 @@ const answersFor = (size: number, easy: boolean, lang: WordListLanguage): readon
 };
 
 /**
- * THE WORD LISTS ARE WORDS OF THEIR LANGUAGE. The owner, 2026-09-26, on a French
- * puzzle whose hidden word was RUDD: "Why is the French Word RUDD accepted???
- * what is wrong with our dictionary!?" — and "other languages might have this
- * same problem, which is not acceptable." The French and German lists were a
- * count of film subtitles, and dubbed dialogue is full of English names and
+ * THE WORD LISTS ARE WORDS OF THEIR LANGUAGE. RUDD once appeared as a French
+ * answer because the French and German lists came from film subtitle counts,
+ * and dubbed dialogue is full of English names and
  * words. Real dictionaries decide what is a word now
  * (`scripts/word-lists-fr-de.ts`); this holds the words that got through
  * before, so a rebuild from a looser source fails here rather than on a
@@ -139,9 +137,9 @@ const EVERYDAY: Record<"fr" | "de", readonly string[]> = {
 };
 
 /**
- * GOMOJI 6 (the owner, 2026-09-26: "Introduce Gomoji 6… I hope we have enough
- * words for 10 years if possible"). Six letters bring words four and five
- * never met, so each list was read for vulgarity, slurs, drugs and insults
+ * GOMOJI 6 aims for enough words for 10 years.
+ * Six letters bring words four and five never met, so each list was read for
+ * vulgarity, slurs, drugs and insults
  * and the ones found were added to its script's lists: these may be guessed
  * and are never hidden, as the shorter lengths' are.
  */
