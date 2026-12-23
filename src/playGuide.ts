@@ -34,6 +34,7 @@ export const KOTOBA_GUIDE_CSS = [
   ".kt-guide-keys .kt-key { flex: none; display: grid; place-items: center; width: 48px; height: 48px; max-width: none; }",
   ".kt-guide-done { display: block; width: 100%; min-height: 48px; margin-top: 18px; border: 0; border-radius: 10px; background: var(--kt-cell-ink); color: var(--kt-cell); font: inherit; font-weight: 700; cursor: pointer; }",
   ".kt-guide button:focus-visible, .kt-guide-open:focus-visible { outline: 3px solid var(--kt-typed); outline-offset: 2px; }",
+  ".kt-guide-open, .kt-guide button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }",
 ].join("\n");
 
 type Say = (key: keyof KotobaStrings) => string;
