@@ -2,6 +2,7 @@
 // from the family's shared header and footer (scripts/family-template.mjs, which every package shares unchanged)
 // and this package's own body, the two stylesheets, and the compiled library.
 import { appendFileSync, cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { pageCreditsHtml, pageHeaderHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { build } from "esbuild";
 
 import { apiBody } from "./api.ts";
@@ -64,6 +65,37 @@ ${body}
 </html>
 `;
 
+// What each page says it is (kazoku-ui's page-frame): the header line, the title and the description are these same words.
+const NOTICE = "https://github.com/johnmorrisdotca/kotoba/blob/main/NOTICE.md";
+const NAMES = { en: "Kotoba 言葉", ja: "言葉 Kotoba" };
+const INDEX_TEXTS = {
+  en: {
+    name: NAMES.en,
+    what: "word lists and word games",
+    description:
+      "Guess the hidden word in six tries in English, French, German or Japanese kana, on the cleaned dictionaries of the Kotoba package, with its marking, romaji input and score. In English and Japanese. Free and open source.",
+  },
+  ja: {
+    name: NAMES.ja,
+    what: "単語リストと単語ゲーム",
+    description:
+      "英語、フランス語、ドイツ語、日本語のかなで、隠れた単語を6回で当てます。Kotobaパッケージの整えた辞書を使い、判定、ローマ字入力、得点があります。表示は英語と日本語です。無料のオープンソースです。",
+  },
+};
+const BUILDER_TEXTS = {
+  en: { name: NAMES.en, what: "build a word game embed", description: "Choose a word list and daily play, preview a word game and copy its embed code." },
+  ja: { name: NAMES.ja, what: "単語ゲームの埋め込みを作る", description: "単語リストと「今日の単語」にするかを選び、単語ゲームを試して、埋め込みコードをコピーできます。" },
+};
+const credits = pageCreditsHtml(
+  {
+    en: "Word lists from SCOWL, Lexique, LanguageTool, and JMdict and KANJIDIC2 (EDRDG, CC BY-SA 4.0); meanings from Open English WordNet (CC BY 4.0), XMLittré and OdeNet (CC BY-SA) and JMdict. Each keeps its source's terms.",
+    ja: "単語リストはSCOWL、Lexique、LanguageTool、JMdictとKANJIDIC2（EDRDG、CC BY-SA 4.0）から、語義はOpen English WordNet（CC BY 4.0）、XMLittréとOdeNet（CC BY-SA）、JMdictからのものです。それぞれ出典の条件に従います。",
+  },
+  { href: NOTICE },
+);
+const framed = (html: string, texts: typeof INDEX_TEXTS) =>
+  html.replace("<!--frame:header-->", pageHeaderHtml(texts, { meta: true })).replace("<!--frame:credits-->", credits);
+
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
 for (const file of [
@@ -93,9 +125,8 @@ cpSync(`${jisho}/data/words`, "site/jisho/data/words", {
 const pageParts: Record<string, string> = {
   head: familyHead({
     id,
-    title: "Kotoba 言葉 — Word lists and word-game rules",
-    description:
-      "Guess the hidden word in six tries in English, French, German or Japanese kana, on the cleaned dictionaries of the Kotoba package, with its marking, romaji input and score. In English and Japanese. Free and open source.",
+    title: pageTitle(INDEX_TEXTS.en),
+    description: INDEX_TEXTS.en.description,
     ogTitle: "Kotoba 言葉 — Word lists and word-game rules",
     ogDescription: "Guess the hidden word in English, French, German or Japanese kana, on the Kotoba word lists.",
   }),
@@ -114,13 +145,16 @@ const pageParts: Record<string, string> = {
 };
 writeFileSync(
   "site/index.html",
-  readFileSync("demo/index.html", "utf8").replace(/<!-- family:([A-Za-z]+) -->/g, (_match, key) => pageParts[key]),
+  framed(
+    readFileSync("demo/index.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key) => pageParts[key]),
+    INDEX_TEXTS,
+  ),
 );
 // The family header's language picker and theme switch, as one small module for every page of the site (the demo, the builder, the API reference and the docs).
 await build({
   stdin: {
     contents:
-      'import "@johnmorrisdotca/kazoku-ui/language-picker/define";\nimport "@johnmorrisdotca/kazoku-ui/theme-switch/define";\nimport "@johnmorrisdotca/kazoku-ui/menu/define";\n',
+      'import "@johnmorrisdotca/kazoku-ui/language-picker/define";\nimport "@johnmorrisdotca/kazoku-ui/theme-switch/define";\nimport "@johnmorrisdotca/kazoku-ui/menu/define";\nimport "@johnmorrisdotca/kazoku-ui/page-frame/define";\n',
     resolveDir: process.cwd(),
   },
   outfile: "site/kazoku-parts.js",
@@ -171,15 +205,10 @@ writeFileSync(
   `export const FAMILY_EMBED_BUILDER_WORDS = ${JSON.stringify(FAMILY_EMBED_BUILDER_WORDS)};\nexport ${familyEmbedBuilder.toString()};\n`,
 );
 const builderParts: Record<string, string> = {
-  builderHead: familyHead({
-    id,
-    title: "Kotoba · build a word game embed",
-    description: "Choose a word list and daily play, preview a word game and copy its embed code.",
-  }),
+  head: familyHead({ id, title: pageTitle(BUILDER_TEXTS.en), description: BUILDER_TEXTS.en.description }),
   builderHeader: familyHeader({
     id,
     links: [
-      { href: "./", say: "toGallery" },
       { href: "docs/index.html", say: "pageDocs" },
       { href: "api.html", say: "pageApi" },
     ],
@@ -190,7 +219,32 @@ const builderParts: Record<string, string> = {
 };
 writeFileSync(
   "site/builder.html",
-  readFileSync("demo/builder.html", "utf8").replace(/<!-- family:([A-Za-z]+) -->/g, (_match, key) => builderParts[key]),
+  framed(
+    readFileSync("demo/builder.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key) => builderParts[key]),
+    BUILDER_TEXTS,
+  ),
 );
 cpSync("demo/embed", "site/embed", { recursive: true });
+// The embed page's small credit line, and the module that draws it.
+writeFileSync(
+  "site/embed/index.html",
+  readFileSync("demo/embed/index.html", "utf8").replace(
+    "<!--frame:credits-->",
+    pageCreditsHtml(
+      {
+        en: "Words: SCOWL, Lexique, LanguageTool, JMdict. Meanings: WordNet (CC BY 4.0), XMLittré, OdeNet (CC BY-SA), JMdict.",
+        ja: "単語：SCOWL、Lexique、LanguageTool、JMdict。語義：WordNet（CC BY 4.0）、XMLittré、OdeNet（CC BY-SA）、JMdict。",
+      },
+      { embed: true, href: NOTICE },
+    ),
+  ),
+);
+await build({
+  stdin: { contents: 'import "@johnmorrisdotca/kazoku-ui/page-frame/define";\n', resolveDir: process.cwd() },
+  outfile: "site/kazoku-page-frame.js",
+  bundle: true,
+  format: "esm",
+  minify: true,
+  logLevel: "silent",
+});
 for (const file of ["builder.js", "builder.css"]) cpSync(`demo/${file}`, `site/${file}`);

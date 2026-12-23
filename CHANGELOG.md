@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The demo and the builder say at the top what the page is, with a way home, and credit their data above the footer; the embed page shows a small credit line. / デモと埋め込み作成ページの上部にページの内容とホームへのリンクを、フッターの上にデータの出典を表示します。埋め込みページには小さな出典の行を表示します。
+
 ## [1.15.1] - 2026-12-23
 
 ### Fixed

@@ -29,7 +29,6 @@ const PAGE = {
     pageDaily: "Today's word",
     pageNew: "New word",
     pageCredits: "Where the words come from",
-    pageLicences: "Dictionary sources and licences",
     creditFrench:
       "French words come from Lexique. The definitions shown here are selected extracts from Émile Littré's dictionary via François Gannaz's XMLittré (CC BY-SA 3.0).",
     creditGerman:
@@ -108,7 +107,6 @@ const PAGE = {
     pageDaily: "今日の単語",
     pageNew: "新しい単語",
     pageCredits: "単語の出どころ",
-    pageLicences: "辞書の出典とライセンス",
     creditFrench:
       "フランス語の単語は Lexique に基づきます。語義は、Émile Littré の辞典を François Gannaz が電子化した XMLittré（CC BY-SA 3.0）から抜粋しています。",
     creditGerman:
