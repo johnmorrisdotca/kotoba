@@ -194,7 +194,7 @@ writeFileSync(
         id: "kotoba",
         words: {
           en: words("Every export of every entry point, each word list included, with its signature and its doc comment. Made from the source when the site is built, so it cannot fall behind the code.", "The game", "Kotoba is 言葉, “words”.", "About the name", "Open source under the MIT licence."),
-          ja: words("すべてのエントリポイントのすべてのエクスポートを、単語リストも含めて、シグネチャとドキュメントコメントつきで載せています。サイトをビルドするときにソースから作るので、コードとずれません。", "ゲーム", "「Kotoba」は「言葉」です。", "名前について（英語）", "MITライセンスのオープンソースです。"),
+          ja: words("すべてのエントリポイントのすべてのエクスポートを、単語リストも含めて、シグネチャとドキュメントコメントつきで載せています。サイトをビルドするときにソースから作るので、コードとずれません。", "ゲーム", "「Kotoba」は「言葉」です。", "名前について", "MITライセンスのオープンソースです。"),
         },
       });
     </script>`,

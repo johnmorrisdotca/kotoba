@@ -92,7 +92,7 @@ const PAGE = {
   ja: {
     pitch: "隠された単語を6回までに当てる、独自の辞書を使った単語ゲームです。",
     name: "「Kotoba」は「言葉」です。",
-    nameLink: "名前について（英語）",
+    nameLink: "名前について",
     pageDocs: "ドキュメント",
     pageApi: "API",
     pageBack: "ゲーム",
