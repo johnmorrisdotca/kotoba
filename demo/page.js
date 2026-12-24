@@ -13,8 +13,7 @@ const $ = (id) => document.getElementById(id);
 // The page's own words, beside the game's (KOTOBA_STRINGS). The Japanese has not yet been read by a native reader: the page says so in Japanese only.
 const PAGE = {
   en: {
-    pitch:
-      "Guess the hidden word in six tries, in English, French, German or Japanese kana. Each guess is marked: right place, elsewhere in the word, or not in it. The lists, the marking and the score are the Kotoba package's.",
+    pitch: "Guess a hidden word in six tries: a word game with its own dictionaries.",
     name: "Kotoba is 言葉, “words”.",
     nameLink: "About the name",
     pageDocs: "Docs",
@@ -29,7 +28,6 @@ const PAGE = {
     pageDaily: "Today's word",
     pageNew: "New word",
     pageCredits: "Where the words come from",
-    pageLicences: "Dictionary sources and licences",
     creditFrench:
       "French words come from Lexique. The definitions shown here are selected extracts from Émile Littré's dictionary via François Gannaz's XMLittré (CC BY-SA 3.0).",
     creditGerman:
@@ -92,8 +90,7 @@ const PAGE = {
       "Words from JMdict ({release}), the property of the Electronic Dictionary Research and Development Group, used under the Group's licence (CC BY-SA 4.0).",
   },
   ja: {
-    pitch:
-      "隠された単語を6回までに当てます。英語、フランス語、ドイツ語、日本語（かな）から選べます。毎回、場所が合っているか、単語のほかの場所にあるか、含まれないかが示されます。単語リスト、判定、得点は Kotoba パッケージのものです。",
+    pitch: "隠された単語を6回までに当てる、独自の辞書を使った単語ゲームです。",
     name: "「Kotoba」は「言葉」です。",
     nameLink: "名前について（英語）",
     pageDocs: "ドキュメント",
@@ -108,7 +105,6 @@ const PAGE = {
     pageDaily: "今日の単語",
     pageNew: "新しい単語",
     pageCredits: "単語の出どころ",
-    pageLicences: "辞書の出典とライセンス",
     creditFrench:
       "フランス語の単語は Lexique に基づきます。語義は、Émile Littré の辞典を François Gannaz が電子化した XMLittré（CC BY-SA 3.0）から抜粋しています。",
     creditGerman:
