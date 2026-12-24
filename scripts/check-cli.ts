@@ -3,7 +3,7 @@
 // command line are tested as plain data in src/cli.test.ts; this is the part
 // only a real process can show: the exit code, the two streams, standard
 // input, the environment.
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import process from "node:process";
@@ -90,6 +90,23 @@ check(
   { code: 0, out: /^Usage: kotoba/ },
   { env: { LANG: "ja_JP.UTF-8" } },
 );
+
+// A reader that has had enough closes the pipe while there is still much to write, as `head -1` does.
+// Which error that gives is a matter of timing, so one run would not show them all.
+const cut = () =>
+  new Promise<boolean>((done) => {
+    const child = spawn(process.execPath, [bin, "list", "--tier", "allowed", "--size", "6"], { env: bare });
+    let err = "";
+    child.stderr.on("data", (chunk) => (err += chunk));
+    child.stdout.once("data", () => child.stdout.destroy());
+    child.on("close", (code) => done(code === 0 && err === ""));
+  });
+let quiet = true;
+for (let round = 0; round < 10; round += 1) {
+  quiet = (await Promise.all([cut(), cut(), cut(), cut()])).every(Boolean) && quiet;
+}
+if (!quiet) failed += 1;
+console.log(`${quiet ? "ok  " : "FAIL"} a closed pipe ends the run quietly, 40 times`);
 
 if (failed > 0) {
   console.log(`${failed} failed`);
