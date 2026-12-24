@@ -199,3 +199,10 @@ describe("a round of kana", () => {
     expect(done.game.guesses).toEqual(["かばん"]);
   });
 });
+
+it("keeps no unseen romaji once the last place is filled", () => {
+  let game = startWordGame("ja", 3, "がっこ");
+  for (const key of "gakkk") game = typeWordGame(game, key, 0);
+  expect([game.typed, game.pending]).toEqual([["が", "っ", "っ"], ""]);
+  expect(eraseWordGame(game).typed).toEqual(["が", "っ"]);
+});

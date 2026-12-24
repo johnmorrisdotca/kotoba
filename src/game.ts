@@ -226,12 +226,9 @@ export function typeWordGame(game: WordGame, key: string, now = Date.now()): Wor
   if (isKanaGame(game)) {
     if (game.typed.length >= game.size) return game;
     const read = readRomaji(game.pending + key);
-    return {
-      ...game,
-      startedAt: started,
-      typed: [...game.typed, ...read.kana].slice(0, game.size),
-      pending: read.rest,
-    };
+    const typed = [...game.typed, ...read.kana].slice(0, game.size);
+    // With the last place filled there is nowhere to show what is left over, and Delete would take it first.
+    return { ...game, startedAt: started, typed, pending: typed.length < game.size ? read.rest : "" };
   }
   return game.typed.length < game.size ? { ...game, startedAt: started, typed: [...game.typed, key] } : game;
 }
