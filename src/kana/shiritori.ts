@@ -98,7 +98,8 @@ const isPlain = (kana: string) => kana in VOWEL_OF || kana === CHAIN_ENDS;
  */
 export function normalizeShiritoriReading(reading: string): string {
   let out = "";
-  for (const character of reading.normalize("NFC").trim()) {
+  // Only the two combining voicing marks can leave a kana in pieces, so a reading without them is taken as it is.
+  for (const character of (/[\u3099\u309a]/.test(reading) ? reading.normalize("NFC") : reading).trim()) {
     const code = character.codePointAt(0) ?? 0;
     const kana =
       code >= KATAKANA_START && code <= KATAKANA_END ? String.fromCodePoint(code - KATAKANA_TO_HIRAGANA) : character;
