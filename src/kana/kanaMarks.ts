@@ -6,6 +6,8 @@
  *    っ for つ) or the wrong mark (↑, ば for は) — not found until plain green;
  *  - orange: the kana is in the word elsewhere, an arrow likewise when its size
  *    or mark differs;
+ *  - either arrow is left out where the word has that kana, just as typed,
+ *    in a place no green or other kana of the guess has matched;
  *  - yellow: the word's kana in this place is not this one but is of its
  *    family, the same consonant row of the gojūon (か行, and が with it);
  *  - grey: none of those.
