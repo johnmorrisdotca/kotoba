@@ -234,7 +234,10 @@ async function deal(fresh) {
   if (fresh || state.seed === null) state.seed = drawSeed();
   writeAddress();
   draw();
-  const list = await loadWordList(state.words, state.size);
+  const { words, size } = state;
+  const list = await loadWordList(words, size);
+  // A list asked for earlier can arrive after the one chosen since: its counts are not the ones on the table.
+  if (words !== state.words || size !== state.size) return;
   counts = { easy: list.easy.length, answers: list.answers.length, allowed: list.allowed.size };
   release = list.release ?? "";
   await play.newGame({ words: state.words, size: state.size, easy: state.easy, seed: state.seed, daily: state.daily });

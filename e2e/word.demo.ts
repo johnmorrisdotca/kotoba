@@ -199,6 +199,28 @@ test("the length changes the board: four and six letters", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 });
 
+test("a list that arrives late does not put its counts under the list chosen since", async ({ page }) => {
+  const errors = await open(page);
+  let letGo!: () => void;
+  const held = new Promise<void>((done) => (letGo = done));
+  await page.route(/words-fr\.data/, async (route) => {
+    await held;
+    await route.continue();
+  });
+  const counts = page.locator("#counts");
+  const english = await counts.textContent();
+  await tap(page, '#languages [data-lang-id="fr"]');
+  await tap(page, '#languages [data-lang-id="de"]');
+  await expect(counts).not.toHaveText(english!);
+  const german = await counts.textContent();
+  const late = page.waitForResponse(/words-fr\.data/);
+  letGo();
+  await (await late).finished();
+  await page.waitForTimeout(500);
+  await expect(counts).toHaveText(german!);
+  await sound(page, errors);
+});
+
 test("kana: romaji becomes kana as it is typed, small and marked forms are keys, and the word can be won", async ({
   page,
 }) => {
