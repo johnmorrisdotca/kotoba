@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { checkText, isClean } from "./childrenFilter.ts";
+import { JA_WORDS_3 } from "./lists/kana-3.data.ts";
+import { JA_WORDS_4 } from "./lists/kana-4.data.ts";
+import { EN_WORDS } from "./lists/words-en.data.ts";
+import { readWordLists, unpack } from "./lists.ts";
 
 const good = [
   "Grandma",
@@ -259,4 +263,40 @@ it("reads long text in time that grows with its length, when the host allows lon
   expect(checkText("a*".repeat(50_000), { maxLength: 100_000, lang: "en" })).toEqual({ ok: true });
   expect(checkText("kid@example.co.uk", { maxLength: 100 })).toEqual({ ok: false, reason: "personal" });
   expect(checkText("Sam <<b>", { maxLength: 100 })).toEqual({ ok: false, reason: "shape" });
+});
+
+it("reads kana typed one at a time, and a sign standing in for a letter", () => {
+  for (const text of ["う ん こ", "ち ん こ", "う・ん・こ", "う　ん　こ", "@ss", "a$$", "my @ss!", "a$$es"])
+    expect(checkText(text, { mode: "text" }), text).toMatchObject({ ok: false, reason: "blocked" });
+  for (const text of ["Penistone", "Dyke", "Dick Van Dyke", "a $5 pass", "ask @Sam"])
+    expect(checkText(text, { mode: "text" }), text).toEqual({ ok: true });
+});
+
+it("passes ordinary words and sentences, spaced out or not", () => {
+  const kana = [...unpack(JA_WORDS_3, 3).easy, ...unpack(JA_WORDS_4, 4).easy].slice(0, 1500);
+  const english = readWordLists(EN_WORDS, 5)!
+    .easy.slice(0, 600)
+    .filter((word) => isClean(word));
+  const texts = [
+    ...kana.map((word) => [...word].join(" ")),
+    ...kana.map((word, at) => `わたし の ${word} は ${kana[(at + 7) % kana.length]} です`),
+    ...english.map((word, at) => `I saw a ${word} by the ${english[(at + 11) % english.length]} today.`),
+  ];
+  expect(texts.length).toBeGreaterThan(1000);
+  expect(texts.filter((text) => !checkText(text, { mode: "text", maxLength: 80 }).ok)).toEqual([]);
+});
+
+it("takes about four times as long for four times as many unclosed angle brackets, not sixteen", () => {
+  const time = (count: number) => {
+    const text = "a<".repeat(count);
+    let best = Number.POSITIVE_INFINITY;
+    for (let turn = 0; turn < 3; turn++) {
+      const from = performance.now();
+      checkText(text, { lang: "en", maxLength: 1_000_000 });
+      best = Math.min(best, performance.now() - from);
+    }
+    return best;
+  };
+  time(10_000);
+  expect(time(40_000) / time(10_000)).toBeLessThan(9);
 });

@@ -41,7 +41,7 @@ const personal = (text: string) =>
     text.normalize("NFKC"),
   );
 /** These exceptions let a child's own name or a name from a story (Puss in Boots) pass. Insults such as "dickhead" stay barred. */
-const NAMES = new Set(["dick", "puss"]);
+const NAMES = new Set(["dick", "puss", "dyke", "penistone"]);
 
 /** Names that are also slang for a body part: they pass alone ("Dick Smith"), never beside a word that makes the joke ("Big Dick"). */
 const NAME_WORDS = new Set([
@@ -148,6 +148,15 @@ function blocked(text: string, language: Exclude<Language, "all">): string | und
   if (language === "ja") {
     const whole = kana(text);
     const tokens = text.split(/[\s　・･.,、。_~〜]+/u).map(kana);
+    // Kana typed one at a time ("う ん こ") are also read as one word.
+    let run = "";
+    for (const part of [...tokens, ""]) {
+      if (/^[ァ-ヶ]$/.test(part)) run += part;
+      else {
+        if (run.length > 1) tokens.push(run);
+        run = "";
+      }
+    }
     return prepared.ja.find(({ form }) => ([...form].length > 3 ? whole.includes(form) : tokens.includes(form)))?.word;
   }
   const raw = latin(text);
@@ -158,6 +167,8 @@ function blocked(text: string, language: Exclude<Language, "all">): string | und
   const compact = words.join("");
   const stretched = words.map((part) => part.replace(/(.)\1+/g, "$1"));
   if (language === "en") {
+    // "@ss" and "a$$": with a sign standing in for a letter it is not the donkey.
+    if (text.split(/\s+/).some((part) => /[@$]/.test(part) && /^[a@][s$]{2}(es)?[.!?,]*$/i.test(part))) return "ass";
     // Letters typed one at a time ("d i c k", "D.i.c.k") are read as one word.
     const tokens: string[] = [];
     let run = "";
@@ -228,7 +239,9 @@ function blocked(text: string, language: Exclude<Language, "all">): string | und
       form.length >= 5 &&
       words.some(
         (part) =>
-          part !== form && (part.startsWith(form) || part.endsWith(form) || (form.length >= 7 && part.includes(form))),
+          part !== form &&
+          !NAMES.has(part) &&
+          (part.startsWith(form) || part.endsWith(form) || (form.length >= 7 && part.includes(form))),
       ) &&
       !NAMES.has(form.replace(/s$/, "")) &&
       !(form === "rapist" && words.includes("therapist"))
