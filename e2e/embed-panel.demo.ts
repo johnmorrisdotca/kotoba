@@ -83,7 +83,6 @@ test("the code follows the game on the table", async ({ page }) => {
 
 test("the panel and its words follow the page's language", async ({ page }) => {
   await open(page);
-  await page.locator('kazoku-menu.fam-menu button.opener[aria-controls="panel"]').click();
   await page.locator("kazoku-language-picker .opener").click();
   await page.locator('kazoku-language-picker [data-v="ja"]').click();
   await expect(page.locator('[data-testid="embed-easy"]')).toHaveText("やさしい単語");
