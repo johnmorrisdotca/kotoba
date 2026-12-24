@@ -183,18 +183,33 @@ export function markKanaGuess(guess: readonly string[], word: readonly string[])
   });
 
   /* Orange from what green left, left to right; then yellow for this place's family; then grey. */
+  const near: number[] = [];
+  const spare = word.map((kana, at) => (used[at] ? null : kana));
   guess.forEach((kana, at) => {
     if (out[at] !== null) return;
     const elsewhere = word.findIndex((other, where) => !used[where] && kanaBase(other) === kanaBase(kana));
     if (elsewhere !== -1) {
       used[elsewhere] = true;
-      out[at] = { mark: "near", ...(kana === word[elsewhere] ? plain : arrows(kana, word[elsewhere]!)) };
+      near.push(at);
+      out[at] = { mark: "near", ...plain };
       return;
     }
     const family = kanaFamily(kana);
     const here = word[at] === undefined ? null : kanaFamily(word[at]!);
     out[at] = { mark: family !== null && family === here ? "kin" : "miss", ...plain };
   });
+
+  /* An arrow only where the word has no such kana left just as typed, so those typed exactly are matched first. */
+  const unmatched = near.filter((at) => {
+    const same = spare.indexOf(guess[at]!);
+    if (same !== -1) spare[same] = null;
+    return same === -1;
+  });
+  for (const at of unmatched) {
+    const other = spare.findIndex((each) => each !== null && kanaBase(each) === kanaBase(guess[at]!));
+    Object.assign(out[at]!, arrows(guess[at]!, spare[other]!));
+    spare[other] = null;
+  }
   return out as KanaMarked[];
 }
 

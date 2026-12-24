@@ -111,3 +111,10 @@ describe("the 小 and ゛゜ keys", () => {
     expect(cycleMark("っ")).toBe("っ");
   });
 });
+
+it("puts no arrow on an orange kana the word holds just as typed", () => {
+  const flags = (guess: string, word: string) => markKanaGuess(kana(guess), kana(word)).map((one) => one.wrongMark);
+  expect(flags("んらは", "ばはん")).toEqual([false, false, false]);
+  // With two of them guessed, the one typed exactly takes the exact kana, and the other keeps its arrow.
+  expect(flags("ばはんんん", "んんんはぱ")).toEqual([true, false, false, false, false]);
+});
