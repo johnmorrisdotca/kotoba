@@ -68,6 +68,8 @@ export class KotobaGame extends ElementBase {
   #key = "";
   #revision = 0;
   #connected = false;
+  /** The date of the round on the table when it was asked for as "today", else null. */
+  #dealtToday: string | null = null;
   #options: KotobaElementOptions = {};
   #widthBefore: string | null = null;
   #widthOwned = false;
@@ -111,7 +113,9 @@ export class KotobaGame extends ElementBase {
     this.#mount = null;
     this.#key = "";
   }
-  attributeChangedCallback(): void {
+  attributeChangedCallback(name: string): void {
+    // Asking for "today" again on a later date asks for that date's word.
+    if (name === "daily" && this.#dealtToday !== null && this.#dealtToday !== embedDay("today")) this.#key = "";
     if (this.#connected) this.#refresh();
   }
   /** The current structured round, including its hidden word; keep it within trusted host code. */
@@ -334,6 +338,7 @@ export class KotobaGame extends ElementBase {
       });
       this.#mount = mounted;
       this.#key = key;
+      this.#dealtToday = today ? day : null;
       void mounted.ready
         .then(() => {
           if (this.isConnected && revision === this.#revision)

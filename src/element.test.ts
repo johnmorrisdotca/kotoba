@@ -205,3 +205,29 @@ it("stays hidden when the page hides it", async () => {
   await element.player?.ready;
   expect(getComputedStyle(element).display).toBe("none");
 });
+
+it('deals the new date\'s word when "today" is asked for again after midnight', async () => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  defineGame();
+  for (const again of [
+    (element: KotobaGame) => element.setAttribute("daily", "today"),
+    (element: KotobaGame) => {
+      element.daily = "today";
+    },
+  ]) {
+    vi.setSystemTime(new Date("2026-10-09T23:59:00Z"));
+    const element = document.createElement("kotoba-game") as KotobaGame;
+    element.options = { load: async () => english };
+    element.daily = "today";
+    document.body.append(element);
+    await element.player?.ready;
+    const player = element.player;
+    again(element);
+    expect(element.player).toBe(player);
+    vi.setSystemTime(new Date("2026-10-10T00:01:00Z"));
+    again(element);
+    expect(element.player).not.toBe(player);
+    element.remove();
+  }
+  vi.useRealTimers();
+});
