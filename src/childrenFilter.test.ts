@@ -300,3 +300,77 @@ it("takes about four times as long for four times as many unclosed angle bracket
   time(10_000);
   expect(time(40_000) / time(10_000)).toBeLessThan(9);
 });
+
+it("lets everyday words pass that only another language bars, when every language is checked", () => {
+  const ordinary = [
+    "Deep Space",
+    "After School",
+    "Pine Tree",
+    "pines",
+    "Morning Mist",
+    "puff",
+    "fodder",
+    "bitte",
+    "bosse",
+    "böse",
+    "quer",
+  ];
+  for (const text of ordinary) expect(checkText(text), text).toEqual({ ok: true });
+  for (const lang of ["de", "fr", "en"] as const) expect(checkText("Deep Space", { lang }), lang).toEqual({ ok: true });
+});
+
+it("still refuses those words for their own language, and the words they look like", () => {
+  const own = {
+    de: ["after", "After School", "aft3r", "a f t e r", "mist", "puff"],
+    fr: ["pine", "pines", "p1ne", "p i n e", "bitte"],
+  };
+  for (const [lang, texts] of Object.entries(own))
+    for (const text of texts) expect(checkText(text, { lang: lang as "de" }).ok, `${lang} ${text}`).toBe(false);
+  for (const text of [
+    "Depp",
+    "depp",
+    "deppp",
+    "D3pp",
+    "d e p p",
+    "foder",
+    "f o d e r",
+    "bite",
+    "b1te",
+    "b i t e",
+    "bites",
+    "booze",
+    "queer",
+  ])
+    expect(checkText(text).ok, text).toBe(false);
+});
+
+it("finds a short rude word in the names a child builds from it, and leaves the words that only hold it", () => {
+  const built = [
+    "うんこマン",
+    "ウンコまん",
+    "うんこまん",
+    "ウンコマン",
+    "はうんこ",
+    "いぬのうんこ",
+    "くそちゃん",
+    "ちんこくん",
+    "まんこさん",
+    "ちんちん",
+    "太郎 の うんこマン",
+  ];
+  for (const text of built) expect(checkText(text), text).toMatchObject({ ok: false, reason: "blocked" });
+  const ordinary = [
+    "うんこう",
+    "バスうんこう",
+    "バスうんこうじょうほう",
+    "ちんこん",
+    "まんこう",
+    "かんこう",
+    "ちんちんでんしゃ",
+    "やくそく",
+    "じゅうまんこ",
+    "パリへいくそうです",
+    "くそう",
+  ];
+  for (const text of ordinary) expect(checkText(text, { mode: "text" }), text).toEqual({ ok: true });
+});

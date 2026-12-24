@@ -6,8 +6,8 @@
       "gzip": 18328
     },
     "./children-filter": {
-      "minified": 11268,
-      "gzip": 5169
+      "minified": 12037,
+      "gzip": 5484
     },
     "./words-en": {
       "minified": 186997,
@@ -100,8 +100,8 @@
       }
     },
     "./play": {
-      "minified": 64998,
-      "gzip": 21104,
+      "minified": 65001,
+      "gzip": 21108,
       "chunks": {
         "count": 6,
         "minified": 894447,
@@ -110,8 +110,8 @@
       }
     },
     "./element": {
-      "minified": 72366,
-      "gzip": 23482,
+      "minified": 72369,
+      "gzip": 23487,
       "chunks": {
         "count": 7,
         "minified": 895270,
@@ -120,8 +120,8 @@
       }
     },
     "./element/define": {
-      "minified": 72371,
-      "gzip": 23485,
+      "minified": 72374,
+      "gzip": 23489,
       "chunks": {
         "count": 7,
         "minified": 895270,

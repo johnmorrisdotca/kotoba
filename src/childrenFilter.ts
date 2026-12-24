@@ -43,6 +43,11 @@ const personal = (text: string) =>
 /** These exceptions let a child's own name or a name from a story (Puss in Boots) pass. Insults such as "dickhead" stay barred. */
 const NAMES = new Set(["dick", "puss", "dyke", "penistone"]);
 
+/** Everyday words that match a listed one only once a doubled letter is read once ("deep" is not "Depp"). */
+const LOOKALIKES = ["deep", "fodder"];
+/** Everyday words of one language that only another language bars. They pass when every language is checked. */
+const ELSEWHERE = ["after", "pine", "pines", "mist", "puff", "bitte", "bosse", "bose", "quer"];
+
 /** Names that are also slang for a body part: they pass alone ("Dick Smith"), never beside a word that makes the joke ("Big Dick"). */
 const NAME_WORDS = new Set([
   "dick",
@@ -124,6 +129,24 @@ const prepared = Object.fromEntries(
 ) as Record<Exclude<Language, "all">, { word: string; form: string }[]>;
 
 /**
+ * Short rude words a child builds names from. Each is also found before a name ending ("うんこまん"), after の or は
+ * ("いぬのうんこ") and beside the other kana ("うんこマン"), never just inside a longer run ("うんこう" is a train running).
+ */
+const RUDE = ["うんこ", "ちんこ", "ちんぽ", "まんこ", "くそ", "ちんちん"].map((word) => {
+  const other = kana(word);
+  const either = `(?:${word}|${other})`;
+  const hira = "[ぁ-ゖ]";
+  const kata = "[ァ-ヺー]";
+  const forms = [
+    `^${either}(?:さん|ちゃん|くん|まん|サン|チャン|クン|マン)?$`,
+    `[のはノハ]${either}$`,
+    `[ァ-ヺ]${word}(?!${hira})|(?<!${hira})${word}[ァ-ヺ]`,
+    `${hira}${other}(?!${kata})|(?<!${kata})${other}${hira}`,
+  ];
+  return { word, pattern: new RegExp(forms.join("|")) };
+});
+
+/**
  * A word as it sounds, so a respelling matches: ph as f, c, ck and q as k, v as u, z as s, a doubled letter once, and the
  * endings y, i, ie, ee and ey as one ("puzzy", "pussee", "phuck", "fvck"). Compared whole word to whole word, in English only: respelling is how a child gets past an English list, and other languages spell these sounds their own way (Italian "cazzi" would catch "Cassie").
  */
@@ -144,10 +167,13 @@ const sounds = Object.fromEntries(
     ]),
 ) as Record<string, Map<string, string>>;
 
-function blocked(text: string, language: Exclude<Language, "all">): string | undefined {
+function blocked(text: string, language: Exclude<Language, "all">, every: boolean): string | undefined {
   if (language === "ja") {
     const whole = kana(text);
-    const tokens = text.split(/[\s　・･.,、。_~〜]+/u).map(kana);
+    const parts = text.split(/[\s　・･.,、。_~〜]+/u);
+    const rude = RUDE.find(({ pattern }) => parts.some((part) => pattern.test(part)));
+    if (rude) return rude.word;
+    const tokens = parts.map(kana);
     // Kana typed one at a time ("う ん こ") are also read as one word.
     let run = "";
     for (const part of [...tokens, ""]) {
@@ -165,6 +191,7 @@ function blocked(text: string, language: Exclude<Language, "all">): string | und
     .filter(Boolean)
     .map((part) => part.replace(/(.)\1{2,}/g, "$1$1"));
   const compact = words.join("");
+  const ordinary = new Set(every ? [...LOOKALIKES, ...ELSEWHERE] : LOOKALIKES);
   const stretched = words.map((part) => part.replace(/(.)\1+/g, "$1"));
   if (language === "en") {
     // "@ss" and "a$$": with a sign standing in for a letter it is not the donkey.
@@ -218,15 +245,15 @@ function blocked(text: string, language: Exclude<Language, "all">): string | und
     if (found) return found.word;
   }
   for (const part of words) {
-    if (part.length < 4) continue;
+    if (part.length < 4 || ordinary.has(part)) continue;
     const found = sounds[language]?.get(loose(part));
     if (found && !NAMES.has(found)) return found;
   }
   for (const { word, form } of prepared[language]) {
     const single = form.replace(/(.)\1+/g, "$1");
     if (
-      words.some((part) => part === form || part === `${form}s` || part === `${form}es`) ||
-      stretched.some((part, i) => words[i] !== part && part === single)
+      words.some((part) => !ordinary.has(part) && (part === form || part === `${form}s` || part === `${form}es`)) ||
+      stretched.some((part, i) => words[i] !== part && part === single && !ordinary.has(words[i]!))
     )
       return word;
     if (words.length > 1 && compact === form) return word;
@@ -311,10 +338,12 @@ export function checkText(text: string, options: Options = {}): Result {
   // A name has letters: only numbers and marks ("007", "3.14") are not a name. Free text may hold numbers.
   if ((options.mode ?? "name") === "name" && !/\p{L}/u.test(normal)) return { ok: false, reason: "shape" };
   if (!/[\p{L}\p{N}]/u.test(normal) || /<[^<>]*>/u.test(normal)) return { ok: false, reason: "shape" };
-  const languages: Exclude<Language, "all">[] =
-    options.lang && options.lang !== "all" ? [options.lang] : ["en", "ja", "fr", "de", "es", "it", "pt"];
+  const every = !options.lang || options.lang === "all";
+  const languages: Exclude<Language, "all">[] = every
+    ? ["en", "ja", "fr", "de", "es", "it", "pt"]
+    : [options.lang as "en"];
   for (const language of languages) {
-    const word = blocked(normal, language);
+    const word = blocked(normal, language, every);
     if (word) return { ok: false, reason: "blocked", word };
   }
   return { ok: true };

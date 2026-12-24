@@ -26,3 +26,7 @@ Spanish, Italian and Portuguese have their own lists too (`lang: "es"`, `"it"`, 
 Numbers: with `mode: "name"` (the default) a name needs letters, so one of only numbers and marks ("007", "3.14") is refused as `shape`; a short number beside a name passes ("Nova 7", "Kepler 452"). With `mode: "text"` numbers are allowed. In both, a number is read as a calculator shows it upside down (5318008 reads BOOBIES), and 69, 420 and 1488 on their own are refused. Four or more digits in a row are refused anyway as possibly personal (a phone number or a birth year), so "Star 2026" needs another name.
 
 Kana typed with spaces or dots between them ("う ん こ") are read as one word when no other single kana stands beside them; with a particle beside them ("は う ん こ") they are not. "@ss" and "a$$" are refused, though the plain word "ass" passes (it is also a donkey). "Dyke" and "Penistone" pass, as family and place names.
+
+With every language checked, everyday words that only another language bars ("after", "pine", "deep") pass; name that language and they are refused, except "deep".
+
+A short rude word in kana (うんこ, くそ and the like) is also refused before a name ending, after の or は, and beside the other kana ("うんこマン"), not inside a longer word; other joinings are not caught. A German page should give `lang: "de"`: with every language checked, "die" (as in "die Maus") is refused as an English word.

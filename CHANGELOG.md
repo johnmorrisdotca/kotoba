@@ -14,7 +14,7 @@ All notable changes to this project are written here. The format follows
 ### Fixed
 
 - The board leaves alone keys typed into a Japanese input method, into editable text, on a link or button, or meant for another game on the page, and it hears keys inside a shadow root. / 日本語の変換中や、入力欄、リンク、ボタン、ページ内の別のゲームで押したキーには、盤面が反応しないようになりました。また、シャドウ DOM の中で押したキーにも反応します。
-- A game inside a dialog that listens for its own keys, as `<kotoba-game>` does, takes them. / `<kotoba-game>` のように自分のキーだけを受け取るゲームは、ダイアログの中に置いてもキーで遊べるようになりました。
+- A game that only takes keys pressed inside itself, such as `<kotoba-game>`, now works with the keyboard inside a dialog. / `<kotoba-game>` のように、自分の中で押されたキーだけを受け取るゲームは、ダイアログの中に置いてもキーで遊べるようになりました。
 - The result of a finished round stays on screen when a key is pressed. / 終わった回の結果は、キーを押しても消えなくなりました。
 - A hidden word that the keys cannot type is refused with an error, instead of making a round nobody can win. / キーで打てない単語を答えに指定すると、エラーになるようになりました。誰も正解できない回はできません。
 - A list that fails to load after another has been chosen no longer disturbs the game. / 別のリストを選んだ後で、前のリストの読み込みが失敗しても、ゲームに影響しなくなりました。
@@ -25,8 +25,10 @@ All notable changes to this project are written here. The format follows
 - Voicing marks and accents stored as characters of their own are read as part of their letter. / 濁点、半濁点、アクセント記号が別の文字になっていても、前の文字と合わせて1文字として読みます。
 - Names such as `constructor` and `toString` are read as ordinary words by the command line, the list loader and `kotobaSay`. / `constructor` や `toString` のような名前も、コマンドライン、リストの読み込み、`kotobaSay` でふつうの単語として扱います。
 - The command line ends quietly when the program reading its output stops early. / 出力を読むプログラムが先に終わっても、コマンドラインはエラーを出さずに終わります。
-- A meaning that a `meanings` function fails to give is asked for again the next time it is wanted. With the built-in English meanings, some browsers keep a failed load until the page is reloaded. / `meanings` 関数が意味を返せなかった場合は、次に必要になったとき、もう一度読み込みます。組み込みの英語の意味は、ブラウザーによっては、ページを再読み込みするまで失敗したままになります。
+- A meaning that a `meanings` function fails to give is asked for again the next time it is wanted. With the built-in English meanings, some browsers keep a failed load until the page is reloaded. / `meanings` 関数が意味を返せなかった場合は、次に必要になったとき、意味をもう一度取得します。組み込みの英語の意味は、ブラウザーによっては、一度読み込みに失敗すると、ページを再読み込みするまで表示されません。
 - The children's text filter refuses kana typed one at a time ("う ん こ") and "@ss" or "a$$", and lets the names Dyke and Penistone pass. / 子ども向けの言葉のフィルターで、1文字ずつ空けて入力したかな（「う ん こ」）や "@ss"、"a$$" も使えないようにしました。名字の Dyke と地名の Penistone は使えるようになりました。
+- The children's text filter also refuses short rude words in names built from them, such as "うんこマン" and "いぬのうんこ". / 子ども向けの言葉のフィルターで、「うんこマン」や「いぬのうんこ」のように、下品な言葉を使った名前も使えないようにしました。
+- With every language checked, the children's text filter no longer refuses everyday words that only another language bars, such as "after", "pine" and "deep". / すべての言語を調べるとき、子ども向けの言葉のフィルターは、ほかの言語のリストだけにある日常の単語（"after"、"pine"、"deep" など）を使えるようになりました。
 - The children's text filter checks long text far faster. / 子ども向けの言葉のフィルターで、長い文章を調べるのがずっと速くなりました。
 - On the demo, a list that arrives late no longer shows its word counts under the list chosen since. / デモで、遅れて読み込まれたリストの語数が、後から選んだリストに表示されなくなりました。
 
