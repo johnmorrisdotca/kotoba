@@ -28,7 +28,7 @@ All notable changes to this project are written here. The format follows
 - A meaning that a `meanings` function fails to give is asked for again the next time it is wanted. With the built-in English meanings, some browsers keep a failed load until the page is reloaded. / `meanings` 関数が意味を返せなかった場合は、次に必要になったとき、意味をもう一度取得します。組み込みの英語の意味は、ブラウザーによっては、一度読み込みに失敗すると、ページを再読み込みするまで表示されません。
 - The children's text filter refuses kana typed one at a time ("う ん こ") and "@ss" or "a$$", and lets the names Dyke and Penistone pass. / 子ども向けの言葉のフィルターで、1文字ずつ空けて入力したかな（「う ん こ」）や "@ss"、"a$$" も使えないようにしました。名字の Dyke と地名の Penistone は使えるようになりました。
 - The children's text filter also refuses short rude words in names built from them, such as "うんこマン" and "いぬのうんこ". / 子ども向けの言葉のフィルターで、「うんこマン」や「いぬのうんこ」のように、下品な言葉を使った名前も使えないようにしました。
-- With every language checked, the children's text filter no longer refuses everyday words that only another language bars, such as "after", "pine" and "deep". / すべての言語を調べるとき、子ども向けの言葉のフィルターは、ほかの言語のリストだけにある日常の単語（"after"、"pine"、"deep" など）を使えるようになりました。
+- With every language checked, the children's text filter no longer refuses everyday words that only another language bars, such as "after", "pine" and "deep". / すべての言語を調べるとき、子ども向けの言葉のフィルターが、ほかの言語のリストだけにある日常の単語（"after"、"pine"、"deep" など）を通すようになりました。
 - The children's text filter checks long text far faster. / 子ども向けの言葉のフィルターで、長い文章を調べるのがずっと速くなりました。
 - On the demo, a list that arrives late no longer shows its word counts under the list chosen since. / デモで、遅れて読み込まれたリストの語数が、後から選んだリストに表示されなくなりました。
 
