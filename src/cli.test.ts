@@ -11,6 +11,13 @@ import { VERSION } from "./version.ts";
 /** The command line, as plain data: arguments in, what to print and the exit code out. */
 
 describe("the command line", () => {
+  it("takes the names of an object's own members as words, not options", async () => {
+    for (const word of ["constructor", "toString", "__proto__"]) {
+      expect((await runCli(["check", word])).err).not.toContain("needs a value");
+    }
+    expect((await runCli(["constructor"])).err).toContain("not a command");
+  });
+
   it("prints its version and its help, in the language asked for", async () => {
     expect(await runCli(["--version"])).toEqual({ code: 0, out: `${VERSION}\n`, err: "" });
     expect((await runCli(["-h"])).out).toBe(KOTOBA_STRINGS.en.cliUsage);
@@ -176,4 +183,8 @@ describe("the command line", () => {
     expect((await tried(["list", "--bogus", "--lang", "ja"])).err).toContain("不明なオプションです: --bogus");
     expect((await tried(["list", "--size=4", "--tier=easy"])).code).toBe(0);
   });
+});
+
+it("answers null for a list named after an object's own member", async () => {
+  expect(await loadWordList("constructor" as never, 5)).toBeNull();
 });

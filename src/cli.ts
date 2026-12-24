@@ -144,14 +144,14 @@ function sortArguments(args: readonly string[]): Asked {
       asked.words.push(...args.slice(i + 1));
       break;
     }
-    if (name in FLAGS_WITH_VALUES) {
+    if (Object.hasOwn(FLAGS_WITH_VALUES, name)) {
       const value = inline ?? args[++i];
       if (value === undefined) {
         asked.wrong ??= { message: "cliNeeds", part: name };
         break;
       }
       asked.values[FLAGS_WITH_VALUES[name] as string] = value;
-    } else if (name in FLAGS && inline === undefined) asked.flags.add(FLAGS[name] as string);
+    } else if (Object.hasOwn(FLAGS, name) && inline === undefined) asked.flags.add(FLAGS[name] as string);
     // The first wrong option is the one reported; the rest are still read, so that the report comes in the language asked for.
     else if (arg.startsWith("-") && arg !== "-") asked.wrong ??= { message: "cliUnknown", part: arg };
     else asked.words.push(arg);

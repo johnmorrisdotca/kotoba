@@ -78,7 +78,7 @@ export const WORD_LIST_SIZES: Readonly<Record<WordListName, readonly number[]>> 
  * ```
  */
 export async function loadWordList(name: WordListName, size: number): Promise<LoadedWordList | null> {
-  if (!WORD_LIST_SIZES[name]?.includes(size)) return null;
+  if (!Object.hasOwn(WORD_LIST_SIZES, name) || !WORD_LIST_SIZES[name].includes(size)) return null;
   if (name === "en") return readWordLists((await import("./lists/words-en.data.ts")).EN_WORDS, size);
   if (name === "fr") return readWordLists((await import("./lists/words-fr.data.ts")).FR_WORDS, size);
   if (name === "de") return readWordLists((await import("./lists/words-de.data.ts")).DE_WORDS, size);

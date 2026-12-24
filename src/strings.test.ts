@@ -59,3 +59,7 @@ describe("the strings", () => {
     expect(kotobaLanguage(undefined)).toBe("en");
   });
 });
+
+it("leaves a brace named after an object's own member as it is", () => {
+  expect(kotobaSay("{constructor} {toString}", {})).toBe("{constructor} {toString}");
+});
