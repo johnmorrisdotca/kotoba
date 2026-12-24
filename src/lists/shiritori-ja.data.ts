@@ -1,5 +1,5 @@
 /**
- * THE SHIRITORI WORDS. Written by `scripts/word-lists-ja-phrases.mjs` from JMdict,
+ * THE SHIRITORI WORDS. Written by `scripts/word-lists-ja-phrases.ts` from JMdict,
  * release 2026-12-05. Never edited by hand; the monthly refresh
  * (.github/workflows/jmdict-refresh.yml) runs the script again.
  *

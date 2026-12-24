@@ -2,7 +2,7 @@
 /**
  * WRITES THE KANA GOMOJI LISTS AND KUMIMOJI'S JAPANESE WORDS AND TILE MIX
  * from JMdict, so the lists in the repository are machine output anybody can
- * make again, never hand-kept tables. See docs/plans/other/WORD-04-kana.md.
+ * make again, never hand-kept tables.
  *
  *   curl -sL -o JMdict_e.gz http://ftp.edrdg.org/pub/Nihongo/JMdict_e.gz
  *   node scripts/word-lists-ja.ts JMdict_e.gz
@@ -316,13 +316,13 @@ const counts = LENGTHS.map(
   (length) =>
     `${length}: ${tiers[length].easy.size} easy, ${tiers[length].answers.size} answers, ${tiers[length].allowed.size} allowed`,
 );
-/* One file a length, so a puzzle loads only the list of the length it is (`kanaWords.ts`). */
+/* One file a length, so a puzzle loads only the list of the length it is (`lists.ts`). */
 for (const length of LENGTHS) {
   const tier = tiers[length];
   writeWordList(
     OUT(length),
     `/**
- * THE ${length}-KANA WORDS FOR GOMOJI. Written by \`scripts/word-lists-ja.mjs\` from
+ * THE ${length}-KANA WORDS FOR GOMOJI. Written by \`scripts/word-lists-ja.ts\` from
  * JMdict, release ${created}. Never edited by hand; the monthly refresh
  * (.github/workflows/jmdict-refresh.yml) runs the script again.
  *
@@ -333,7 +333,7 @@ for (const length of LENGTHS) {
  *
  * ${tier.easy.size} easy answers, ${tier.answers.size} answers at medium and hard, ${tier.allowed.size} words that may be guessed.
  * Each word is written one character a kana through \`alphabet\` and \`codes\`,
- * the words run together with nothing between them (\`kanaWords.ts\` reads them).
+ * the words run together with nothing between them (\`lists.ts\` reads them).
  */
 export const JA_WORDS_${length} = {
   release: "${created}",
@@ -435,10 +435,10 @@ else
   writeWordList(
     TILE_WORDS_OUT,
     `/**
- * JAPANESE KUMIMOJI WORDS AND TILE MIX, written by scripts/word-lists-ja.mjs.
+ * JAPANESE KUMIMOJI WORDS AND TILE MIX, written by scripts/word-lists-ja.ts.
  * Derived from JMdict release ${created}, and under CC BY-SA 4.0 with EDRDG's
  * conditions: https://www.edrdg.org/edrdg/licence.html. Never edited by hand.
- * Less the readings no ordinary meaning is left for (kotoba's scripts/children-bar.mjs, the bar of its kana lists).
+ * Less the readings no ordinary meaning is left for (kotoba's scripts/children-bar.ts, the bar of its kana lists).
  * ${tileWords.size} hiragana readings of ${TILE_WORD_MIN}–${TILE_WORD_MAX} kana, each spelt in the 45
  * tiles (が as か, ゃ as や, を as お), one character a kana through \`codes\`,
  * front-coded by length. The tiles are \`JAPANESE_TILE_MIX\` (tiles.constants.ts).

@@ -443,7 +443,7 @@ async function buildLanguage(
   writeWordList(
     outPath,
     `/**
- * THE ${label.toUpperCase()} WORDS FOR GOMOJI. Written by \`scripts/word-lists-fr-de.mjs\`, read 2026-09-26, from
+ * THE ${label.toUpperCase()} WORDS FOR GOMOJI. Written by \`scripts/word-lists-fr-de.ts\`, read 2026-09-26, from
  * ${CREDIT[lang]}. All under CC BY-SA 4.0
  * (https://creativecommons.org/licenses/by-sa/4.0/), and this list with them.
  * Never edited by hand; run the script again instead.

@@ -347,7 +347,7 @@ writeWordList(
   `import type { PackedIdioms } from "../phrases.ts";
 
 /**
- * THE JAPANESE IDIOMS. Written by \`scripts/word-lists-ja-phrases.mjs\` from JMdict,
+ * THE JAPANESE IDIOMS. Written by \`scripts/word-lists-ja-phrases.ts\` from JMdict,
  * release ${release}, and KANJIDIC2, ${kanjidicRelease}. Never edited by hand; the monthly refresh
  * (.github/workflows/jmdict-refresh.yml) runs the script again.
  *
@@ -375,7 +375,7 @@ export const JA_IDIOMS: PackedIdioms = {
 writeWordList(
   "src/lists/shiritori-ja.data.ts",
   `/**
- * THE SHIRITORI WORDS. Written by \`scripts/word-lists-ja-phrases.mjs\` from JMdict,
+ * THE SHIRITORI WORDS. Written by \`scripts/word-lists-ja-phrases.ts\` from JMdict,
  * release ${release}. Never edited by hand; the monthly refresh
  * (.github/workflows/jmdict-refresh.yml) runs the script again.
  *
@@ -402,7 +402,7 @@ for (const [kind, entry, name, title, what] of SAYINGS) {
     `import type { PackedSayings } from "../phrases.ts";
 
 /**
- * ${title}. Written by \`scripts/word-lists-ja-phrases.mjs\` from JMdict,
+ * ${title}. Written by \`scripts/word-lists-ja-phrases.ts\` from JMdict,
  * release ${release}, and KANJIDIC2, ${kanjidicRelease}. Never edited by hand; the monthly refresh
  * (.github/workflows/jmdict-refresh.yml) runs the script again.
  *

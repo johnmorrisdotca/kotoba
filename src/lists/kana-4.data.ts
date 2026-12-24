@@ -1,5 +1,5 @@
 /**
- * THE 4-KANA WORDS FOR GOMOJI. Written by `scripts/word-lists-ja.mjs` from
+ * THE 4-KANA WORDS FOR GOMOJI. Written by `scripts/word-lists-ja.ts` from
  * JMdict, release 2026-12-05. Never edited by hand; the monthly refresh
  * (.github/workflows/jmdict-refresh.yml) runs the script again.
  *
@@ -10,7 +10,7 @@
  *
  * 900 easy answers, 2000 answers at medium and hard, 38756 words that may be guessed.
  * Each word is written one character a kana through `alphabet` and `codes`,
- * the words run together with nothing between them (`kanaWords.ts` reads them).
+ * the words run together with nothing between them (`lists.ts` reads them).
  *
  * @example
  * ```ts

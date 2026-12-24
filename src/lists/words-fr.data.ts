@@ -1,5 +1,5 @@
 /**
- * THE FRENCH WORDS FOR GOMOJI. Written by `scripts/word-lists-fr-de.mjs`, read 2026-09-26, from
+ * THE FRENCH WORDS FOR GOMOJI. Written by `scripts/word-lists-fr-de.ts`, read 2026-09-26, from
  * Lexique 3.83 (http://www.lexique.org), which decides what is a word; ranked by
  * hermitdave's FrequencyWords (OpenSubtitles 2018, https://github.com/hermitdave/FrequencyWords,
  * content/2018/fr/fr_50k.txt; word frequency lists compiled by Hermit Dave from

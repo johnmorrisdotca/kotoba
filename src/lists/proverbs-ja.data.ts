@@ -1,7 +1,7 @@
 import type { PackedSayings } from "../phrases.ts";
 
 /**
- * THE PROVERBS. Written by `scripts/word-lists-ja-phrases.mjs` from JMdict,
+ * THE PROVERBS. Written by `scripts/word-lists-ja-phrases.ts` from JMdict,
  * release 2026-12-05, and KANJIDIC2, 2026-12-05. Never edited by hand; the monthly refresh
  * (.github/workflows/jmdict-refresh.yml) runs the script again.
  *

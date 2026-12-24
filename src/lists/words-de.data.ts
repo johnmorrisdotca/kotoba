@@ -1,5 +1,5 @@
 /**
- * THE GERMAN WORDS FOR GOMOJI. Written by `scripts/word-lists-fr-de.mjs`, read 2026-09-26, from
+ * THE GERMAN WORDS FOR GOMOJI. Written by `scripts/word-lists-fr-de.ts`, read 2026-09-26, from
  * LanguageTool's german-pos-dict (Morphy and korrekturen.de,
  * https://github.com/languagetool-org/german-pos-dict), which decides what is a
  * word; ranked by hermitdave's FrequencyWords (OpenSubtitles 2018,

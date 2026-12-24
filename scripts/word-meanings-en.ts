@@ -167,7 +167,7 @@ for (const [size, lists] of Object.entries(EN_WORDS)) {
   writeWordList(
     `src/lists/meanings-en-${size}.data.ts`,
     `/**
- * THE ENGLISH MEANINGS OF ${size}-LETTER WORDS. Written by \`scripts/word-meanings-en.mjs\` from Open English WordNet ${release}.
+ * THE ENGLISH MEANINGS OF ${size}-LETTER WORDS. Written by \`scripts/word-meanings-en.ts\` from Open English WordNet ${release}.
  * Never edited by hand; run the script again instead.
  *
 ${NOTICE}

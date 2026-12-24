@@ -127,7 +127,7 @@ export type KotobaStrings = {
   cliListsHead: string;
 };
 
-/** Every string, in both languages. The Japanese has not yet been read by a native reader.
+/** Every string, in all four languages. The Japanese has not yet been read by a native reader.
  *
  * @example
  * ```ts

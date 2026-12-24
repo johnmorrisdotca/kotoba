@@ -1,8 +1,8 @@
 /**
  * POP GOMOJI'S DICTIONARY GUESSES AT THREE AND SEVEN LETTERS, the lengths
- * Gomoji's English lists do not have. Written by `scripts/word-lists-pop.mjs`
+ * Gomoji's English lists do not have. Written by `scripts/word-lists-pop.ts`
  * from SCOWL 2020.12.07 (http://wordlist.aspell.net/), read 2026-09-26: sizes
- * 10–70, English and American spellings, as `words.en.data.ts` is. Fetched
+ * 10–70, English and American spellings, as `words-en.data.ts` is. Fetched
  * only when a three- or seven-letter Pop Gomoji is played (`loadPopGuesses`).
  * Never edited by hand; run the script again instead.
  *

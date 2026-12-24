@@ -1,5 +1,5 @@
 /**
- * THE ENGLISH MEANINGS OF 4-LETTER WORDS. Written by `scripts/word-meanings-en.mjs` from Open English WordNet 2025.
+ * THE ENGLISH MEANINGS OF 4-LETTER WORDS. Written by `scripts/word-meanings-en.ts` from Open English WordNet 2025.
  * Never edited by hand; run the script again instead.
  *
  * Open English WordNet 2025 (https://en-word.net/), Copyright the Open English WordNet team, is licensed under the

@@ -61,9 +61,9 @@ The lists say which words are words, and nothing more. A host that has a diction
 
 ## The words of a game / ゲームの言葉
 
-The words a board and the command line say are English and Japanese:
-`KOTOBA_STRINGS.en` and `KOTOBA_STRINGS.ja`, one table, so the two are kept side
-by side. `kotobaSay` fills in the braces (`{n}`, `{word}`), and `kotobaLanguage`
+The words a board and the command line say are English, Japanese, French and
+German, all in `KOTOBA_STRINGS` under `en`, `ja`, `fr` and `de`: one table, so
+they are kept side by side. `kotobaSay` fills in the braces (`{n}`, `{word}`), and `kotobaLanguage`
 reads a tag such as `ja_JP.UTF-8`. Any other language is a table of your own with
 the same names, passed as `strings`.
 

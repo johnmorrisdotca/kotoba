@@ -1,6 +1,6 @@
 /**
  * ROMAJI INTO KANA, as it is typed on a keyboard with no Japanese input: our
- * own small table (docs/plans/other/WORD-04-kana.md), no input-method library.
+ * own small table, no input-method library.
  * Hepburn and Kunrei both (shi and si, chi and ti, tsu and tu, fu and hu, ji
  * and zi), the contracted sounds (kya, sho, ja), a doubled consonant for っ, n
  * or nn for ん, x or l before a vowel or ya/yu/yo/tsu/wa for a small kana,

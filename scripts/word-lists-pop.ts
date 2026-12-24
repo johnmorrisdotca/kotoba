@@ -19,7 +19,7 @@
  *
  * The GUESSES are the English dictionary's words of the length and the
  * corpus's. Four to six letters are Gomoji's own lists already
- * (`words.en.data.ts`); three and seven are written here from SCOWL, sizes up
+ * (`words-en.data.ts`); three and seven are written here from SCOWL, sizes up
  * to 70 as Gomoji's are, into a file of their own that is fetched only when a
  * three- or seven-letter puzzle is played (`loadPopGuesses`), so no other
  * Gomoji carries them.
@@ -104,7 +104,7 @@ console.log(`${found.size} answers in ${categories.length} categories; ${doubled
 writeWordList(
   ANSWERS_OUT,
   `/**
- * POP GOMOJI'S ANSWERS. Written by \`scripts/word-lists-pop.mjs\` from the
+ * POP GOMOJI'S ANSWERS. Written by \`scripts/word-lists-pop.ts\` from the
  * hand-kept \`scripts/pop-corpus.txt\`; never edited by hand. Each word is
  * written \`word.n\`, n being its category's place in \`POP_CATEGORIES\`: the
  * clue the puzzle shows.
@@ -143,9 +143,9 @@ writeWordList(
   GUESSES_OUT,
   `/**
  * POP GOMOJI'S DICTIONARY GUESSES AT THREE AND SEVEN LETTERS, the lengths
- * Gomoji's English lists do not have. Written by \`scripts/word-lists-pop.mjs\`
+ * Gomoji's English lists do not have. Written by \`scripts/word-lists-pop.ts\`
  * from SCOWL 2020.12.07 (http://wordlist.aspell.net/), read 2026-09-26: sizes
- * 10–70, English and American spellings, as \`words.en.data.ts\` is. Fetched
+ * 10–70, English and American spellings, as \`words-en.data.ts\` is. Fetched
  * only when a three- or seven-letter Pop Gomoji is played (\`loadPopGuesses\`).
  * Never edited by hand; run the script again instead.
  *

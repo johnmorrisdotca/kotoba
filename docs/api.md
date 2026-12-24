@@ -327,8 +327,7 @@ Found: every place plain green — the right kana, the right size, the right mar
 type KanaMark = "hit" | "near" | "kin" | "miss";
 ```
 
-HOW A KANA GUESS IS COLOURED IN GOMOJI (decided 2026-09-25; the table is in
-docs/plans/other/WORD-04-kana.md):
+HOW A KANA GUESS IS COLOURED IN GOMOJI (decided 2026-09-25):
 
  - green: the same kana in this place;
  - green with an arrow: the same kana in this place but the wrong size (↓,
@@ -428,7 +427,7 @@ round answers with nothing.
 KOTOBA_STRINGS: Record<Language, KotobaStrings>
 ```
 
-Every string, in both languages. The Japanese has not yet been read by a native reader.
+Every string, in all four languages. The Japanese has not yet been read by a native reader.
 
 <a id="main-kotobaLanguage"></a>
 
@@ -1079,7 +1078,7 @@ Say whether a name or short text passes the children's filter.
 EN_WORDS: Record<number, { easy: string; answers: string; allowed: string; }>
 ```
 
-THE ENGLISH WORDS FOR GOMOJI. Written by `scripts/word-lists.mjs` from
+THE ENGLISH WORDS FOR GOMOJI. Written by `scripts/word-lists.ts` from
 SCOWL 2020.12.07 (http://wordlist.aspell.net/), read 2026-09-25: answers from
 sizes 10–35 (easy: 10–20), guesses from sizes 10–70, English and American
 spellings. Selected extra guesses are from the en_US dictionary in SCOWL
@@ -1123,7 +1122,7 @@ purpose. It is provided "as is" without express or implied warranty.
 FR_WORDS: Record<number, { easy: string; answers: string; allowed: string; }>
 ```
 
-THE FRENCH WORDS FOR GOMOJI. Written by `scripts/word-lists-fr-de.mjs`, read 2026-09-26, from
+THE FRENCH WORDS FOR GOMOJI. Written by `scripts/word-lists-fr-de.ts`, read 2026-09-26, from
 Lexique 3.83 (http://www.lexique.org), which decides what is a word; ranked by
 hermitdave's FrequencyWords (OpenSubtitles 2018, https://github.com/hermitdave/FrequencyWords,
 content/2018/fr/fr_50k.txt; word frequency lists compiled by Hermit Dave from
@@ -1150,7 +1149,7 @@ Accents are folded to their plain letter (é→E, ç→C…); a word with œ or 
 DE_WORDS: Record<number, { easy: string; answers: string; allowed: string; }>
 ```
 
-THE GERMAN WORDS FOR GOMOJI. Written by `scripts/word-lists-fr-de.mjs`, read 2026-09-26, from
+THE GERMAN WORDS FOR GOMOJI. Written by `scripts/word-lists-fr-de.ts`, read 2026-09-26, from
 LanguageTool's german-pos-dict (Morphy and korrekturen.de,
 https://github.com/languagetool-org/german-pos-dict), which decides what is a
 word; ranked by hermitdave's FrequencyWords (OpenSubtitles 2018,
@@ -1188,7 +1187,7 @@ Pop-culture answer words, grouped by word length.
 POP_CATEGORIES: readonly string[]
 ```
 
-POP GOMOJI'S ANSWERS. Written by `scripts/word-lists-pop.mjs` from the
+POP GOMOJI'S ANSWERS. Written by `scripts/word-lists-pop.ts` from the
 hand-kept `scripts/pop-corpus.txt`; never edited by hand. Each word is
 written `word.n`, n being its category's place in `POP_CATEGORIES`: the
 clue the puzzle shows.
@@ -1206,9 +1205,9 @@ POP_GUESSES: Record<number, string>
 ```
 
 POP GOMOJI'S DICTIONARY GUESSES AT THREE AND SEVEN LETTERS, the lengths
-Gomoji's English lists do not have. Written by `scripts/word-lists-pop.mjs`
+Gomoji's English lists do not have. Written by `scripts/word-lists-pop.ts`
 from SCOWL 2020.12.07 (http://wordlist.aspell.net/), read 2026-09-26: sizes
-10–70, English and American spellings, as `words.en.data.ts` is. Fetched
+10–70, English and American spellings, as `words-en.data.ts` is. Fetched
 only when a three- or seven-letter Pop Gomoji is played (`loadPopGuesses`).
 Never edited by hand; run the script again instead.
 
@@ -1240,7 +1239,7 @@ as any of the copyrights mentioned below:
 JA_WORDS_3: { release: string; alphabet: string; codes: string; easy: string; answers: string; allowed: string; }
 ```
 
-THE 3-KANA WORDS FOR GOMOJI. Written by `scripts/word-lists-ja.mjs` from
+THE 3-KANA WORDS FOR GOMOJI. Written by `scripts/word-lists-ja.ts` from
 JMdict, release 2026-12-05. Never edited by hand; the monthly refresh
 (.github/workflows/jmdict-refresh.yml) runs the script again.
 
@@ -1251,7 +1250,7 @@ This list is derived from it and is under the same licence.
 
 900 easy answers, 2000 answers at medium and hard, 16340 words that may be guessed.
 Each word is written one character a kana through `alphabet` and `codes`,
-the words run together with nothing between them (`kanaWords.ts` reads them).
+the words run together with nothing between them (`lists.ts` reads them).
 
 ## `@johnmorrisdotca/kotoba/kana-4`
 
@@ -1265,7 +1264,7 @@ the words run together with nothing between them (`kanaWords.ts` reads them).
 JA_WORDS_4: { release: string; alphabet: string; codes: string; easy: string; answers: string; allowed: string; }
 ```
 
-THE 4-KANA WORDS FOR GOMOJI. Written by `scripts/word-lists-ja.mjs` from
+THE 4-KANA WORDS FOR GOMOJI. Written by `scripts/word-lists-ja.ts` from
 JMdict, release 2026-12-05. Never edited by hand; the monthly refresh
 (.github/workflows/jmdict-refresh.yml) runs the script again.
 
@@ -1276,7 +1275,7 @@ This list is derived from it and is under the same licence.
 
 900 easy answers, 2000 answers at medium and hard, 38756 words that may be guessed.
 Each word is written one character a kana through `alphabet` and `codes`,
-the words run together with nothing between them (`kanaWords.ts` reads them).
+the words run together with nothing between them (`lists.ts` reads them).
 
 ## `@johnmorrisdotca/kotoba/kana-5`
 
@@ -1290,7 +1289,7 @@ the words run together with nothing between them (`kanaWords.ts` reads them).
 JA_WORDS_5: { release: string; alphabet: string; codes: string; easy: string; answers: string; allowed: string; }
 ```
 
-THE 5-KANA WORDS FOR GOMOJI. Written by `scripts/word-lists-ja.mjs` from
+THE 5-KANA WORDS FOR GOMOJI. Written by `scripts/word-lists-ja.ts` from
 JMdict, release 2026-12-05. Never edited by hand; the monthly refresh
 (.github/workflows/jmdict-refresh.yml) runs the script again.
 
@@ -1301,7 +1300,7 @@ This list is derived from it and is under the same licence.
 
 900 easy answers, 2000 answers at medium and hard, 35258 words that may be guessed.
 Each word is written one character a kana through `alphabet` and `codes`,
-the words run together with nothing between them (`kanaWords.ts` reads them).
+the words run together with nothing between them (`lists.ts` reads them).
 
 ## `@johnmorrisdotca/kotoba/idioms-ja`
 
@@ -1315,7 +1314,7 @@ the words run together with nothing between them (`kanaWords.ts` reads them).
 JA_IDIOMS: PackedIdioms
 ```
 
-THE JAPANESE IDIOMS. Written by `scripts/word-lists-ja-phrases.mjs` from JMdict,
+THE JAPANESE IDIOMS. Written by `scripts/word-lists-ja-phrases.ts` from JMdict,
 release 2026-12-05, and KANJIDIC2, 2026-12-05. Never edited by hand; the monthly refresh
 (.github/workflows/jmdict-refresh.yml) runs the script again.
 
@@ -1339,7 +1338,7 @@ This list is derived from them and under the same licence.
 JA_SHIRITORI: { release: string; rows: string; }
 ```
 
-THE SHIRITORI WORDS. Written by `scripts/word-lists-ja-phrases.mjs` from JMdict,
+THE SHIRITORI WORDS. Written by `scripts/word-lists-ja-phrases.ts` from JMdict,
 release 2026-12-05. Never edited by hand; the monthly refresh
 (.github/workflows/jmdict-refresh.yml) runs the script again.
 
@@ -1363,7 +1362,7 @@ reading, word and meaning, separated by tabs (`readShiritoriWords` reads them).
 JA_PROVERBS: PackedSayings
 ```
 
-THE PROVERBS. Written by `scripts/word-lists-ja-phrases.mjs` from JMdict,
+THE PROVERBS. Written by `scripts/word-lists-ja-phrases.ts` from JMdict,
 release 2026-12-05, and KANJIDIC2, 2026-12-05. Never edited by hand; the monthly refresh
 (.github/workflows/jmdict-refresh.yml) runs the script again.
 
@@ -1387,7 +1386,7 @@ This list is derived from them and under the same licence.
 JA_YOJIJUKUGO: PackedSayings
 ```
 
-THE FOUR-CHARACTER COMPOUNDS. Written by `scripts/word-lists-ja-phrases.mjs` from JMdict,
+THE FOUR-CHARACTER COMPOUNDS. Written by `scripts/word-lists-ja-phrases.ts` from JMdict,
 release 2026-12-05, and KANJIDIC2, 2026-12-05. Never edited by hand; the monthly refresh
 (.github/workflows/jmdict-refresh.yml) runs the script again.
 
@@ -1475,7 +1474,7 @@ Run the command line. See `kotoba --help` for what it takes.
 EN_MEANINGS_4: { release: string; rows: string; }
 ```
 
-THE ENGLISH MEANINGS OF 4-LETTER WORDS. Written by `scripts/word-meanings-en.mjs` from Open English WordNet 2025.
+THE ENGLISH MEANINGS OF 4-LETTER WORDS. Written by `scripts/word-meanings-en.ts` from Open English WordNet 2025.
 Never edited by hand; run the script again instead.
 
 Open English WordNet 2025 (https://en-word.net/), Copyright the Open English WordNet team, is licensed under the
@@ -1503,7 +1502,7 @@ the same licence.
 EN_MEANINGS_5: { release: string; rows: string; }
 ```
 
-THE ENGLISH MEANINGS OF 5-LETTER WORDS. Written by `scripts/word-meanings-en.mjs` from Open English WordNet 2025.
+THE ENGLISH MEANINGS OF 5-LETTER WORDS. Written by `scripts/word-meanings-en.ts` from Open English WordNet 2025.
 Never edited by hand; run the script again instead.
 
 Open English WordNet 2025 (https://en-word.net/), Copyright the Open English WordNet team, is licensed under the
@@ -1531,7 +1530,7 @@ the same licence.
 EN_MEANINGS_6: { release: string; rows: string; }
 ```
 
-THE ENGLISH MEANINGS OF 6-LETTER WORDS. Written by `scripts/word-meanings-en.mjs` from Open English WordNet 2025.
+THE ENGLISH MEANINGS OF 6-LETTER WORDS. Written by `scripts/word-meanings-en.ts` from Open English WordNet 2025.
 Never edited by hand; run the script again instead.
 
 Open English WordNet 2025 (https://en-word.net/), Copyright the Open English WordNet team, is licensed under the

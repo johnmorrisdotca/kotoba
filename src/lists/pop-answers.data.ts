@@ -1,5 +1,5 @@
 /**
- * POP GOMOJI'S ANSWERS. Written by `scripts/word-lists-pop.mjs` from the
+ * POP GOMOJI'S ANSWERS. Written by `scripts/word-lists-pop.ts` from the
  * hand-kept `scripts/pop-corpus.txt`; never edited by hand. Each word is
  * written `word.n`, n being its category's place in `POP_CATEGORIES`: the
  * clue the puzzle shows.
