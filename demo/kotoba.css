@@ -12,8 +12,14 @@
 .setup .fam-row {
   gap: 8px 14px;
 }
-.fam-seg button {
-  min-width: 44px;
+/* On a narrow window the links take a row of their own in both languages, whichever sentence is longer. */
+@media (max-width: 999px) {
+  header .intro {
+    flex-basis: 100%;
+  }
+}
+kazoku-page-header {
+  margin-bottom: 12px;
 }
 
 .game {
@@ -148,13 +154,7 @@
 }
 /* Shiritori and the idioms: each word or phrase with its reading and its meaning. */
 .phrase-input {
-  min-height: 44px;
-  min-width: 0;
   flex: 1 1 12rem;
-  padding: 0 12px;
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  background: transparent;
 }
 .chain,
 .idioms {
@@ -206,13 +206,6 @@
   margin-top: 6px;
 }
 
-/* Keep navigation width stable across languages. */
-header nav a[data-say="pageDocs"] {
-  inline-size: 8rem;
-  justify-content: center;
-  flex: none;
-}
-
 /* The embed panel's own choices: a word list and a length, then easy and today's word. */
 .embed-options {
   display: flex;
@@ -220,16 +213,9 @@ header nav a[data-say="pageDocs"] {
   align-items: center;
   gap: 10px;
 }
-.embed-options .fam-button,
-kazoku-embed-panel > .fam-button {
-  min-height: 48px;
-}
 .embed-picker {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 14px;
   margin: 0 0 12px;
-}
-.embed-picker button {
-  min-height: 48px;
 }

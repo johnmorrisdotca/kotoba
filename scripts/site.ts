@@ -1,11 +1,8 @@
 // Builds the static demo for GitHub Pages into ./site: the table's page and the API reference, each put together
-// from the family's shared header and footer (scripts/family-template.mjs, which every package shares unchanged)
+// from the family's shared header and footer (kazoku-ui's family-template, which every package shares)
 // and this package's own body, the two stylesheets, and the compiled library.
-import { appendFileSync, cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { pageCreditsHtml, pageHeaderHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
-import { build } from "esbuild";
-
-import { apiBody } from "./api.ts";
+import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { buildFamilyParts, familyCssPath } from "@johnmorrisdotca/kazoku-ui/family-style";
 import {
   FAMILY_EMBED_BUILDER_WORDS,
   FAMILY_SCRIPT,
@@ -13,7 +10,10 @@ import {
   familyUnreviewed,
   familyHead as head,
   familyHeader as header,
-} from "./family-template.mjs";
+} from "@johnmorrisdotca/kazoku-ui/family-template";
+import { pageCreditsHtml, pageHeaderHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
+import { build } from "esbuild";
+import { apiBody } from "./api.ts";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 import { footer, id } from "./site.mjs";
@@ -116,18 +116,13 @@ const framed = (html: string, texts: typeof INDEX_TEXTS) =>
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
-for (const file of [
-  "family.css",
-  "kotoba.css",
-  "page.js",
-  "phrases.js",
-  "meanings.js",
-  "meanings-fr.tsv",
-  "meanings-de.tsv",
-])
+for (const file of ["kotoba.css", "page.js", "phrases.js", "meanings.js", "meanings-fr.tsv", "meanings-de.tsv"])
   cpSync(`demo/${file}`, `site/${file}`);
 // The docs builder also uses this published stylesheet. Keep the shared source and Kotoba's contrast adjustment together in the output.
-appendFileSync("site/family.css", readFileSync("demo/contrast.css"));
+writeFileSync(
+  "site/family.css",
+  `${readFileSync(familyCssPath(), "utf8").trimEnd()}\n\n${readFileSync("demo/contrast.css", "utf8")}`,
+);
 cpSync("NOTICE.md", "site/NOTICE.md");
 cpSync("dist", "site/dist", { recursive: true });
 // What the demo's meanings need of Jisho: its code, whose words entry is made of several modules, and the pieces of its dictionary a
@@ -168,19 +163,8 @@ writeFileSync(
     INDEX_TEXTS,
   ),
 );
-// The family header's language picker and theme switch, as one small module for every page of the site (the demo, the builder, the API reference and the docs).
-await build({
-  stdin: {
-    contents:
-      'import "@johnmorrisdotca/kazoku-ui/language-picker/define";\nimport "@johnmorrisdotca/kazoku-ui/theme-switch/define";\nimport "@johnmorrisdotca/kazoku-ui/menu/define";\nimport "@johnmorrisdotca/kazoku-ui/page-frame/define";\n',
-    resolveDir: process.cwd(),
-  },
-  outfile: "site/kazoku-parts.js",
-  bundle: true,
-  format: "esm",
-  minify: true,
-  logLevel: "silent",
-});
+// The family header's parts, as one small module for every page of the site (the demo, the builder, the API reference and the docs).
+await buildFamilyParts("site");
 // The demo's "Put it in your page": kazoku-ui's embed panel, filled with this game's choices and code.
 await build({
   entryPoints: ["demo/embed-panel.ts"],

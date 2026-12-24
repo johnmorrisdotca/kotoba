@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><title>Kotoba · word game</title><style>html,body{margin:0;width:100%;height:100%;background:transparent;overflow:hidden}body{display:flex;align-items:center;justify-content:center;padding:8px;box-sizing:border-box}kotoba-game{max-height:100%}kazoku-page-credits{position:fixed;right:4px;bottom:2px;max-width:calc(100% - 8px)}</style></head><body><!--frame:credits--><script type="module">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><title>Kotoba · word game</title><style>html,body{margin:0;width:100%;height:100%;background:transparent;overflow:hidden}body{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;padding:8px;box-sizing:border-box}kotoba-game{flex:none}kotoba-game .kt-root{--kt-cell-size:var(--embed-cell,60px)}kazoku-page-credits{order:1;flex:none;max-width:100%}</style></head><body><!--frame:credits--><script type="module">
 import "../kazoku-page-frame.js";
 import "../dist/element-define.js";
 import { WORD_LIST_NAMES, WORD_LIST_SIZES } from "../dist/load.js";
@@ -11,4 +11,7 @@ for(const name of["easy","keyboard"])if(query.has(name)&&["","true","on","1","fa
 if(query.has("daily"))try{embedDay(query.get("daily"));game.setAttribute("daily",query.get("daily"));}catch{/* Ignore an invalid day. */}
 const label=query.get("label");if(label!==null&&label.length<=200)game.setAttribute("label",label);if(query.get("lang")==="ja")document.documentElement.lang="ja";
 for(const type of["kotoba-load","kotoba-error","kotoba-change","kotoba-finish"])game.addEventListener(type,event=>{if(parent!==window)parent.postMessage({type:event.type,detail:JSON.parse(JSON.stringify(event.detail))},"*");});document.body.append(game);
+// The tiles give up the height the credit line needs, so it never lies over the game.
+const fit=()=>{const grid=game.querySelector(".kt-grid"),credit=document.querySelector("kazoku-page-credits");if(!grid?.firstElementChild||!credit)return;const over=game.offsetHeight+credit.offsetHeight+20-innerHeight;const size=Math.max(28,Math.min(60,Math.floor(grid.offsetWidth/grid.firstElementChild.children.length-over/grid.children.length)));document.documentElement.style.setProperty("--embed-cell",`${size}px`);};
+const watch=new ResizeObserver(fit);watch.observe(game);watch.observe(document.querySelector("kazoku-page-credits"));addEventListener("resize",fit);
 </script></body></html>

@@ -23,7 +23,7 @@ const words = {
   ja: {
     ...FAMILY_EMBED_BUILDER_WORDS.ja,
     pageDocs: "ドキュメント",
-    pageApi: "APIリファレンス",
+    pageApi: "API",
     pitch: "単語の一覧と日替わりの単語を選び、プレビューを確認して、ページに埋め込むコードをコピーできます。",
     name: "「言葉」は英語のwordに当たる日本語です。",
     nameLink: "名前について",

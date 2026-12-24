@@ -29,33 +29,41 @@ async function tap(page: Page, selector: string | Locator) {
 async function tapInMenu(page: Page, selector: string | Locator) {
   const opener = page.locator('kazoku-menu.fam-menu button.opener[aria-controls="panel"]');
   if ((await opener.getAttribute("aria-expanded")) !== "true") await tap(page, opener);
-  if (typeof selector === "string" && selector.startsWith("kazoku-language-picker"))
-    await tap(page, "kazoku-language-picker .opener");
   await tap(page, selector);
   await page.keyboard.press("Escape");
 }
 
-/** The page fits the screen, and everything to press is at least 44 pixels. */
+/** The page's language, chosen from the header's language button. */
+async function tapLanguage(page: Page, code: string) {
+  await tap(page, "kazoku-language-picker .opener");
+  await tap(page, `kazoku-language-picker [data-v="${code}"]`);
+}
+
+/** The page fits the screen, and everything to press is big enough: 44 pixels for a finger; with a mouse the family's controls are 36, and 30 for a choice inside a row. */
 async function sound(page: Page, errors: string[]) {
-  const found = await page.evaluate(() => {
-    const seen = (el: Element) => {
-      const box = el.getBoundingClientRect();
-      return box.width > 0 && box.height > 0 && getComputedStyle(el).visibility !== "hidden";
-    };
-    const small = [
-      ...document.querySelectorAll("button:not(:disabled), input, select, nav a, .credits a, footer .family a"),
-    ]
-      .filter(seen)
-      .map((el) => ({
-        what: `${el.id} ${el.className} ${el.textContent!.trim().slice(0, 20)}`,
-        box: el.getBoundingClientRect(),
-      }))
-      .filter(({ what, box }) => (what.includes("key") ? box.height < 43.5 : box.width < 43.5 || box.height < 43.5))
-      .map(({ what, box }) => `${what} ${Math.round(box.width)}×${Math.round(box.height)}`);
-    return { over: document.documentElement.scrollWidth - window.innerWidth, small };
-  });
+  const [wide, high] = test.info().project.use.hasTouch === true ? [43.5, 43.5] : [35.5, 29.5];
+  const found = await page.evaluate(
+    ([wide, high]) => {
+      const seen = (el: Element) => {
+        const box = el.getBoundingClientRect();
+        return box.width > 0 && box.height > 0 && getComputedStyle(el).visibility !== "hidden";
+      };
+      const small = [
+        ...document.querySelectorAll("button:not(:disabled), input, select, nav a, .credits a, footer .family a"),
+      ]
+        .filter(seen)
+        .map((el) => ({
+          what: `${el.id} ${el.className} ${el.textContent!.trim().slice(0, 20)}`,
+          box: el.getBoundingClientRect(),
+        }))
+        .filter(({ what, box }) => (what.includes("key") ? box.height < 43.5 : box.width < wide || box.height < high))
+        .map(({ what, box }) => `${what} ${Math.round(box.width)}×${Math.round(box.height)}`);
+      return { over: document.documentElement.scrollWidth - window.innerWidth, small };
+    },
+    [wide, high] as const,
+  );
   expect(found.over, "the page scrolls sideways").toBeLessThanOrEqual(0);
-  expect(found.small, "something to press is under 44px").toEqual([]);
+  expect(found.small, `something to press is under ${wide}x${high}px`).toEqual([]);
   expect(errors, "the page complained").toEqual([]);
 }
 
@@ -335,13 +343,13 @@ test("the cloth patches in the header change the felt behind the board", async (
 
 test("in Japanese the page speaks Japanese, and the unreviewed note shows", async ({ page }) => {
   const errors = await open(page, "?lang=en");
-  await tapInMenu(page, 'kazoku-language-picker [data-v="ja"]');
+  await tapLanguage(page, "ja");
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   await expect(page.locator('[data-testid="new"]')).toHaveText("新しい単語");
   await expect(status(page)).toContainText("文字の単語を当ててください");
   await expect(page.locator("#unreviewed")).toBeVisible();
   await sound(page, errors);
-  await tapInMenu(page, 'kazoku-language-picker [data-v="en"]');
+  await tapLanguage(page, "en");
   await expect(page.locator("#unreviewed")).toBeHidden();
 });
 
@@ -356,7 +364,7 @@ test("the API reference is in the family's frame and links back", async ({ page 
   await sound(page, errors);
 });
 
-// The Help switch in the family header (scripts/family-template.mjs): off, the page is as it was; on, every
+// The Help switch, from the family's template: off, the page is as it was; on, every
 // option row says in one line what it does, in the page's language, and every control in it has hover words.
 test("Help is off at first, and on it shows a line under each option row, in either language, without resizing the play area", async ({
   page,
@@ -402,7 +410,7 @@ test("Help is off at first, and on it shows a line under each option row, in eit
   );
   expect(untitled).toEqual([]);
   const english = await lines.first().textContent();
-  await tapInMenu(page, 'kazoku-language-picker [data-v="ja"]');
+  await tapLanguage(page, "ja");
   await expect(lines.first()).not.toHaveText(english!);
   // The choice is kept, and turning it off hides every line again.
   await page.reload();
