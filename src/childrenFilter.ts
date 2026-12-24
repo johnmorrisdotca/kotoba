@@ -33,11 +33,11 @@ const kana = (text: string) =>
     .replace(/[\s　・･.,、。_\-ー~〜]/g, "");
 /** An email or a web address: checked first, so a number inside one (kid69@...) is a contact detail, not a joke. */
 const contact = (text: string) =>
-  /[^\s@]+@[^\s@]+\.[^\s@]+|https?:|www\.|\.[a-z]{2,6}(?:\/|$)|\.(?:com|net|org|jp|ca|io|co)\b/iu.test(
+  /[^\s@]@[^\s@]+\.[^\s@]|https?:|www\.|\.[a-z]{2,6}(?:\/|$)|\.(?:com|net|org|jp|ca|io|co)\b/iu.test(
     text.normalize("NFKC"),
   );
 const personal = (text: string) =>
-  /[^\s@]+@[^\s@]+\.[^\s@]+|https?:|www\.|\.[a-z]{2,6}(?:\/|$)|\.(?:com|net|org|jp|ca|io|co)\b|\d{4,}|(?:\+?\d[\s().-]*){7,}|\b\d+\s+[\p{L}][\p{L}\s.'-]*\s(?:street|st|road|rd|avenue|ave|lane|ln|drive|dr|boulevard|blvd)\b/iu.test(
+  /[^\s@]@[^\s@]+\.[^\s@]|https?:|www\.|\.[a-z]{2,6}(?:\/|$)|\.(?:com|net|org|jp|ca|io|co)\b|\d{4,}|(?:\+?\d[\s().-]*){7,}|\b\d+\s+[\p{L}][\p{L}\s.'-]*\s(?:street|st|road|rd|avenue|ave|lane|ln|drive|dr|boulevard|blvd)\b/iu.test(
     text.normalize("NFKC"),
   );
 /** These exceptions let a child's own name or a name from a story (Puss in Boots) pass. Insults such as "dickhead" stay barred. */
@@ -201,7 +201,9 @@ function blocked(text: string, language: Exclude<Language, "all">): string | und
       .replace(/[^a-z*#]/g, "")
       .replace(/[*#]/g, ".");
     if (pattern.replace(/\./g, "").length < 2) continue;
-    const found = prepared[language].find(({ form }) => new RegExp(`^${pattern}$`).test(form));
+    const found = prepared[language].find(
+      ({ form }) => form.length === pattern.length && new RegExp(`^${pattern}$`).test(form),
+    );
     if (found) return found.word;
   }
   for (const part of words) {
@@ -295,7 +297,7 @@ export function checkText(text: string, options: Options = {}): Result {
   if (personal(normal)) return { ok: false, reason: "personal" };
   // A name has letters: only numbers and marks ("007", "3.14") are not a name. Free text may hold numbers.
   if ((options.mode ?? "name") === "name" && !/\p{L}/u.test(normal)) return { ok: false, reason: "shape" };
-  if (!/[\p{L}\p{N}]/u.test(normal) || /<[^>]*>/u.test(normal)) return { ok: false, reason: "shape" };
+  if (!/[\p{L}\p{N}]/u.test(normal) || /<[^<>]*>/u.test(normal)) return { ok: false, reason: "shape" };
   const languages: Exclude<Language, "all">[] =
     options.lang && options.lang !== "all" ? [options.lang] : ["en", "ja", "fr", "de", "es", "it", "pt"];
   for (const language of languages) {
