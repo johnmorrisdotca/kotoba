@@ -183,6 +183,9 @@ describe("the proverbs and the four-character compounds", () => {
 });
 
 it("finds a phrase typed with its voicing marks stored apart", () => {
-  const rows = readSayings({ release: "x", sayings: [["急がば回れ", "いそがばまわれ", ["more haste, less speed"], 1, 0]] });
+  const rows = readSayings({
+    release: "x",
+    sayings: [["急がば回れ", "いそがばまわれ", ["more haste, less speed"], 1, 0]],
+  });
   expect(searchSayings(rows, "いそがば".normalize("NFD"))).toHaveLength(1);
 });

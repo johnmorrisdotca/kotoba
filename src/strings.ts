@@ -401,7 +401,9 @@ check は、単語そのものからリスト（かななら ja）を、長さ�
  * ```
  */
 export function kotobaSay(text: string, values: Readonly<Record<string, string | number>> = {}): string {
-  return text.replace(/\{(\w+)\}/g, (whole, name: string) => (Object.hasOwn(values, name) ? String(values[name]) : whole));
+  return text.replace(/\{(\w+)\}/g, (whole, name: string) =>
+    Object.hasOwn(values, name) ? String(values[name]) : whole,
+  );
 }
 
 /** The language a person asked for, by `en`, `ja`, `fr` or `de` or a tag that begins with one: English for anything else.
