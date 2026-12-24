@@ -102,6 +102,8 @@ export async function englishMeaning(word: string, words: WordListName = "en"): 
   if (table === undefined) {
     table = piece().then(readMeanings);
     read.set(word.length, table);
+    // A file that did not come is asked for again, not remembered as failed.
+    table.catch(() => read.delete(word.length));
   }
   return (await table).get(word.toLowerCase()) ?? null;
 }
