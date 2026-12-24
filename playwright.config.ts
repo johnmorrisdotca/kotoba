@@ -13,7 +13,7 @@ export default defineConfig({
   reporter: "list",
   use: { baseURL: `http://${host}:8420`, reducedMotion: "reduce", locale: "en-US" },
   webServer: ports.map((port) => ({
-    command: `pnpm exec vite preview --host ${host} --port ${port} --strictPort --outDir site`,
+    command: `pnpm exec vite preview --host ${host} --port ${port} --strictPort --outDir site --bypass-lock`,
     url: `http://${host}:${port}`,
   })),
   projects: [

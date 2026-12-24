@@ -83,8 +83,17 @@ const INDEX_TEXTS = {
   },
 };
 const BUILDER_TEXTS = {
-  en: { name: NAMES.en, what: "build a word game embed", description: "Choose a word list and daily play, preview a word game and copy its embed code." },
-  ja: { name: NAMES.ja, what: "単語ゲームの埋め込みを作る", description: "単語の一覧と、「今日の単語」で遊ぶかどうかを選び、単語ゲームを試して、埋め込みコードをコピーできます。" },
+  en: {
+    name: NAMES.en,
+    what: "build a word game embed",
+    description: "Choose a word list and daily play, preview a word game and copy its embed code.",
+  },
+  ja: {
+    name: NAMES.ja,
+    what: "単語ゲームの埋め込みを作る",
+    description:
+      "単語の一覧と、「今日の単語」で遊ぶかどうかを選び、単語ゲームを試して、埋め込みコードをコピーできます。",
+  },
 };
 const WORDNET = "https://wordnet.princeton.edu/license-and-commercial-use";
 const credits = pageCreditsHtml(
@@ -229,7 +238,10 @@ const builderParts: Record<string, string> = {
 writeFileSync(
   "site/builder.html",
   framed(
-    readFileSync("demo/builder.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key) => builderParts[key]),
+    readFileSync("demo/builder.html", "utf8").replace(
+      /<!-- ?family:([A-Za-z]+) ?-->/g,
+      (_match, key) => builderParts[key],
+    ),
     BUILDER_TEXTS,
   ),
 );

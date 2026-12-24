@@ -13,8 +13,7 @@ const $ = (id) => document.getElementById(id);
 // The page's own words, beside the game's (KOTOBA_STRINGS). The Japanese has not yet been read by a native reader: the page says so in Japanese only.
 const PAGE = {
   en: {
-    pitch:
-      "Guess a hidden word in six tries: a word game with its own dictionaries.",
+    pitch: "Guess a hidden word in six tries: a word game with its own dictionaries.",
     name: "Kotoba is 言葉, “words”.",
     nameLink: "About the name",
     pageDocs: "Docs",
@@ -91,8 +90,7 @@ const PAGE = {
       "Words from JMdict ({release}), the property of the Electronic Dictionary Research and Development Group, used under the Group's licence (CC BY-SA 4.0).",
   },
   ja: {
-    pitch:
-      "隠された単語を6回までに当てる、独自の辞書を使った単語ゲームです。",
+    pitch: "隠された単語を6回までに当てる、独自の辞書を使った単語ゲームです。",
     name: "「Kotoba」は「言葉」です。",
     nameLink: "名前について（英語）",
     pageDocs: "ドキュメント",
