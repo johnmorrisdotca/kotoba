@@ -4,7 +4,8 @@
  * Hepburn and Kunrei both (shi and si, chi and ti, tsu and tu, fu and hu, ji
  * and zi), the contracted sounds (kya, sho, ja), a doubled consonant for っ, n
  * or nn for ん, x or l before a vowel or ya/yu/yo/tsu/wa for a small kana,
- * and - for ー. "nn" before a vowel is ん and the next sound's n (konnichiha).
+ * and - for ー. In text read whole, "nn" before a vowel is ん and the next sound's n (konnichiha). A round reads
+ * one key at a time, where "nn" is ん at once: there こんにちは is konnnichiha.
  *
  * `readRomaji` turns what has been typed into kana and says what is left over
  * — the start of a sound not yet finished, "k" or "ky" or a last "n" — so the
@@ -137,7 +138,7 @@ export function readRomaji(typed: string): { kana: string[]; rest: string } {
       continue;
     }
     // n before a consonant (not y, not a vowel), or nn: ん. An nn before a vowel or y is ん and the start of
-    // the next sound, so konnichiha is こんにちは, as the common input methods read it.
+    // the next sound, so konnichiha is こんにちは.
     if (here === "n" && at + 1 < text.length) {
       const next = text[at + 1]!;
       if (next === "n") {
@@ -152,8 +153,9 @@ export function readRomaji(typed: string): { kana: string[]; rest: string } {
         continue;
       }
     }
-    // A doubled consonant: っ, and the second starts the next sound.
-    if (at + 1 < text.length && here === text[at + 1] && !VOWELS.includes(here) && here !== "n" && /[a-z]/.test(here)) {
+    // A doubled consonant: っ, and the second starts the next sound. Hepburn writes っち as tchi.
+    const doubled = here === text[at + 1] && !VOWELS.includes(here) && here !== "n" && /[a-z]/.test(here);
+    if (doubled || (here === "t" && text[at + 1] === "c")) {
       kana.push("っ");
       at += 1;
       continue;

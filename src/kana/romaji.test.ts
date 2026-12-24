@@ -53,3 +53,8 @@ describe("romaji into kana", () => {
     expect(read("q1ka")).toBe("か");
   });
 });
+
+it("reads the Hepburn tch as っち", () => {
+  expect(read("matcha")).toBe("まっちゃ");
+  expect(read("itchi")).toBe("いっち");
+});

@@ -14,7 +14,7 @@ console.log(markKanaGuess(["ぱ","な"],["は","な"]));
 console.log(kanaFound(["ぱ","な"],["は","な"]));
 ```
 
-`readRomaji` returns completed kana and an unfinished suffix; keep `rest` for the next key. `finishRomaji` flushes input when submitting. In native state, erase removes pending romaji before completed kana. Size and voicing controls affect the last kana; they leave alphabet games unchanged.
+`readRomaji` returns completed kana and an unfinished suffix; keep `rest` for the next key. `finishRomaji` flushes input when submitting. A round reads one key at a time, so `nn` is ん at once: type `konnnichiha` for こんにちは. In native state, erase removes pending romaji before completed kana. Size and voicing controls affect the last kana; they leave alphabet games unchanged.
 
 ## Match enough to finish
 
