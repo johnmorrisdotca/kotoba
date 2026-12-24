@@ -277,3 +277,56 @@ it("closes a tapped meaning and keeps the focus inside a shadow root", async () 
   document.dispatchEvent(new KeyboardEvent("keydown", { key: "a", bubbles: true }));
   expect(shadow.activeElement).toBe(row());
 });
+
+it("leaves the keys of a button in a shadow root inside a dialog, and takes its own inside one", async () => {
+  const { host, play, press } = start();
+  await play.ready;
+  const dialog = document.createElement("dialog");
+  const widget = document.createElement("div");
+  const button = document.createElement("button");
+  widget.attachShadow({ mode: "open" }).append(button);
+  dialog.append(widget);
+  host.append(dialog);
+  button.dispatchEvent(new KeyboardEvent("keydown", { key: "q", bubbles: true, composed: true }));
+  expect(play.game?.typed).toEqual([]);
+  press("a");
+  expect(play.game?.typed).toEqual(["a"]);
+
+  const own = document.createElement("div");
+  const inside = document.createElement("div");
+  const outer = document.createElement("dialog");
+  outer.append(own);
+  own.append(inside);
+  document.body.append(outer);
+  const second = mountKotoba(inside, { hidden: "apple", keyboardTarget: own, load: async () => english });
+  mounted.push(second);
+  await second.ready;
+  own.dispatchEvent(new KeyboardEvent("keydown", { key: "c", bubbles: true }));
+  expect(second.game?.typed).toEqual(["c"]);
+});
+
+it("keeps the round in play when a new hidden word is refused", async () => {
+  const { play, find, press } = start();
+  await play.ready;
+  press("a");
+  const told = find('[role="status"]')?.textContent;
+  await expect(play.newGame({ hidden: "abc" })).rejects.toThrow(RangeError);
+  expect(play.game?.typed).toEqual(["a"]);
+  expect(find('[role="status"]')?.textContent).toBe(told);
+  press("p");
+  expect(play.game?.typed).toEqual(["a", "p"]);
+});
+
+it("asks about a guess again after its meaning failed to load", async () => {
+  const meanings = vi.fn().mockRejectedValueOnce(new Error("offline")).mockResolvedValue("A bird.");
+  const { play, find, guess } = start({ meanings });
+  await play.ready;
+  guess("crane");
+  find("[data-guess]")?.focus();
+  await vi.waitFor(() => expect(meanings).toHaveBeenCalledTimes(1));
+  await new Promise((done) => setTimeout(done, 0));
+  expect(meanings).toHaveBeenCalledTimes(1);
+  find("[data-guess]")?.blur();
+  find("[data-guess]")?.focus();
+  await vi.waitFor(() => expect(find('[data-kt="meaning"]')).not.toBeNull());
+});

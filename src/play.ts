@@ -251,7 +251,7 @@ export function mountKotoba(container: HTMLElement, options: KotobaPlayOptions =
   let token = 0;
   let destroyed = false;
   let guideFor = "";
-  // What a word means, as the host's function answered: by language and word, a line or null (nothing to say, or it failed).
+  // What a word means, as the host's function answered: by language and word, a line or null (nothing to say).
   const askMeanings = options.meanings ?? null;
   const meant = new Map<string, string | null>();
   const asking = new Set<string>();
@@ -380,7 +380,8 @@ export function mountKotoba(container: HTMLElement, options: KotobaPlayOptions =
     Promise.resolve()
       .then(() => askMeanings(word, language))
       .then((line) => settle(typeof line === "string" && line.trim() !== "" ? line.trim() : null))
-      .catch(() => settle(null));
+      // A failure is not an answer: the word is asked about again the next time it is wanted. Nothing is redrawn, which would ask at once.
+      .catch(() => asking.delete(key));
   }
 
   /** The status line: the meaning of the guess being looked at if there is one to show, otherwise what it says. Nothing else on the page is touched, so a tap on a guess moves nothing and keeps the focus where it was. */
@@ -578,13 +579,15 @@ export function mountKotoba(container: HTMLElement, options: KotobaPlayOptions =
   /** The device's keyboard does what the one on the page does. */
   function onKey(event: KeyboardEvent) {
     if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing || game === null) return;
-    // Where the key was pressed: inside another component's shadow root, `event.target` is only its host.
-    const target = event.composedPath()[0] as Element | undefined;
-    if (target?.closest?.('input, textarea, select, [contenteditable]:not([contenteditable="false"]), dialog')) return;
+    // From where the key was pressed up to where the game listens, through any shadow roots on the way.
+    const path = event.composedPath();
+    const inside = path.slice(0, path.indexOf(keyboardTarget) + 1) as Partial<Element>[];
+    const within = (selector: string) => inside.some((each) => each.matches?.(selector));
+    if (within('input, textarea, select, [contenteditable]:not([contenteditable="false"]), dialog')) return;
     // A `<kotoba-game>` reads its own keys, so a game listening to the whole page leaves them to it.
-    if (keyboardTarget === doc && target?.closest?.("[data-kotoba-embed]")) return;
+    if (keyboardTarget === doc && within("[data-kotoba-embed]")) return;
     // Enter on a control that has the focus presses that control, so a control outside the game keeps its Enter.
-    if (event.key === "Enter" && target?.closest?.("a[href], button, summary")) return;
+    if (event.key === "Enter" && within("a[href], button, summary")) return;
     if (event.key === "Enter") {
       event.preventDefault();
       submit();
@@ -602,14 +605,7 @@ export function mountKotoba(container: HTMLElement, options: KotobaPlayOptions =
 
   /** The word a round hides: the one given, or the day's, or a seed's, or a draw's, from the easy answers or the answers. */
   function pick(loaded: LoadedWordList, next: KotobaNewGame): string {
-    if (next.hidden !== undefined) {
-      const hidden = next.hidden.normalize("NFC").toLowerCase();
-      // Kana typed as romaji, then made small or given a mark: hiragana and the long-vowel bar.
-      const typed = choice.words === "ja" ? /^[ぁ-わをんゔー]*$/ : new RegExp(`^[${wordGameKeys(choice.words)}]*$`);
-      if ([...hidden].length !== choice.size || !typed.test(hidden))
-        throw new RangeError(`“${next.hidden}” cannot be typed as a word of ${choice.size} in ${choice.words}`);
-      return hidden;
-    }
+    if (next.hidden !== undefined) return next.hidden.normalize("NFC").toLowerCase();
     const pool = choice.easy && loaded.easy.length > 0 ? loaded.easy : loaded.answers;
     if (next.daily !== undefined && next.daily !== false) {
       const day = typeof next.daily === "string" ? next.daily : dayKey(now());
@@ -620,6 +616,16 @@ export function mountKotoba(container: HTMLElement, options: KotobaPlayOptions =
   }
 
   async function deal(next: KotobaNewGame): Promise<void> {
+    // A hidden word nobody could find is refused before the round on the table is touched.
+    if (next.hidden !== undefined) {
+      const words = next.words ?? choice.words;
+      const size = next.size ?? (next.words === undefined ? choice.size : words === "ja" ? 4 : 5);
+      const hidden = next.hidden.normalize("NFC").toLowerCase();
+      // Kana typed as romaji, then made small or given a mark: hiragana and the long-vowel bar.
+      const typed = words === "ja" ? /^[ぁ-わをんゔー]*$/ : new RegExp(`^[${wordGameKeys(words)}]*$`);
+      if ([...hidden].length !== size || !typed.test(hidden))
+        throw new RangeError(`“${next.hidden}” cannot be typed as a word of ${size} in ${words}`);
+    }
     if (next.words !== undefined) {
       choice.words = next.words;
       if (next.size === undefined) choice.size = next.words === "ja" ? 4 : 5;
@@ -635,14 +641,11 @@ export function mountKotoba(container: HTMLElement, options: KotobaPlayOptions =
     shown = -1;
     draw();
     changed();
-    let loaded: LoadedWordList | null;
-    try {
-      loaded = await load(choice.words, choice.size);
-    } catch (error) {
+    const loaded = await load(choice.words, choice.size).catch((error: unknown) => {
       // A list that fails after a newer round was asked for is nothing to report.
-      if (mine !== token || destroyed) return;
-      throw error;
-    }
+      if (mine === token && !destroyed) throw error;
+      return null;
+    });
     // A newer round was asked for while this list was coming: that one is the one to deal.
     if (mine !== token || destroyed) return;
     if (loaded === null) throw new RangeError(`there is no list of ${choice.size} in ${choice.words}`);

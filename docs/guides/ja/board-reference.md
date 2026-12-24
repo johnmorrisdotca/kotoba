@@ -26,7 +26,7 @@ play.destroy();          // off the page, and the keyboard let go
 | `rows` | 推測の回数 | 6 |
 | `seed` | 同じシードは同じリストから同じ単語を選びます | 1つを抽選します |
 | `daily` | 今日の単語：`true` は UTC の今日、または `YYYY-MM-DD` の日 |  |
-| `hidden` | リストにかかわらず当てる単語 |  |
+| `hidden` | リストにかかわらず当てる単語。回の文字数と同じ長さで、盤面のキーで打てる単語にします。そうでないとエラーになります |  |
 | `locale` | ゲームの言葉の言語：`en`、`ja`、`fr`、`de` | `en` |
 | `strings` | 言語の言葉を上書きする独自の言葉：`KOTOBA_STRINGS` のどの名前でも |  |
 | `theme` | ゲームに設定する CSS 変数 |  |
