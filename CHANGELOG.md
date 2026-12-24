@@ -9,6 +9,24 @@ All notable changes to this project are written here. The format follows
 ### Changed
 
 - The demo and the builder say at the top what the page is, with a way home, and credit their data above the footer; the embed page shows a small credit line. / デモと埋め込み作成ページの上部にページの内容とホームへのリンクを、フッターの上にデータの出典を表示します。埋め込みページには出典を小さく表示します。
+- The site has a site map, so search engines can find every page. / サイトマップを追加し、検索エンジンがすべてのページを見つけられるようにしました。
+
+### Fixed
+
+- The board leaves alone keys typed into a Japanese input method, into editable text, on a link or button, or meant for another game on the page, and it hears keys inside a shadow root. / 日本語の入力中や編集できる欄、リンクやボタン、ページ内の別のゲームで押したキーは、盤面が受け取らないようにしました。シャドウ DOM の中でもキーを受け取ります。
+- The result of a finished round stays on screen when a key is pressed. / 終わった回の結果は、キーを押しても消えなくなりました。
+- A hidden word that the keys cannot type is refused with an error, instead of making a round nobody can win. / キーで入力できない言葉を答えに指定すると、エラーになります。勝てない回は作られません。
+- A list that fails to load after another has been chosen no longer disturbs the game. / 別のリストを選んだ後で、前のリストの読み込みが失敗しても、ゲームに影響しなくなりました。
+- The `<kotoba-game>` element takes properties set before it is registered, keeps today's round going past midnight, and can be hidden with `hidden`. / `<kotoba-game>` 要素は、登録する前に設定した値を使います。今日の言葉の回は日付が変わっても続き、`hidden` で隠せます。
+- An orange kana shows no size or mark arrow when the word holds that kana just as it was typed. / 入力したとおりのかなが言葉にあるとき、オレンジのかなに矢印を出さないようにしました。
+- Romaji `tch` gives a small っ, so `matcha` types まっちゃ. / ローマ字の `tch` は小さい「っ」になります。`matcha` で「まっちゃ」と打てます。
+- Romaji typed after the last place is filled is no longer kept. / 最後のマスが埋まった後に打ったローマ字は、残らなくなりました。
+- Voicing marks and accents stored as characters of their own are read as part of their letter. / 濁点やアクセント記号が別の文字として保存されていても、前の文字と合わせて1文字として読みます。
+- Names such as `constructor` and `toString` are read as ordinary words by the command line, the list loader and `kotobaSay`. / `constructor` や `toString` のような名前も、コマンドライン、リストの読み込み、`kotobaSay` でふつうの言葉として扱います。
+- The command line ends quietly when the program reading its output stops early. / 出力を読むプログラムが先に終わっても、コマンドラインはエラーを出さずに終わります。
+- A meanings file that failed to load is asked for again. / 意味のファイルの読み込みに失敗した場合は、次にもう一度読み込みます。
+- The children's text filter checks long text far faster. / 子ども向けの文字フィルターが、長い文章をずっと速く調べます。
+- On the demo, a list that arrives late no longer shows its word counts under the list chosen since. / デモで、遅れて読み込まれたリストの語数が、後から選んだリストに表示されなくなりました。
 
 ## [1.15.1] - 2026-12-23
 
