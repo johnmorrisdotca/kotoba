@@ -596,7 +596,7 @@ export function mountKotoba(container: HTMLElement, options: KotobaPlayOptions =
 
   /** The word a round hides: the one given, or the day's, or a seed's, or a draw's, from the easy answers or the answers. */
   function pick(loaded: LoadedWordList, next: KotobaNewGame): string {
-    if (next.hidden !== undefined) return next.hidden.toLowerCase();
+    if (next.hidden !== undefined) return next.hidden.normalize("NFC").toLowerCase();
     const pool = choice.easy && loaded.easy.length > 0 ? loaded.easy : loaded.answers;
     if (next.daily !== undefined && next.daily !== false) {
       const day = typeof next.daily === "string" ? next.daily : dayKey(now());

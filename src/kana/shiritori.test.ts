@@ -103,3 +103,9 @@ describe("a tempting wrong answer", () => {
     expect(shiritoriDistractorScore("かさ", "さ")).toBe(6);
   });
 });
+
+it("joins a voicing mark stored as a character of its own", () => {
+  const apart = (text: string) => text.normalize("NFD");
+  expect(normalizeShiritoriReading(apart("ぱんダ"))).toBe("ぱんだ");
+  expect(shiritoriHeadKey(apart("がっこう"), { voicing: "kept" })).toBe("が");
+});

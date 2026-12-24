@@ -166,3 +166,13 @@ it("keeps a pending meaning from changing a different round and treats lookup fa
   expect(play.game?.status).toBe("won");
   expect(find('[data-kt="meaning"]')).toBeNull();
 });
+
+it("can win a kana word handed over with its voicing marks stored apart", async () => {
+  const load = async () => ({ easy: [], answers: ["ことば"], allowed: new Set(["ことば"]) });
+  const { play, find } = start({ words: "ja", size: 3, hidden: "ことば".normalize("NFD"), load });
+  await play.ready;
+  for (const key of "kotoha") find(`[data-letter="${key}"]`)?.click();
+  find('[data-act="mark"]')?.click();
+  find('[data-act="enter"]')?.click();
+  expect(play.game?.status).toBe("won");
+});

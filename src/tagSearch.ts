@@ -43,7 +43,7 @@ export function searchTagged<Row extends SearchableRow>(
   details: (row: Row) => readonly string[],
 ): Row[] {
   const filter = typeof options.tag === "string" ? [options.tag] : options.tag;
-  const needle = text.trim().toLowerCase();
+  const needle = text.normalize("NFC").trim().toLowerCase();
   if (needle === "") {
     return filter === undefined ? [...rows] : rows.filter((row) => row.tags?.some((id) => filter.includes(id)));
   }

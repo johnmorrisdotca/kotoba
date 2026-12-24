@@ -188,3 +188,10 @@ describe("the command line", () => {
 it("answers null for a list named after an object's own member", async () => {
   expect(await loadWordList("constructor" as never, 5)).toBeNull();
 });
+
+it("reads voicing marks and accents stored as characters of their own", async () => {
+  const apart = (text: string) => text.normalize("NFD");
+  expect(await runCli(["check", apart("がっこう")])).toEqual(await runCli(["check", "がっこう"]));
+  expect(await runCli(["mark", apart("がっこう"), "がっこう"])).toEqual(await runCli(["mark", "がっこう", "がっこう"]));
+  expect((await runCli(["mark", apart("über"), "über", "--words", "de"])).code).toBe(0);
+});

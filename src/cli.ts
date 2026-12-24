@@ -193,7 +193,7 @@ export async function runCli(args: readonly string[], around: CliSurroundings = 
   if (command === undefined) return wrong(t.cliNoCommand);
   if (!(COMMANDS as readonly string[]).includes(command)) return wrong(kotobaSay(t.cliCommandBad, { part: command }));
   const json = asked.flags.has("json");
-  const given = asked.words.slice(1);
+  const given = asked.words.slice(1).map((word) => word.normalize("NFC"));
   const emit = (data: unknown): CliResult => ({ code: 0, out: `${JSON.stringify(data, null, 2)}\n`, err: "" });
 
   if (asked.values.words !== undefined && !(WORDS as readonly string[]).includes(asked.values.words))
