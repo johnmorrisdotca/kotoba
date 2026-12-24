@@ -255,6 +255,8 @@ export function mountKotoba(container: HTMLElement, options: KotobaPlayOptions =
   const askMeanings = options.meanings ?? null;
   const meant = new Map<string, string | null>();
   const asking = new Set<string>();
+  /** The element that has the focus, where the game is: inside a shadow root the document only names its host. */
+  const focusedElement = () => (root.getRootNode() as Document | ShadowRoot).activeElement;
   /** The guess row whose meaning the status line is showing, or -1. */
   let shown = -1;
   let pointer = "mouse";
@@ -308,15 +310,16 @@ export function mountKotoba(container: HTMLElement, options: KotobaPlayOptions =
 
   const refusals: Record<WordGameRefusal, keyof KotobaStrings> = { "too-short": "tooShort", "not-a-word": "notWord" };
 
+  // A round that is over takes no keys, and its result stays on the status line.
   function type(letter: string) {
-    if (game === null || list === null) return;
+    if (game === null || list === null || game.status !== "playing") return;
     update(typeWordGame(game, letter, now()));
   }
   function erase() {
-    if (game !== null) update(eraseWordGame(game));
+    if (game?.status === "playing") update(eraseWordGame(game));
   }
   function change(what: "size" | "mark") {
-    if (game !== null) update(changeWordGame(game, what));
+    if (game?.status === "playing") update(changeWordGame(game, what));
   }
   function submit() {
     if (game === null || list === null || game.status !== "playing") return;
@@ -440,9 +443,8 @@ export function mountKotoba(container: HTMLElement, options: KotobaPlayOptions =
     const over = round !== null && round.status !== "playing";
     paintStatus();
     // A row of the board the focus is on is given it back when the board is drawn again, so that tabbing along the guesses is not lost to a letter typed.
-    const focused = grid.contains(doc.activeElement)
-      ? [...grid.children].indexOf(doc.activeElement?.closest(".kt-row") as Element)
-      : -1;
+    const active = focusedElement();
+    const focused = grid.contains(active) ? [...grid.children].indexOf(active?.closest(".kt-row") as Element) : -1;
 
     // The board: a row for every guess the round gives, the guesses marked, the row being typed, and empty places.
     const size = round?.size ?? choice.size;
@@ -553,7 +555,7 @@ export function mountKotoba(container: HTMLElement, options: KotobaPlayOptions =
       if (event.pointerType === "mouse") look(row);
     });
     line.addEventListener("pointerleave", (event) => {
-      if (event.pointerType === "mouse" && shown === row && doc.activeElement !== line) look(-1);
+      if (event.pointerType === "mouse" && shown === row && focusedElement() !== line) look(-1);
     });
     line.addEventListener("click", () => look(pointer === "mouse" ? row : shown === row ? -1 : row));
     line.addEventListener("focus", () => {
@@ -568,17 +570,21 @@ export function mountKotoba(container: HTMLElement, options: KotobaPlayOptions =
   }
   /** A press anywhere but on a guess puts the status line back. */
   function onPress(event: Event) {
-    if (shown >= 0 && !(event.target as Element | null)?.closest?.(".kt-row[data-guess]")) look(-1);
+    const target = event.composedPath()[0] as Element | undefined;
+    if (shown >= 0 && !target?.closest?.(".kt-row[data-guess]")) look(-1);
   }
   doc.addEventListener("pointerdown", onPress);
 
   /** The device's keyboard does what the one on the page does. */
   function onKey(event: KeyboardEvent) {
-    if (event.ctrlKey || event.metaKey || event.altKey || game === null) return;
-    const target = event.target;
-    if ((target as Element | null)?.closest?.("input, textarea, select, [contenteditable=true], dialog")) return;
+    if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing || game === null) return;
+    // Where the key was pressed: inside another component's shadow root, `event.target` is only its host.
+    const target = event.composedPath()[0] as Element | undefined;
+    if (target?.closest?.('input, textarea, select, [contenteditable]:not([contenteditable="false"]), dialog')) return;
+    // A `<kotoba-game>` reads its own keys, so a game listening to the whole page leaves them to it.
+    if (keyboardTarget === doc && target?.closest?.("[data-kotoba-embed]")) return;
     // Enter on a control that has the focus presses that control, so a control outside the game keeps its Enter.
-    if (event.key === "Enter" && (target as Element | null)?.closest?.("button, select, input, textarea")) return;
+    if (event.key === "Enter" && target?.closest?.("a[href], button, summary")) return;
     if (event.key === "Enter") {
       event.preventDefault();
       submit();
@@ -596,7 +602,14 @@ export function mountKotoba(container: HTMLElement, options: KotobaPlayOptions =
 
   /** The word a round hides: the one given, or the day's, or a seed's, or a draw's, from the easy answers or the answers. */
   function pick(loaded: LoadedWordList, next: KotobaNewGame): string {
-    if (next.hidden !== undefined) return next.hidden.normalize("NFC").toLowerCase();
+    if (next.hidden !== undefined) {
+      const hidden = next.hidden.normalize("NFC").toLowerCase();
+      // Kana typed as romaji, then made small or given a mark: hiragana and the long-vowel bar.
+      const typed = choice.words === "ja" ? /^[ぁ-わをんゔー]*$/ : new RegExp(`^[${wordGameKeys(choice.words)}]*$`);
+      if ([...hidden].length !== choice.size || !typed.test(hidden))
+        throw new RangeError(`“${next.hidden}” cannot be typed as a word of ${choice.size} in ${choice.words}`);
+      return hidden;
+    }
     const pool = choice.easy && loaded.easy.length > 0 ? loaded.easy : loaded.answers;
     if (next.daily !== undefined && next.daily !== false) {
       const day = typeof next.daily === "string" ? next.daily : dayKey(now());
@@ -622,7 +635,14 @@ export function mountKotoba(container: HTMLElement, options: KotobaPlayOptions =
     shown = -1;
     draw();
     changed();
-    const loaded = await load(choice.words, choice.size);
+    let loaded: LoadedWordList | null;
+    try {
+      loaded = await load(choice.words, choice.size);
+    } catch (error) {
+      // A list that fails after a newer round was asked for is nothing to report.
+      if (mine !== token || destroyed) return;
+      throw error;
+    }
     // A newer round was asked for while this list was coming: that one is the one to deal.
     if (mine !== token || destroyed) return;
     if (loaded === null) throw new RangeError(`there is no list of ${choice.size} in ${choice.words}`);

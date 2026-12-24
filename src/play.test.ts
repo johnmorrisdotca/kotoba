@@ -176,3 +176,104 @@ it("can win a kana word handed over with its voicing marks stored apart", async 
   find('[data-act="enter"]')?.click();
   expect(play.game?.status).toBe("won");
 });
+
+it("leaves the keys of a text editor, another component's field and a kotoba-game to them", async () => {
+  const { host, play, press } = start();
+  await play.ready;
+  const editors = ["", "plaintext-only", "true"].map((value) => {
+    const editor = document.createElement("div");
+    editor.setAttribute("contenteditable", value);
+    return editor;
+  });
+  const widget = document.createElement("div");
+  const field = document.createElement("input");
+  widget.attachShadow({ mode: "open" }).append(field);
+  const other = document.createElement("kotoba-game");
+  other.setAttribute("data-kotoba-embed", "");
+  host.append(...editors, widget, other);
+  for (const target of [...editors, field, other]) {
+    const event = new KeyboardEvent("keydown", { key: "Backspace", bubbles: true, composed: true, cancelable: true });
+    press("a", document);
+    target.dispatchEvent(new KeyboardEvent("keydown", { key: "b", bubbles: true, composed: true }));
+    expect(target.dispatchEvent(event)).toBe(true);
+    expect(play.game?.typed).toEqual(["a"]);
+    press("Backspace");
+  }
+  press("a", document, { isComposing: true });
+  expect(play.game?.typed).toEqual([]);
+});
+
+it("leaves Enter to a link and a disclosure that have the focus", async () => {
+  const { host, play, press } = start();
+  await play.ready;
+  const link = document.createElement("a");
+  link.href = "#there";
+  const summary = document.createElement("summary");
+  host.append(link, summary);
+  for (const letter of "crane") press(letter);
+  expect(press("Enter", link)).toBe(true);
+  expect(press("Enter", summary)).toBe(true);
+  expect(play.game?.guesses).toEqual([]);
+});
+
+it("keeps the result on the status line when keys are pressed after the round", async () => {
+  const onChange = vi.fn();
+  const { play, find, press, guess } = start({ onChange });
+  await play.ready;
+  guess("apple");
+  const told = find('[role="status"]')?.textContent;
+  const calls = onChange.mock.calls.length;
+  press("a");
+  press("Backspace");
+  expect(find('[role="status"]')?.textContent).toBe(told);
+  expect(onChange).toHaveBeenCalledTimes(calls);
+});
+
+it("lets an older list fail without rejecting once a newer round was asked for", async () => {
+  let fail!: (error: Error) => void;
+  const load = vi
+    .fn()
+    .mockReturnValueOnce(new Promise((_, reject) => (fail = reject)))
+    .mockResolvedValueOnce(english);
+  const { play } = start({ load });
+  await play.newGame({ hidden: "crane" });
+  fail(new Error("offline"));
+  await expect(play.ready).resolves.toBeUndefined();
+  expect(play.game?.hidden).toBe("crane");
+});
+
+it("refuses a hidden word that no round could find", async () => {
+  for (const options of [{ hidden: "cat" }, { hidden: "l'été" }, { words: "ja" as const, size: 3, hidden: "コーヒ" }]) {
+    await expect(start(options).play.ready).rejects.toThrow(RangeError);
+  }
+});
+
+it("closes a tapped meaning and keeps the focus inside a shadow root", async () => {
+  const host = document.createElement("div");
+  const inside = document.createElement("div");
+  const shadow = host.attachShadow({ mode: "open" });
+  shadow.append(inside);
+  document.body.append(host);
+  const play = mountKotoba(inside, { hidden: "apple", load: async () => english, meanings: async () => "A bird." });
+  mounted.push(play);
+  await play.ready;
+  for (const key of ["c", "r", "a", "n", "e", "Enter"]) {
+    document.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }));
+  }
+  const row = () => shadow.querySelector<HTMLElement>("[data-guess]") as HTMLElement;
+  const meaning = () => shadow.querySelector('[data-kt="status"] [data-kt="meaning"]');
+  const tap = () => {
+    for (const type of ["pointerdown", "click"]) {
+      const event = new MouseEvent(type, { bubbles: true, composed: true });
+      Object.defineProperty(event, "pointerType", { value: "touch" });
+      row().dispatchEvent(event);
+    }
+  };
+  tap();
+  await vi.waitFor(() => expect(meaning()).not.toBeNull());
+  tap();
+  expect(meaning()).toBeNull();
+  row().focus();
+  document.dispatchEvent(new KeyboardEvent("keydown", { key: "a", bubbles: true }));
+  expect(shadow.activeElement).toBe(row());
+});
