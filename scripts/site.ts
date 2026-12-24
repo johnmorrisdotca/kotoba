@@ -134,20 +134,6 @@ cpSync(`${jisho}/data/words`, "site/jisho/data/words", {
   filter: (file) => /(^|[\\/])(words|manifest\.data\.js|r\d+\.data\.js)$/.test(file),
 });
 
-const settingsHeader = familyHeader({
-  id,
-  links: [
-    { href: "docs/index.html", say: "pageDocs" },
-    { href: "api.html", say: "pageApi" },
-  ],
-});
-// The cloth and the Help switch are this page's own settings, so they stand in its rows of choices, not in the Menu.
-const [clothRow, cloth] =
-  /\s*<div class="fam-menu-row"><span class="fam-menu-label" data-say="cloth"><\/span>(<div class="cloth".*?<\/div>)<\/div>/.exec(
-    settingsHeader,
-  )!;
-const [help] = /<button [^>]*data-help-switch[^>]*><\/button>/.exec(settingsHeader)!;
-
 // The page is demo/index.html; each <!-- family:key --> in it is replaced by the text below.
 const pageParts: Record<string, string> = {
   head: familyHead({
@@ -159,9 +145,13 @@ const pageParts: Record<string, string> = {
   }),
   thumbnail: thumbnailHead(JSON.parse(readFileSync("package.json", "utf8")), { alt: ALT }),
   icon,
-  header: settingsHeader.replace(clothRow, "").replace(help, ""),
-  cloth,
-  help,
+  header: familyHeader({
+    id,
+    links: [
+      { href: "docs/index.html", say: "pageDocs" },
+      { href: "api.html", say: "pageApi" },
+    ],
+  }),
   unreviewed: familyUnreviewed({ id }),
   footer,
   script: `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>\n    <script type="module" src="embed-panel.js"></script>\n    <script type="module" src="page.js"></script>`,

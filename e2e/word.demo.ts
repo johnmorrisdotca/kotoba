@@ -25,6 +25,14 @@ async function tap(page: Page, selector: string | Locator) {
   else await target.click();
 }
 
+/** A page setting, chosen in the header's Menu: opened if it is shut, and closed again so the next tap lands where it is aimed. */
+async function tapInMenu(page: Page, selector: string | Locator) {
+  const opener = page.locator('kazoku-menu.fam-menu button.opener[aria-controls="panel"]');
+  if ((await opener.getAttribute("aria-expanded")) !== "true") await tap(page, opener);
+  await tap(page, selector);
+  await page.keyboard.press("Escape");
+}
+
 /** The page's language, chosen from the header's language button. */
 async function tapLanguage(page: Page, code: string) {
   await tap(page, "kazoku-language-picker .opener");
@@ -323,13 +331,13 @@ test("Put it in your page: the code and the command are the game's own, and the 
   await sound(page, errors);
 });
 
-test("the cloth patches in the page's settings change the felt behind the board", async ({ page }) => {
+test("the cloth patches in the header change the felt behind the board", async ({ page }) => {
   await open(page);
   const felt = () => page.locator(".game").evaluate((el) => getComputedStyle(el).backgroundImage);
   const green = await felt();
-  await tap(page, 'button[data-cloth="wood"]');
+  await tapInMenu(page, 'button[data-cloth="wood"]');
   expect(await felt()).not.toBe(green);
-  await tap(page, 'button[data-cloth="green"]');
+  await tapInMenu(page, 'button[data-cloth="green"]');
   expect(await felt()).toBe(green);
 });
 
@@ -369,7 +377,7 @@ test("Help is off at first, and on it shows a line under each option row, in eit
   await expect(lines.first()).toBeHidden();
   const surface = page.locator('[data-testid="game"] [data-kt="grid"]').first();
   const before = await surface.boundingBox();
-  await tap(page, "[data-help-switch]");
+  await tapInMenu(page, "[data-help-switch]");
   await expect(page.locator("html")).toHaveAttribute("data-help", "on");
   for (const row of await rows.all()) {
     // A row in a tab that is not showing has its line, and shows it when the tab opens.
@@ -407,7 +415,7 @@ test("Help is off at first, and on it shows a line under each option row, in eit
   // The choice is kept, and turning it off hides every line again.
   await page.reload();
   await expect(page.locator("[data-help-switch]")).toHaveAttribute("aria-pressed", "true");
-  await tap(page, "[data-help-switch]");
+  await tapInMenu(page, "[data-help-switch]");
   await expect(lines.first()).toBeHidden();
   expect(errors).toEqual([]);
 });

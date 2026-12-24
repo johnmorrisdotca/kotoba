@@ -17,6 +17,8 @@ for (const { name, path, ready } of views) {
     await page.goto(path);
     if (ready === "main h1") await expect(page.locator(ready)).toBeVisible();
     else await expect(page.locator(ready)).toContainText("Guess the 5-letter word");
+    // A control still fading to its chosen colour would be measured halfway.
+    await page.evaluate(() => Promise.all(document.getAnimations().map(({ finished }) => finished)));
     const { violations } = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
       .analyze();
