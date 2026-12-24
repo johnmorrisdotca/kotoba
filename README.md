@@ -14,7 +14,7 @@ English, French, German and Japanese (kana) dictionaries for five-letter and oth
   <a href="./NOTICE.md"><img alt="Code MIT; word lists SCOWL, CC BY-SA 4.0" src="https://img.shields.io/badge/licence-MIT%20code%2C%20CC%20BY--SA%20lists-2f5d4a"></a>
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/kotoba/docs/api/main/index.html"><img alt="18.2 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-18.2%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/kotoba/docs/api/main/index.html"><img alt="18.3 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-18.3%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/kotoba#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 

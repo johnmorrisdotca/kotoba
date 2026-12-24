@@ -2,12 +2,12 @@
   "measured": "esbuild 0.28.2, bundled with splitting, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
-      "minified": 55695,
-      "gzip": 18206
+      "minified": 55984,
+      "gzip": 18309
     },
     "./children-filter": {
-      "minified": 11045,
-      "gzip": 5052
+      "minified": 11063,
+      "gzip": 5060
     },
     "./words-en": {
       "minified": 186997,
@@ -58,8 +58,8 @@
       "gzip": 81649
     },
     "./cli": {
-      "minified": 43042,
-      "gzip": 13661,
+      "minified": 43336,
+      "gzip": 13803,
       "chunks": {
         "count": 6,
         "minified": 894447,
@@ -80,8 +80,8 @@
       "gzip": 193723
     },
     "./meanings-en": {
-      "minified": 6595,
-      "gzip": 2706,
+      "minified": 6627,
+      "gzip": 2722,
       "chunks": {
         "count": 3,
         "minified": 988739,
@@ -90,8 +90,8 @@
       }
     },
     "./load": {
-      "minified": 1052,
-      "gzip": 580,
+      "minified": 1072,
+      "gzip": 596,
       "chunks": {
         "count": 6,
         "minified": 894447,
@@ -100,8 +100,8 @@
       }
     },
     "./play": {
-      "minified": 64142,
-      "gzip": 20679,
+      "minified": 64871,
+      "gzip": 21035,
       "chunks": {
         "count": 6,
         "minified": 894447,
@@ -110,8 +110,8 @@
       }
     },
     "./element": {
-      "minified": 71071,
-      "gzip": 22908,
+      "minified": 72113,
+      "gzip": 23378,
       "chunks": {
         "count": 7,
         "minified": 895270,
@@ -120,8 +120,8 @@
       }
     },
     "./element/define": {
-      "minified": 71076,
-      "gzip": 22912,
+      "minified": 72118,
+      "gzip": 23380,
       "chunks": {
         "count": 7,
         "minified": 895270,
