@@ -67,6 +67,7 @@ export class KotobaGame extends ElementBase {
   #mount: KotobaPlay | null = null;
   #key = "";
   #revision = 0;
+  #connected = false;
   #options: KotobaElementOptions = {};
   #widthBefore: string | null = null;
   #widthOwned = false;
@@ -88,20 +89,30 @@ export class KotobaGame extends ElementBase {
       value?.theme !== this.#options.theme;
     this.#options = value ?? {};
     if (reset) this.#key = "";
-    if (this.isConnected) this.#refresh();
+    if (this.#connected) this.#refresh();
   }
   connectedCallback(): void {
+    // A property set before the tag was defined sits on the element itself and hides the one defined here.
+    const own = this as unknown as Record<string, unknown>;
+    for (const name of ["options", ...KotobaGame.observedAttributes]) {
+      if (!Object.hasOwn(this, name)) continue;
+      const value = own[name];
+      delete own[name];
+      if (value !== null && value !== undefined) own[name] = value;
+    }
+    this.#connected = true;
     if (!this.hasAttribute("tabindex")) this.tabIndex = 0;
     this.#refresh();
   }
   disconnectedCallback(): void {
+    this.#connected = false;
     ++this.#revision;
     this.#mount?.destroy();
     this.#mount = null;
     this.#key = "";
   }
   attributeChangedCallback(): void {
-    if (this.isConnected) this.#refresh();
+    if (this.#connected) this.#refresh();
   }
   /** The current structured round, including its hidden word; keep it within trusted host code. */
   get game(): WordGame | null {
@@ -228,6 +239,8 @@ export class KotobaGame extends ElementBase {
         "[data-kotoba-embed] .kt-root{--kt-board:#202823;--kt-ink:#f3efe4;--kt-cell:#455349;--kt-cell-ink:#f3efe4}";
       style.textContent =
         KOTOBA_PLAY_CSS +
+        // The `display` set on the element must not show one the page has hidden.
+        "[data-kotoba-embed][hidden]{display:none!important}" +
         dark.replaceAll("[data-kotoba-embed]", '[data-kotoba-embed][theme="dark"]') +
         "@media(prefers-color-scheme:dark){" +
         dark.replaceAll("[data-kotoba-embed]", '[data-kotoba-embed]:not([theme="light"]):not([theme="dark"])') +
@@ -279,10 +292,12 @@ export class KotobaGame extends ElementBase {
       const seed = this.hasAttribute("seed") ? n("seed", 1) : this.#options.seed;
       if (seed !== undefined && (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff))
         throw new RangeError("Use a whole seed from 0 to 4294967295.");
-      const day = embedDay(
+      const asked =
         this.getAttribute("daily") ??
-          (this.#options.daily === true ? "today" : this.#options.daily === false ? "off" : this.#options.daily),
-      );
+        (this.#options.daily === true ? "today" : this.#options.daily === false ? "off" : this.#options.daily);
+      const day = embedDay(asked);
+      // A day asked for as "today" changes with the date; one written out does not.
+      const today = day !== null && embedDay(asked, new Date(0)) !== day;
       const round = {
         words,
         size: letters,
@@ -292,7 +307,11 @@ export class KotobaGame extends ElementBase {
         easy: isOn(this.getAttribute("easy"), this.#options.easy ?? false),
         hidden: this.#options.hidden,
       };
-      const key = JSON.stringify([round, isOn(this.getAttribute("keyboard"), this.#options.keyboard ?? true)]);
+      // The round dealt for "today" is kept through a change of look or language, also past midnight.
+      const key = JSON.stringify([
+        today ? { ...round, daily: "today" } : round,
+        isOn(this.getAttribute("keyboard"), this.#options.keyboard ?? true),
+      ]);
       const locale = kotobaLanguage(
         this.getAttribute("lang") ?? this.#options.locale ?? this.ownerDocument.documentElement.lang,
       );

@@ -161,3 +161,47 @@ it("drops an obsolete load when the custom element is removed and connected agai
   expect(element.game?.hidden).toBe("apple");
   expect(element.querySelectorAll(".kt-root")).toHaveLength(1);
 });
+
+it("takes properties set before the tag was defined, over attributes written before them", async () => {
+  const element = document.createElement("kotoba-late") as KotobaGame;
+  element.setAttribute("letters", "4");
+  element.setAttribute("theme", "dark");
+  const early = { options: { hidden: "apple", load: async () => english }, letters: 5, theme: undefined };
+  Object.assign(element, early);
+  document.body.append(element);
+  defineGame("kotoba-late");
+  await element.player?.ready;
+  expect(element.letters).toBe("5");
+  expect(element.theme).toBe("dark");
+  expect(element.game?.hidden).toBe("apple");
+  expect(Object.keys(element)).toEqual([]);
+});
+
+it("keeps today's round through a change of language or look after midnight", async () => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-10-09T23:59:00Z"));
+  defineGame();
+  const element = document.createElement("kotoba-game") as KotobaGame;
+  element.options = { load: async () => english };
+  element.daily = "today";
+  document.body.append(element);
+  await element.player?.ready;
+  const player = element.player;
+  vi.setSystemTime(new Date("2026-10-10T00:01:00Z"));
+  element.lang = "ja";
+  element.theme = "dark";
+  expect(element.player).toBe(player);
+  element.daily = "2026-10-10";
+  expect(element.player).not.toBe(player);
+  vi.useRealTimers();
+});
+
+it("stays hidden when the page hides it", async () => {
+  defineGame();
+  const element = document.createElement("kotoba-game") as KotobaGame;
+  element.options = { load: async () => english };
+  element.hidden = true;
+  document.body.append(element);
+  await element.player?.ready;
+  expect(getComputedStyle(element).display).toBe("none");
+});
