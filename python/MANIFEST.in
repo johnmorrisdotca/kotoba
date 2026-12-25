@@ -1,0 +1,6 @@
+graft tests
+prune tests/cases
+prune tests/__pycache__
+recursive-include src/kotoba_words/data *.json
+include LICENSE NOTICE.md
+graft LICENSES
