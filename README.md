@@ -443,6 +443,22 @@ mountKotoba(document.getElementById("game")!, {
 | [Theming / 見た目の設定](docs/guides/theming-reference.md) | The board's CSS variables and their values.<br>盤面の CSS 変数と値です。 |
 | [More examples / その他の使用例](docs/guides/more-examples.md) | Refused words, kana, shiritori, idioms, links, keyboards and the board in a page.<br>受け付けない単語、かな、しりとり、慣用句、リンク、キーボード、ページの盤面の例です。 |
 
+## Python / Python版
+
+The word lists, marking, scoring, romaji input and daily words for Python 3.10 and later, with no dependencies, as `kotoba-words`. See [python/README.md](python/README.md) and the [Python guide](docs/guides/python.md).
+
+単語リスト、判定、得点計算、ローマ字入力、今日の単語は、Python 3.10 以降でも `kotoba-words` として使えます。依存パッケージはありません。[python/README.md](python/README.md) と [Python のガイド](docs/guides/ja/python.md)をご覧ください。
+
+```sh
+pip install kotoba-words
+```
+
+```text
+import kotoba_words
+
+print(kotoba_words.mark_guess("crane", "react"))
+```
+
 ## API
 
 Each entry point and the calls to learn first are in the [API summary](docs/guides/api-summary.md). The [API reference](https://johnmorrisdotca.github.io/kotoba/api.html) lists every export, and is also kept in the repository as [`docs/api.md`](https://github.com/johnmorrisdotca/kotoba/blob/main/docs/api.md).
