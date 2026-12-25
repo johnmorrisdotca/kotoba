@@ -87,7 +87,7 @@ Measured on 2026-12-25 with Python 3.13 on an Apple silicon Mac, against [jaconv
 
 | Romaji into kana / ローマ字からかな | Kotoba | jaconv |
 |---|---:|---:|
-| 6,000 game readings, written by jaconv and read back / ゲーム用の読み6,000語をjaconvでローマ字にして、かなに戻す | 5,902 | 5,862 |
+| 6,000 game readings, written by jaconv and read back / ゲーム用の読み6,000語をjaconvでローマ字にして、正しくかなに戻せた数 | 5,902 | 5,862 |
 | Nine everyday typed words / よく入力する9語 | 9 | 8 |
 | Conversions a second / 1秒あたりの変換回数 | 479,000 | 95,000 |
 | Installed size / インストール後のサイズ | 4.6 MB | 0.1 MB |
@@ -101,7 +101,7 @@ Measured on 2026-12-25 with Python 3.13 on an Apple silicon Mac, against [jaconv
 | How common each word is / 単語ごとの使用頻度 | no / なし | yes / あり | no / なし |
 | A short list of answers for a game / ゲーム用に絞った答えのリスト | yes / あり | no / なし | no / なし |
 | Kana words of a set length / 文字数別のかなの単語 | yes / あり | no / なし | no / なし |
-| Import to first answer / 読み込みから最初の結果まで | 0.04 s | 0.14 s | 0.06 s |
+| Import to first answer / インポートから最初の結果まで | 0.04 s | 0.14 s | 0.06 s |
 | Installed size / インストール後のサイズ | 4.6 MB | 70 MB | 17 MB |
 
 For word frequencies, many languages or every word there is, use wordfreq. Kotoba's lists are smaller on purpose: they are for games.
@@ -112,10 +112,10 @@ For word frequencies, many languages or every word there is, use wordfreq. Kotob
 
 The web game, its on-screen strings and the children's name filter are in the JavaScript package only.
 
-ウェブ版のゲーム、画面の文言、子ども向けの名前フィルターは、JavaScript版にだけあります。
+ウェブ版のゲーム、画面の文言、子どもが入力する名前のフィルターは、JavaScript版にだけあります。
 
 ## Licences / ライセンス
 
 The code is MIT. The word lists keep their sources' terms: SCOWL (English), CC BY-SA 4.0 (French, German and Japanese; the Japanese from JMdict and KANJIDIC2 of the [EDRDG](https://www.edrdg.org/), under its conditions too), and Open English WordNet under CC BY 4.0 with the Princeton WordNet licence (meanings). The pop lists are MIT. `NOTICE.md` in the package says what each asks of you.
 
-コードは MIT ライセンスです。単語リストには元データの条件が適用されます。英語のリストは SCOWL、フランス語、ドイツ語、日本語のリストは CC BY-SA 4.0 です（日本語の元データは [EDRDG](https://www.edrdg.org/) の JMdict と KANJIDIC2 で、EDRDG の条件も適用されます）。単語の意味（英語）は CC BY 4.0 の Open English WordNet によるもので、Princeton WordNet のライセンスも適用されます。ポップカルチャーのリストは MIT ライセンスです。それぞれで守る必要がある条件は、パッケージに含まれる `NOTICE.md` をご覧ください。
+コードは MIT ライセンスです。単語リストには元データの条件が適用されます。英語のリストには SCOWL の条件が、フランス語、ドイツ語、日本語のリストには CC BY-SA 4.0 が適用されます（日本語の元データは [EDRDG](https://www.edrdg.org/) の JMdict と KANJIDIC2 で、EDRDG の条件も適用されます）。単語の意味（英語）は CC BY 4.0 の Open English WordNet によるもので、Princeton WordNet のライセンスも適用されます。ポップカルチャーのリストは MIT ライセンスです。それぞれの利用条件は、パッケージに含まれる `NOTICE.md` をご覧ください。

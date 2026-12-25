@@ -24,10 +24,10 @@ print(kotoba_words.mark_guess("crane", hidden))
 print(kotoba_words.finish_romaji("shiritori"))
 ```
 
-関数の名前はスネークケースです。返されるデータの各行は、変更できない（frozen の）dataclass です。単語リストは、最初に呼び出したときに読み込まれます。
+関数の名前はスネークケースです。一覧で返される各項目は、変更できない（frozen の）dataclass です。単語リストは、初めて取得するときに読み込まれます。
 
 ## JavaScript版との違い
 
-ウェブ版のゲーム、その要素、画面の文言、子ども向けの名前フィルターは JavaScript版だけにあります。`loadWordList` に当たるのは `word_list` です。`await` は不要で、存在しないリストを指定すると `ValueError` が発生します。`searchIdioms`、`searchSayings`、`searchWords` は、`search` 1つにまとめました。しりとりの関数は `kotoba_words.shiritori` にあります。型が違うと `TypeError`、存在しないタグやつづりを間違えたルールのような値には `ValueError` が発生します。JavaScript版はこのような値を無視します。
+ウェブ版のゲーム、ゲームのカスタム要素、画面の文言、子どもが入力する名前のフィルターは JavaScript版だけにあります。`loadWordList` に当たるのは `word_list` です。`await` は不要で、存在しないリストを指定すると `ValueError` が発生します。`searchIdioms`、`searchSayings`、`searchWords` は、`search` 1つにまとめました。しりとりの関数は `kotoba_words.shiritori` にあります。型の違う値を渡すと `TypeError` が、存在しないタグやつづりを間違えたルール名などを渡すと `ValueError` が発生します。JavaScript版は、存在しない値を無視します。
 
 ほかのパッケージとの比較とデータのライセンスは [python/README.md](https://github.com/johnmorrisdotca/kotoba/tree/main/python#readme)（英語と日本語）をご覧ください。
