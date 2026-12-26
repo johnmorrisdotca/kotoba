@@ -256,10 +256,17 @@ describe("children's text filter", () => {
 });
 
 it("reads long text in time that grows with its length, when the host allows long text", () => {
-  const from = performance.now();
-  for (const piece of ["a", ".a", "a ", "1 a ", "a@", "a<"])
-    checkText(piece.repeat(20_000), { maxLength: 100_000, lang: "en" });
-  expect(performance.now() - from).toBeLessThan(5000);
+  const time = (count: number) =>
+    Math.min(
+      ...[1, 2, 3].map(() => {
+        const from = performance.now();
+        for (const piece of ["a", ".a", "a ", "1 a ", "a@", "a<"])
+          checkText(piece.repeat(count), { maxLength: 100_000, lang: "en" });
+        return performance.now() - from;
+      }),
+    );
+  // Four times the text takes about 4 times as long. Time that grows with the square would take 16.
+  expect(time(20_000) / time(5_000)).toBeLessThan(8);
   expect(checkText("a*".repeat(50_000), { maxLength: 100_000, lang: "en" })).toEqual({ ok: true });
   expect(checkText("kid@example.co.uk", { maxLength: 100 })).toEqual({ ok: false, reason: "personal" });
   expect(checkText("Sam <<b>", { maxLength: 100 })).toEqual({ ok: false, reason: "shape" });
