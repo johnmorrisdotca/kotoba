@@ -1,0 +1,103 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kotoba-words"
+version = "0.1.0"
+description = "Kotoba 言葉: word lists and word-game rules in English, French, German and Japanese kana. Guess marking, scoring, romaji input, daily words, shiritori. No dependencies."
+readme = "README.md"
+license = "MIT AND CC-BY-SA-4.0 AND CC-BY-4.0"
+license-files = ["LICENSE", "NOTICE.md", "LICENSES/*", "LICENSES/EDRDG/*"]
+authors = [{ name = "John Morris" }]
+requires-python = ">=3.10"
+keywords = [
+    "japanese",
+    "word-game",
+    "word-list",
+    "wordle",
+    "gomoji",
+    "kana",
+    "hiragana",
+    "romaji",
+    "romaji-to-kana",
+    "shiritori",
+    "daily-word",
+    "puzzle",
+    "anagram",
+    "idioms",
+    "proverbs",
+    "yojijukugo",
+    "four-character-compounds",
+    "jmdict",
+    "scowl",
+    "wordnet",
+    "english-words",
+    "french-words",
+    "german-words",
+    "guessing-game",
+    "word-puzzle",
+    "language-learning",
+    "日本語",
+    "言葉",
+    "単語",
+    "単語リスト",
+    "かな",
+    "ひらがな",
+    "ローマ字",
+    "しりとり",
+    "慣用句",
+    "ことわざ",
+    "四字熟語",
+    "単語ゲーム",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Natural Language :: English",
+    "Natural Language :: Japanese",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Games/Entertainment :: Puzzle Games",
+    "Topic :: Text Processing :: Linguistic",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+# Time zones by name, which Windows has no data for.
+tz = ["tzdata"]
+
+[project.urls]
+Homepage = "https://johnmorrisdotca.github.io/kotoba/"
+Documentation = "https://github.com/johnmorrisdotca/kotoba/tree/main/python#readme"
+Source = "https://github.com/johnmorrisdotca/kotoba"
+Changelog = "https://github.com/johnmorrisdotca/kotoba/blob/main/python/CHANGELOG.md"
+Issues = "https://github.com/johnmorrisdotca/kotoba/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+packages = ["kotoba_words"]
+
+[tool.setuptools.package-data]
+kotoba_words = ["py.typed", "data/*.json"]
+
+[tool.mypy]
+strict = true
+python_version = "3.10"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["A", "B", "BLE", "C4", "E", "F", "I", "ISC", "PIE", "PLE", "RET", "RUF", "SIM", "UP", "W"]
+# Letters of other alphabets are here on purpose.
+ignore = ["RUF001", "RUF002", "RUF003", "SIM905"]
