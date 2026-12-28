@@ -10,7 +10,8 @@
   <body>
     <main>
       <!-- family:header -->
-      <!--frame:header-->
+      <!--family:tabs-->
+      <!--tab:lookup-->
       <section class="setup" aria-labelledby="setup-title">
         <h2 id="setup-title" class="fam-sr" data-say="pageSetup"></h2>
         <div class="fam-row" data-help-en="Which language the secret word is in: English, French, German, or Japanese kana. Choosing one loads its words and starts a new word." data-help-ja="秘密の単語の言語です（英語、フランス語、ドイツ語、日本語のかな）。選ぶとその言語の単語を読み込み、新しい単語を始めます。">
@@ -34,12 +35,7 @@
       <section class="fam-felt game" aria-label="Game" data-testid="game">
         <div id="board" data-testid="board"></div>
       </section>
-      <!-- family:unreviewed -->
-      <section class="credits" aria-labelledby="credits-title">
-        <h2 id="credits-title" data-say="pageCredits"></h2>
-        <p class="fam-muted" id="credit" data-testid="credit"></p>
-        <p class="fam-muted" id="counts" data-testid="counts"></p>
-      </section>
+      <!--tab:browse-->
       <section class="more phrases" aria-labelledby="chain-title" data-testid="chain">
         <h2 id="chain-title" data-say="chainTitle"></h2>
         <p data-say="chainText"></p>
@@ -69,6 +65,16 @@
         <ul class="idioms" id="idiom-list" data-testid="idiom-list"></ul>
         <p class="fam-muted" id="phrases-credit" data-testid="phrases-credit"></p>
       </section>
+      <!--tab:works-->
+      <p data-say="playRule"></p>
+      <p data-say="playMarks"></p>
+      <section class="credits" aria-labelledby="credits-title">
+        <h2 id="credits-title" data-say="pageCredits"></h2>
+        <p class="fam-muted" id="credit" data-testid="credit"></p>
+        <p class="fam-muted" id="counts" data-testid="counts"></p>
+      </section>
+      <!--tab:use-->
+      <!--family:install-->
       <section class="more" aria-labelledby="using-title">
         <h2 id="using-title" data-say="usingTitle"></h2>
         <p data-say="usingText"></p>
@@ -91,7 +97,8 @@
         <p data-say="usingCliText"></p>
         <pre class="snippet" id="cli-code" data-testid="cli-code" tabindex="0"></pre>
       </section>
-      <!--frame:credits-->
+      <!--/family:tabs-->
+      <!-- family:unreviewed -->
       <!-- family:footer -->
     </main>
     <!-- family:script -->

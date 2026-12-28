@@ -10,10 +10,10 @@ import {
   familyUnreviewed,
   familyHead as head,
   familyHeader as header,
+  withFamilyTabs,
 } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml, pageHeaderHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { build } from "esbuild";
-import { apiBody } from "./api.ts";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 import { footer, id } from "./site.mjs";
@@ -31,40 +31,6 @@ const ALT =
   "Kotoba: three rounds of the word game won, in English, Japanese kana and German, each guess marked tile by tile.";
 
 const icon = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='6' y='6' width='88' height='88' rx='16' fill='%232f7a4f'/%3E%3Cpath d='M30 66V34M30 50L52 34M30 50L52 66' stroke='%23fffdf8' stroke-width='9' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='72' cy='66' r='7' fill='%23d9822b'/%3E%3C/svg%3E`;
-const frame = ({
-  title,
-  description,
-  links,
-  body,
-  scripts,
-  head = "",
-}: {
-  title: string;
-  description: string;
-  links: { href: string; say: string }[];
-  body: string;
-  scripts: string;
-  head?: string;
-}) => `<!doctype html>
-<html lang="en">
-  <head>
-    ${familyHead({ id, title, description, ogTitle: "Kotoba 言葉 — Word lists and word-game rules", ogDescription: "Guess the hidden word in English, French, German or Japanese kana, on the Kotoba word lists." })}${head}
-    <link rel="icon" href="${icon}" />
-    <link rel="stylesheet" href="family.css" />
-    <link rel="stylesheet" href="kotoba.css" />
-  </head>
-  <body>
-    <main>
-      ${familyHeader({ id, links })}
-${body}
-      ${footer}
-    </main>
-    <script>${FAMILY_SCRIPT}</script>
-    ${scripts}
-  </body>
-</html>
-`;
-
 // What each page says it is (kazoku-ui's page-frame): the header line, the title and the description are these same words.
 const NOTICE = "https://github.com/johnmorrisdotca/kotoba/blob/main/NOTICE.md";
 const NAMES = { en: "Kotoba 言葉", ja: "言葉 Kotoba" };
@@ -95,24 +61,8 @@ const BUILDER_TEXTS = {
       "単語の一覧と、「今日の単語」で遊ぶかどうかを選び、単語ゲームを試して、埋め込みコードをコピーできます。",
   },
 };
-const WORDNET = "https://wordnet.princeton.edu/license-and-commercial-use";
-const credits = pageCreditsHtml(
-  {
-    en: [
-      "Word lists: English from SCOWL; French and German from Lexique and LanguageTool, ranked by hermitdave's FrequencyWords and checked against Wiktionary (CC BY-SA 4.0); Japanese from JMdict and KANJIDIC2 (EDRDG, CC BY-SA 4.0). Meanings from Open English WordNet (the Open English WordNet team, CC BY 4.0), derived from Princeton WordNet 3.1 (Copyright 2011 Princeton University; ",
-      { text: WORDNET, href: WORDNET },
-      "), and from XMLittré and OdeNet (CC BY-SA) and JMdict. Each keeps its source's terms.",
-    ],
-    ja: [
-      "単語リストの出典は、英語がSCOWL、フランス語とドイツ語がLexiqueとLanguageTool（hermitdaveのFrequencyWordsで順位を付け、Wiktionaryで確認、CC BY-SA 4.0）、日本語がJMdictとKANJIDIC2（EDRDG、CC BY-SA 4.0）です。意味はOpen English WordNet（Open English WordNetチーム、CC BY 4.0。Princeton WordNet 3.1をもとにしたもの。Copyright 2011 Princeton University、",
-      { text: WORDNET, href: WORDNET },
-      "）、XMLittréとOdeNet（CC BY-SA）、JMdictから取っています。それぞれ出典の条件に従います。",
-    ],
-  },
-  { href: NOTICE },
-);
 const framed = (html: string, texts: typeof INDEX_TEXTS) =>
-  html.replace("<!--frame:header-->", pageHeaderHtml(texts, { meta: true })).replace("<!--frame:credits-->", credits);
+  html.replace("<!--frame:header-->", pageHeaderHtml(texts, { meta: true })).replace("<!--frame:credits-->", footer);
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
@@ -158,9 +108,15 @@ const pageParts: Record<string, string> = {
 };
 writeFileSync(
   "site/index.html",
-  framed(
-    readFileSync("demo/index.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key) => pageParts[key]),
-    INDEX_TEXTS,
+  withFamilyTabs(
+    framed(
+      readFileSync("demo/index.html", "utf8").replace(
+        /<!-- ?family:([A-Za-z]+) ?-->/g,
+        (_match, key) => pageParts[key] ?? _match,
+      ),
+      INDEX_TEXTS,
+    ),
+    { id, docs: "docs/index.html", api: "api.html" },
   ),
 );
 // The family header's parts, as one small module for every page of the site (the demo, the builder, the API reference and the docs).
@@ -178,29 +134,7 @@ await build({
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");
 
-const api = apiBody();
-writeFileSync(
-  "site/api.html",
-  frame({
-    title: "Kotoba API reference: every export, with its signature",
-    description:
-      "The API reference of the Kotoba package: every export of every entry point, with its signature and its documentation, made from the source.",
-    links: [{ href: "./", say: "pageBack" }],
-    body: `      ${api.html}\n      ${familyUnreviewed({ id })}`,
-    scripts: `<script type="module" src="kazoku-parts.js"></script>
-    <script type="module">
-      const words = (pitch, back, name, nameLink, foot) => ({ pitch, pageBack: back, name, nameLink, foot });
-      familyLanguage({
-        id: "kotoba",
-        words: {
-          en: words("Every export of every entry point, each word list included, with its signature and its doc comment. Made from the source when the site is built, so it cannot fall behind the code.", "The game", "Kotoba is 言葉, “words”.", "About the name", "Open source under the MIT licence."),
-          ja: words("すべてのエントリポイントのすべてのエクスポートを、単語リストも含めて、シグネチャとドキュメントコメントつきで載せています。サイトをビルドするときにソースから作るので、コードとずれません。", "ゲーム", "「Kotoba」は「言葉」です。", "名前について", "MITライセンスのオープンソースです。"),
-        },
-      });
-    </script>`,
-  }),
-);
-console.log(`site/ is ready (${api.total} exports in api.html): serve it, or let the Pages workflow publish it.`);
+console.log("site/ is ready");
 
 writeFileSync(
   "site/family-embed-builder.js",

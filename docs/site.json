@@ -1,4 +1,9 @@
 {
+  "credits": {
+    "en": "Word lists: English from SCOWL; French and German from Lexique and LanguageTool, ranked by hermitdave's FrequencyWords and checked against Wiktionary (CC BY-SA 4.0); Japanese from JMdict and KANJIDIC2 (EDRDG, CC BY-SA 4.0). Meanings from Open English WordNet (the Open English WordNet team, CC BY 4.0), derived from Princeton WordNet 3.1 (Copyright 2011 Princeton University; https://wordnet.princeton.edu/license-and-commercial-use), and from XMLittré and OdeNet (CC BY-SA) and JMdict. Each keeps its source's terms.",
+    "ja": "単語リストの出典は、英語がSCOWL、フランス語とドイツ語がLexiqueとLanguageTool（hermitdaveのFrequencyWordsで順位を付け、Wiktionaryで確認、CC BY-SA 4.0）、日本語がJMdictとKANJIDIC2（EDRDG、CC BY-SA 4.0）です。意味はOpen English WordNet（Open English WordNetチーム、CC BY 4.0。Princeton WordNet 3.1をもとにしたもの。Copyright 2011 Princeton University、https://wordnet.princeton.edu/license-and-commercial-use）、XMLittréとOdeNet（CC BY-SA）、JMdictから取っています。それぞれ出典の条件に従います。",
+    "href": "https://github.com/johnmorrisdotca/kotoba/blob/main/NOTICE.md"
+  },
   "job": "Word lists and word-game rules",
   "pitch": {
     "en": "Load only the word lists you need, mark repeated letters correctly and play a daily or seeded word game.",

@@ -27,6 +27,9 @@ const PAGE = {
     pageEasy: "Easy words",
     pageDaily: "Today's word",
     pageNew: "New word",
+    playRule: "Choose a language and a word length. You have six tries to guess the hidden word.",
+    playMarks:
+      "Green means the right place, orange means another place, and grey means the letter is missing. In kana, yellow points to the same row of the kana chart.",
     pageCredits: "Where the words come from",
     creditFrench:
       "French words come from Lexique. The definitions shown here are selected extracts from Émile Littré's dictionary via François Gannaz's XMLittré (CC BY-SA 3.0).",
@@ -104,6 +107,9 @@ const PAGE = {
     pageEasy: "やさしい単語",
     pageDaily: "今日の単語",
     pageNew: "新しい単語",
+    playRule: "言語と文字数を選んでください。隠れた単語を当てるチャンスは6回です。",
+    playMarks:
+      "緑は正しい位置、オレンジは別の位置、灰色は単語にない文字です。かなのゲームで黄色が出たら、五十音表の同じ行のかなが入ります。",
     pageCredits: "単語の出どころ",
     creditFrench:
       "フランス語の単語は Lexique に基づきます。語義は、Émile Littré の辞典を François Gannaz が電子化した XMLittré（CC BY-SA 3.0）から抜粋しています。",
@@ -367,8 +373,8 @@ draw();
 document.documentElement.dataset.ready = "true";
 
 function docsLink() {
-  document
-    .querySelector('[data-say="pageDocs"]')
-    ?.setAttribute("href", language.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+  for (const link of document.querySelectorAll('header a[data-say="pageDocs"]')) {
+    link.href = language.lang === "ja" ? "docs/ja/index.html" : "docs/index.html";
+  }
 }
 docsLink();
