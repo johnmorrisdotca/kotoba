@@ -12,6 +12,7 @@ const open = async (page: Page, query = "?words=en&size=5&seed=3") => {
   });
   await page.goto(`/${query}`);
   await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
+  await page.locator("#tab-use").click();
   await page.locator(`${P} [part="copy"]`).scrollIntoViewIfNeeded();
   await expect(page.locator(`${P} [part="copy"]`)).toBeVisible();
   return errors;
@@ -75,6 +76,7 @@ test("the code follows the list, the length, easy and today's word, and 480 is l
 
 test("the code follows the game on the table", async ({ page }) => {
   await open(page);
+  await page.locator("#tab-lookup").click();
   await page.locator('[data-testid="languages"] [data-lang-id="fr"]').click();
   await expect(code(page)).toContainText('words="fr"');
   await page.locator('[data-testid="sizes"] button[data-size="6"]').click();

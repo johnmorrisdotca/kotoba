@@ -1,9 +1,4 @@
 /* Kotoba's own: the set-up, the board, the keys, and the API reference. Everything shared is in family.css, loaded before this. */
-:root {
-  --intro-room: 6.75rem;
-  --intro-room-wide: 5.25rem;
-}
-
 .setup {
   display: grid;
   gap: 10px;
@@ -12,16 +7,6 @@
 .setup .fam-row {
   gap: 8px 14px;
 }
-/* On a narrow window the links take a row of their own in both languages, whichever sentence is longer. */
-@media (max-width: 999px) {
-  header .intro {
-    flex-basis: 100%;
-  }
-}
-kazoku-page-header {
-  margin-bottom: 12px;
-}
-
 .game {
   display: grid;
   padding: 14px;
@@ -40,86 +25,6 @@ kazoku-page-header {
 .credits p {
   max-width: 72ch;
   line-height: 1.55;
-}
-
-/* The API reference: one page, a section for each entry point. */
-.api-contents ul {
-  list-style: none;
-  margin: 8px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
-  gap: 0 12px;
-  font-size: 0.9rem;
-}
-.api-contents li a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  overflow-wrap: anywhere;
-}
-.api-contents p {
-  margin: 0 0 4px;
-}
-.api-entry {
-  margin-top: 28px;
-  min-width: 0;
-}
-.api-entry h2 {
-  font-size: 1.15rem;
-  margin: 0 0 6px;
-  overflow-wrap: anywhere;
-}
-.api-names {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 12px;
-  margin: 0 0 12px;
-  font-size: 0.85rem;
-}
-.api-names a {
-  font-family: var(--mono);
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-}
-.api-entry article {
-  border-top: 1px solid var(--rule);
-  padding: 12px 0;
-  display: grid;
-  gap: 8px;
-  min-width: 0;
-}
-.api-entry article > * {
-  min-width: 0;
-  max-width: 100%;
-}
-.api-entry h3 {
-  margin: 0;
-  font-size: 1rem;
-  font-family: var(--mono);
-  overflow-wrap: anywhere;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-}
-.api-entry h3 .fam-badge {
-  font-family: var(--font);
-  font-weight: 600;
-}
-.api-entry p {
-  margin: 0;
-  line-height: 1.5;
-  max-width: 72ch;
-  overflow-wrap: anywhere;
-}
-.api-entry p.api-names {
-  max-width: none;
-}
-.api-entry pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
 }
 
 /* Using it: the code that puts the game above on a page. */
@@ -218,4 +123,12 @@ kazoku-page-header {
   flex-wrap: wrap;
   gap: 10px 14px;
   margin: 0 0 12px;
+}
+
+.fam-notes {
+  overflow-wrap: anywhere;
+}
+
+.fam-foot .fam-kinds li a {
+  min-height: var(--control-height);
 }

@@ -49,7 +49,7 @@ async function sound(page: Page, errors: string[]) {
         return box.width > 0 && box.height > 0 && getComputedStyle(el).visibility !== "hidden";
       };
       const small = [
-        ...document.querySelectorAll("button:not(:disabled), input, select, nav a, .credits a, footer .family a"),
+        ...document.querySelectorAll("button:not(:disabled), input, select, nav a, .credits a, footer .fam-kinds a"),
       ]
         .filter(seen)
         .map((el) => ({
@@ -80,12 +80,12 @@ async function typeWord(page: Page, word: string) {
 
 test("opens on English, five letters, six empty rows, and a keyboard", async ({ page }) => {
   const errors = await open(page);
-  await expect(page.locator("h1")).toHaveText("Kotoba言葉");
+  await expect(page.locator("h1")).toHaveText("Kotoba 言葉");
   await expect(page.locator('[data-testid="game"] [data-kt="grid"] .kt-row')).toHaveCount(6);
   await expect(cells(page, 0)).toHaveCount(5);
   await expect(status(page)).toContainText("Guess the 5-letter word");
   await expect(page.locator('[data-testid="game"] [data-kt="keys"] .kt-key[data-letter]')).toHaveCount(26);
-  await expect(page.locator("footer .family a[aria-current='page']")).toHaveText("Kotoba");
+  await expect(page.locator("footer .fam-kinds a[aria-current='page']")).toHaveText("Kotoba");
   expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toMatch(
     /^rgb\((244, 239, 228|20, 22, 20)\)$/,
   );
@@ -318,6 +318,7 @@ test("Put it in your page: the code and the command are the game's own, and the 
   page,
 }) => {
   const errors = await open(page, "?lang=en&words=en&size=5&seed=3");
+  await page.locator("#tab-use").click();
   const panel = page.locator('[data-testid="embed-panel"]');
   await panel.locator('[part="copy"]').scrollIntoViewIfNeeded();
   await expect(panel.locator('[part="code"]')).toContainText('<kotoba-game words="en" letters="5"></kotoba-game>');
@@ -381,7 +382,13 @@ test("the API reference is in the family's frame and links back", async ({ page 
   expect(await page.locator("article[id]").count()).toBeGreaterThan(30);
   await expect(page.locator(".docs-crumbs a")).toHaveAttribute("href", "docs/index.html");
   await page.locator(".docs-crumbs a").click();
-  await page.getByRole("link", { name: "Demo", exact: true }).click();
+  await page.locator("header kazoku-menu.fam-menu button.opener").waitFor({ state: "attached" });
+  const desktop = page.locator('header nav > a[href="../index.html"]');
+  const phone = !(await desktop.isVisible());
+  if (phone) await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  const demo = phone ? page.locator('header kazoku-menu.fam-menu a[href="../index.html"]') : desktop;
+  await expect(demo).toHaveText(/^(Demo|デモ)$/);
+  await demo.click();
   await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
   await sound(page, errors);
 });
@@ -444,6 +451,7 @@ test("Help is off at first, and on it shows a line under each option row, in eit
 
 test("the word chain answers a word, refuses a wrong one, and says where the words come from", async ({ page }) => {
   const errors = await open(page);
+  await page.locator("#tab-browse").click();
   await page.getByTestId("chain").scrollIntoViewIfNeeded();
   await expect(page.getByTestId("chain-list").locator("li")).toHaveCount(1);
   await expect(page.getByTestId("phrases-credit")).toContainText("JMdict");
@@ -480,6 +488,7 @@ test("the word chain answers a word, refuses a wrong one, and says where the wor
 
 test("the idioms can be searched by what they mean, and say whose judgement put them there", async ({ page }) => {
   const errors = await open(page);
+  await page.locator("#tab-browse").click();
   await page.getByTestId("idioms").scrollIntoViewIfNeeded();
   await page.getByTestId("idiom-search").fill("laurels");
   await expect(page.getByTestId("idiom-list")).toContainText("胡坐をかく");
@@ -494,6 +503,7 @@ test("the idioms can be searched by what they mean, and say whose judgement put 
 
 test("the proverbs and the four-character compounds are lists of their own, kept in the address", async ({ page }) => {
   const errors = await open(page);
+  await page.locator("#tab-browse").click();
   await page.getByTestId("idioms").scrollIntoViewIfNeeded();
   await tap(page, page.getByTestId("kind-proverbs"));
   await expect(page).toHaveURL(/phrases=proverbs/);
